@@ -724,7 +724,7 @@ describe('Security Hardening Regression Suite', () => {
       };
     };
     expect(kycBody.kyc.memberId).toBe(member.id);
-    expect(kycBody.kyc.fundName).toBe('Amanah Cooperative');
+    expect(kycBody.kyc.fundName).toBe('Jiran Cooperative');
     expect(kycBody.kyc.registrationDetails?.nid).toBe('1991123456789');
 
     const memberViewingPendingRes = await fetch(`${baseUrl}/api/members/${pendingUser.id}/kyc`, {

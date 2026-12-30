@@ -239,7 +239,7 @@ export function ActiveMembersView({
         memberCode: kycPreview.memberCode,
         status: kycPreview.status,
         submittedAt: kycPreview.submittedAt,
-        fundName: kycPreview.fundName || 'Amanah Cooperative',
+        fundName: kycPreview.fundName || 'Jiran Cooperative',
         registrationDetails: kycPreview.registrationDetails,
         locale,
       });
@@ -1200,7 +1200,7 @@ export function ActiveMembersView({
                 memberCode={kycPreview.memberCode}
                 status={kycPreview.status}
                 submittedAt={kycPreview.submittedAt}
-                fundName={kycPreview.fundName || 'Amanah Cooperative'}
+                fundName={kycPreview.fundName || 'Jiran Cooperative'}
                 registrationDetails={kycPreview.registrationDetails}
                 footerRightText={t('a4FormatFooter')}
               />

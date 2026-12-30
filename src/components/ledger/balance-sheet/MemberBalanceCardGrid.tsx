@@ -302,7 +302,7 @@ export function MemberBalanceCardGrid({
                   </div>
                 </div>
 
-                {/* Primary Balances: Total Contribution, Due Qard Hasan, Net Amanah Balance */}
+                {/* Primary Balances: Total Contribution, Due Qard Hasan, Net Jiran Balance */}
                 <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-slate-100 dark:border-slate-800/80">
                   <div className="min-w-0">
                     <div className="text-[11px] font-medium leading-tight text-slate-500 dark:text-slate-400 truncate">

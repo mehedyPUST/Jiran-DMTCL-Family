@@ -490,7 +490,7 @@ export const DEFAULT_MOBILE_DUAL_ADMIN_MEMBER_OVERVIEW_ICONS: MobileMemberOvervi
 
 export const DEFAULT_MOBILE_ADMIN_OVERVIEW_ICONS: MobileMemberOverviewIconsConfig = {
   services: [
-    // Sidebar order: Money (no member-only My Amanah), Shura (Meetings before Polls), Admin Panel, Account
+    // Sidebar order: Money (no member-only My Jiran), Shura (Meetings before Polls), Admin Panel, Account
     'balance-sheet',
     'statistics',
     'meetings',

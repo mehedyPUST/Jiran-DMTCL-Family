@@ -1459,7 +1459,7 @@ export function registerMemberLifecycleRoutes(apiRouter: Router): void {
         const hashed = await bcrypt.hash(generatedTemp, 10);
 
         let targetUser: StoredUser | null = null;
-        let fundName = 'Amanah Cooperative Treasury';
+        let fundName = 'Jiran Joint Capital & Housing Fund';
         let emailTemplates: EmailTemplateCollection | undefined;
         let resolvedRequestIds: string[] = [];
         let createdNotificationId = '';

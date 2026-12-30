@@ -41,14 +41,14 @@ export const EMAIL_HEADER_COLOR_PRESETS: Array<{ label: string; hex: string }> =
 
 export const DEFAULT_EMAIL_TEMPLATES: Record<EmailTemplateKey, EmailTemplateFormat> = {
   transactionSummary: {
-    subject: '[Amanah] {{eventTitle}} — {{amount}} ({{referenceId}})',
+    subject: '[Jiran] {{eventTitle}} — {{amount}} ({{referenceId}})',
     greeting: 'As-Salamu Alaikum {{recipientName}},',
     introBody: '{{summaryText}}',
     footerNote: 'Automated receipt from {{fundName}}.',
     headerColor: '#059669',
   },
   registrationApproved: {
-    subject: '[Amanah] Membership Approved — {{memberCode}}',
+    subject: '[Jiran] Membership Approved — {{memberCode}}',
     greeting: 'As-Salamu Alaikum {{memberName}},',
     introBody:
       'Your membership for {{fundName}} has been approved by {{adminName}}.',
@@ -56,7 +56,7 @@ export const DEFAULT_EMAIL_TEMPLATES: Record<EmailTemplateKey, EmailTemplateForm
     headerColor: '#059669',
   },
   registrationPendingAdmin: {
-    subject: '[Amanah] New Signup Request: {{applicantName}} ({{applicantCode}})',
+    subject: '[Jiran] New Signup Request: {{applicantName}} ({{applicantCode}})',
     greeting: 'As-Salamu Alaikum Admin,',
     introBody:
       '{{applicantName}} ({{applicantCode}}) submitted a membership request for {{fundName}}.',
@@ -64,7 +64,7 @@ export const DEFAULT_EMAIL_TEMPLATES: Record<EmailTemplateKey, EmailTemplateForm
     headerColor: '#0f766e',
   },
   tempPassword: {
-    subject: '[Amanah] Temporary Password Issued ({{memberCode}})',
+    subject: '[Jiran] Temporary Password Issued ({{memberCode}})',
     greeting: 'As-Salamu Alaikum {{memberName}},',
     introBody:
       'Admin {{adminName}} issued a temporary password for your {{fundName}} account ({{memberCode}}).',
@@ -73,7 +73,7 @@ export const DEFAULT_EMAIL_TEMPLATES: Record<EmailTemplateKey, EmailTemplateForm
     headerColor: '#059669',
   },
   passwordResetAdminAlert: {
-    subject: '[Amanah] Manual Password Reset Request: {{memberName}} ({{memberCode}})',
+    subject: '[Jiran] Manual Password Reset Request: {{memberName}} ({{memberCode}})',
     greeting: 'As-Salamu Alaikum Admin,',
     introBody:
       '{{memberName}} ({{memberCode}} · {{memberEmail}}) requested manual password reset help for {{fundName}}.',
@@ -82,7 +82,7 @@ export const DEFAULT_EMAIL_TEMPLATES: Record<EmailTemplateKey, EmailTemplateForm
     headerColor: '#0f766e',
   },
   monthlyPdfSummary: {
-    subject: '[Amanah] Monthly Fund Summary — {{monthKey}}',
+    subject: '[Jiran] Monthly Fund Summary — {{monthKey}}',
     greeting: 'As-Salamu Alaikum {{recipientName}},',
     introBody:
       'Your monthly PDF summary for {{monthKey}} from {{fundName}} is attached.',
@@ -101,7 +101,7 @@ export const EMAIL_TEMPLATE_META: Record<EmailTemplateKey, EmailTemplateMeta> = 
       'Dispatched automatically after deposits, approvals, Qard Hasan disbursements, and installment repayments.',
     variables: [
       { key: 'recipientName', token: '{{recipientName}}', description: 'Recipient full name', sample: 'Bilal Hasan' },
-      { key: 'fundName', token: '{{fundName}}', description: 'Cooperative fund name', sample: 'Amanah Cooperative Treasury' },
+      { key: 'fundName', token: '{{fundName}}', description: 'Cooperative fund name', sample: 'Jiran Joint Capital & Housing Fund' },
       { key: 'eventTitle', token: '{{eventTitle}}', description: 'Transaction heading', sample: 'Monthly Savings Approved' },
       { key: 'transactionType', token: '{{transactionType}}', description: 'Ledger category', sample: 'Savings Approval' },
       { key: 'referenceId', token: '{{referenceId}}', description: 'Transaction ref ID', sample: 'TXN-2026-0412' },
@@ -126,7 +126,7 @@ export const EMAIL_TEMPLATE_META: Record<EmailTemplateKey, EmailTemplateMeta> = 
       { key: 'memberName', token: '{{memberName}}', description: 'Approved member name', sample: 'Nadia Karim' },
       { key: 'memberCode', token: '{{memberCode}}', description: 'Assigned member code', sample: 'AC014' },
       { key: 'adminName', token: '{{adminName}}', description: 'Approving admin name', sample: 'Amina Rahman' },
-      { key: 'fundName', token: '{{fundName}}', description: 'Cooperative fund name', sample: 'Amanah Cooperative Treasury' },
+      { key: 'fundName', token: '{{fundName}}', description: 'Cooperative fund name', sample: 'Jiran Joint Capital & Housing Fund' },
     ],
   },
   registrationPendingAdmin: {
@@ -142,7 +142,7 @@ export const EMAIL_TEMPLATE_META: Record<EmailTemplateKey, EmailTemplateMeta> = 
       { key: 'applicantEmail', token: '{{applicantEmail}}', description: 'Applicant email', sample: 'nadia@example.org' },
       { key: 'mobile', token: '{{mobile}}', description: 'Applicant mobile number', sample: '+8801700000014' },
       { key: 'referenceMemberName', token: '{{referenceMemberName}}', description: 'Referrer name', sample: 'Bilal Hasan' },
-      { key: 'fundName', token: '{{fundName}}', description: 'Cooperative fund name', sample: 'Amanah Cooperative Treasury' },
+      { key: 'fundName', token: '{{fundName}}', description: 'Cooperative fund name', sample: 'Jiran Joint Capital & Housing Fund' },
     ],
   },
   tempPassword: {
@@ -157,7 +157,7 @@ export const EMAIL_TEMPLATE_META: Record<EmailTemplateKey, EmailTemplateMeta> = 
       { key: 'memberCode', token: '{{memberCode}}', description: 'Member code', sample: 'AC007' },
       { key: 'tempPassword', token: '{{tempPassword}}', description: 'Generated temporary password', sample: 'Amn-7F4A92C1' },
       { key: 'adminName', token: '{{adminName}}', description: 'Issuing admin name', sample: 'Amina Rahman' },
-      { key: 'fundName', token: '{{fundName}}', description: 'Cooperative fund name', sample: 'Amanah Cooperative Treasury' },
+      { key: 'fundName', token: '{{fundName}}', description: 'Cooperative fund name', sample: 'Jiran Joint Capital & Housing Fund' },
     ],
   },
   passwordResetAdminAlert: {
@@ -172,7 +172,7 @@ export const EMAIL_TEMPLATE_META: Record<EmailTemplateKey, EmailTemplateMeta> = 
       { key: 'memberCode', token: '{{memberCode}}', description: 'Member code', sample: 'AC007' },
       { key: 'memberEmail', token: '{{memberEmail}}', description: 'Member email', sample: 'tariq@example.org' },
       { key: 'reason', token: '{{reason}}', description: 'Member note or reason', sample: 'Switched phones and forgot saved password.' },
-      { key: 'fundName', token: '{{fundName}}', description: 'Cooperative fund name', sample: 'Amanah Cooperative Treasury' },
+      { key: 'fundName', token: '{{fundName}}', description: 'Cooperative fund name', sample: 'Jiran Joint Capital & Housing Fund' },
     ],
   },
   monthlyPdfSummary: {
@@ -185,7 +185,7 @@ export const EMAIL_TEMPLATE_META: Record<EmailTemplateKey, EmailTemplateMeta> = 
     variables: [
       { key: 'recipientName', token: '{{recipientName}}', description: 'Member full name', sample: 'Bilal Hasan' },
       { key: 'monthKey', token: '{{monthKey}}', description: 'Billing period YYYY-MM', sample: '2026-11' },
-      { key: 'fundName', token: '{{fundName}}', description: 'Cooperative fund name', sample: 'Amanah Cooperative Treasury' },
+      { key: 'fundName', token: '{{fundName}}', description: 'Cooperative fund name', sample: 'Jiran Joint Capital & Housing Fund' },
       { key: 'currency', token: '{{currency}}', description: 'Currency code', sample: 'BDT' },
       { key: 'amanahHeight', token: '{{amanahHeight}}', description: 'Total raised amount', sample: '485,000 BDT' },
       { key: 'currentBalance', token: '{{currentBalance}}', description: 'Current treasury balance', sample: '390,000 BDT' },

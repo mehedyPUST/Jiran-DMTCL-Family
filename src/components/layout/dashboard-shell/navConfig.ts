@@ -53,9 +53,9 @@ export interface NavItemConfig {
 
 export const MONEY_NAV_ITEMS: NavItemConfig[] = [
   { id: 'fund-overview', key: 'fund-overview', label: 'Overview', Icon: LayoutDashboard, group: 'moneyTreasury', iconColor: 'emerald' },
-  { id: 'my-amanah', key: 'my-amanah', label: 'My Amanah', Icon: Wallet, group: 'moneyTreasury', iconColor: 'teal' },
+  { id: 'my-amanah', key: 'my-amanah', label: 'My Jiran', Icon: Wallet, group: 'moneyTreasury', iconColor: 'teal' },
   { id: 'balance-sheet', key: 'balance-sheet', label: 'Balance Sheet', Icon: FileSpreadsheet, group: 'moneyTreasury', iconColor: 'teal' },
-  { id: 'coop-register', key: 'coop-register', label: 'Amanah Registrar', Icon: ScrollText, group: 'moneyTreasury', iconColor: 'sky' },
+  { id: 'coop-register', key: 'coop-register', label: 'Jiran Registrar', Icon: ScrollText, group: 'moneyTreasury', iconColor: 'sky' },
   { id: 'statistics', key: 'statistics', label: 'Analytics', Icon: ChartColumn, group: 'moneyTreasury', iconColor: 'emerald' },
 ];
 

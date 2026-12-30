@@ -825,7 +825,7 @@ apiRouter.post('/meetings/:id/rsvp', requireAuth, async (req: AuthenticatedReque
         const recipients = scheduler
           ? [scheduler]
           : activeUsers.filter((u) => u.role === 'admin');
-        const fundName = draft.fundConfig?.fundName || 'Amanah Cooperative';
+        const fundName = draft.fundConfig?.fundName || 'Jiran Cooperative';
         const subject = `Reschedule request: ${meeting.title}`;
 
         const formattedWhen = formatDhakaMeetingTime(meeting.scheduledFor);
@@ -974,7 +974,7 @@ apiRouter.post(
         foundRequest = true;
 
         const nowIso = new Date().toISOString();
-        const fundName = draft.fundConfig?.fundName || 'Amanah Cooperative';
+        const fundName = draft.fundConfig?.fundName || 'Jiran Cooperative';
 
         if (action === 'reschedule' && normalizedNewScheduledFor) {
           const previousScheduledFor = meeting.scheduledFor;

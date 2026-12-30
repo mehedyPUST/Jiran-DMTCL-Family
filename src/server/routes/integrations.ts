@@ -666,7 +666,7 @@ apiRouter.post(
           continue;
         }
         const safeRecipientName = stripCrlf(item.recipientName, 140).replace(/[<>"]/g, '');
-        const safeSubject = stripCrlf(item.subject, 240) || 'Amanah Cooperative Notification';
+        const safeSubject = stripCrlf(item.subject, 240) || 'Jiran Cooperative Notification';
         const toHeader = safeRecipientName
           ? `To: "${safeRecipientName}" <${safeRecipientEmail}>`
           : `To: ${safeRecipientEmail}`;
@@ -868,7 +868,7 @@ apiRouter.get(
       const viewer = req.authUser!;
 
       let csv = '';
-      let filename = `amanah-${type}-${new Date().toISOString().slice(0, 10)}.csv`;
+      let filename = `jiran-${type}-${new Date().toISOString().slice(0, 10)}.csv`;
 
       if (type === 'contributions') {
         const rows = [
@@ -1042,8 +1042,8 @@ apiRouter.get(
         csv = rows.map((r) => r.map(escapeCsvCell).join(',')).join('\n');
         filename =
           scope === 'admin'
-            ? `amanah-system-audit-logs-${new Date().toISOString().slice(0, 10)}.csv`
-            : `amanah-audit-trail-${new Date().toISOString().slice(0, 10)}.csv`;
+            ? `jiran-system-audit-logs-${new Date().toISOString().slice(0, 10)}.csv`
+            : `jiran-audit-trail-${new Date().toISOString().slice(0, 10)}.csv`;
       }
 
       await updateDatabaseState((draft) => {

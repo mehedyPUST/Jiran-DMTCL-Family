@@ -1025,7 +1025,7 @@ describe('ImageKit.io media storage, semantic naming & PDF/photo validation', ()
     expect(summary.clearedMembersCount).toBe(1); // u-2 cleared; u-1 is admin-only and u-3 has not paid
 
     const { buffer, filename } = generateMonthlyFundSummaryPdfBuffer(state, monthKey);
-    expect(filename).toBe(`Amanah-Monthly-Summary-${monthKey}.pdf`);
+    expect(filename).toBe(`Jiran-Monthly-Summary-${monthKey}.pdf`);
     expect(Buffer.isBuffer(buffer)).toBe(true);
     expect(buffer.length).toBeGreaterThan(1000);
     expect(buffer.subarray(0, 5).toString('utf8')).toBe('%PDF-');
@@ -2577,9 +2577,9 @@ describe('Google Sheets Blueprint & Spreadsheet ID parsing', () => {
     expect(balanceRows[0][2]).toBe('Member ID');
     expect(balanceRows[0][7]).toContain(targetMonth);
 
-    expect(balanceRows[0][14]).toBe('Prev Net Amanah');
+    expect(balanceRows[0][14]).toBe('Prev Net Jiran');
     expect(balanceRows[0][15]).toBe('Prev Comment');
-    expect(balanceRows[0][16]).toBe('Closing Net Amanah');
+    expect(balanceRows[0][16]).toBe('Closing Net Jiran');
     expect(balanceRows[0][17]).toBe('Closing Comment');
 
     const bilalRow = balanceRows.find((r) => r[2] === 'AC-002');

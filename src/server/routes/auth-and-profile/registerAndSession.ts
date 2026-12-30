@@ -350,7 +350,7 @@ apiRouter.post('/auth/register', authRateLimiter, async (req, res) => {
     let sanitized!: ReturnType<typeof sanitizeUser>;
 
     let adminEmailsForAlert: string[] = [];
-    let fundNameForAlert = 'Amanah Cooperative Treasury';
+    let fundNameForAlert = 'Jiran Joint Capital & Housing Fund';
     let savedDigitalAgreement: UserRegistrationDetails['digitalAgreement'];
     let autoIssuedInfo: {
       otp: string;
@@ -420,7 +420,7 @@ apiRouter.post('/auth/register', authRateLimiter, async (req, res) => {
         const autoActor = {
           id: 'system-preapproved-registry',
           name: 'Pre-Approved Number Registry',
-          email: 'system@amanah.coop',
+          email: 'system@jiran.coop',
           role: 'admin' as const,
           memberCode: 'SYSTEM',
           status: 'active' as const,
@@ -738,7 +738,7 @@ apiRouter.post('/auth/2fa/setup', requireAuth, async (req: AuthenticatedRequest,
     const otpAuthUri = buildOtpAuthUri({
       secret,
       accountEmail: viewer.email,
-      issuer: 'Amanah',
+      issuer: 'Jiran',
     });
     const qrDataUrl = await QRCode.toDataURL(otpAuthUri, { width: 220, margin: 1 });
 

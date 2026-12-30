@@ -455,7 +455,7 @@ export function HisabDeskDuesPanel({
         </label>
       </section>
 
-      {/* Signature Amanah 4-Card Semantic KPI Grid (2x2 on mobile, 4x1 on desktop) */}
+      {/* Signature Jiran 4-Card Semantic KPI Grid (2x2 on mobile, 4x1 on desktop) */}
       <section className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
         <div className="amanah-card-amber backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between gap-2 transition-all duration-200">
           <div className="flex items-center justify-between gap-2 text-xs sm:text-[13px] font-medium text-amber-800 dark:text-amber-300">

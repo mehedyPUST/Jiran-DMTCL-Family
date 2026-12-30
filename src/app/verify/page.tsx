@@ -7,12 +7,12 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Verify Digital Membership Agreement — Jiran (জীরান)',
   description:
-    'Look up and verify an Jiran Cooperative Digital Membership Agreement by Agreement ID or Member ID.',
+    'Look up and verify a Jiran Cooperative Digital Membership Agreement by Agreement ID or Member ID.',
   alternates: { canonical: '/verify' },
   openGraph: {
     title: 'Verify Digital Membership Agreement — Jiran (জীরান)',
     description:
-      'Look up and verify an Jiran Cooperative Digital Membership Agreement by Agreement ID or Member ID.',
+      'Look up and verify a Jiran Cooperative Digital Membership Agreement by Agreement ID or Member ID.',
     url: '/verify',
     type: 'website',
   },

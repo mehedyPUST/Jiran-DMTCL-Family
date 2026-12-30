@@ -94,7 +94,7 @@ function getSmtpConfig(env: NodeJS.ProcessEnv = process.env) {
   const secure = String(env.SMTP_SECURE || '').trim().toLowerCase() === 'true' || port === 465;
   const user = env.SMTP_USER?.trim() || '';
   const pass = normalizeSmtpPass(env.SMTP_PASS || '', host);
-  const from = env.SMTP_FROM?.trim() || user || 'noreply@amanah-coop.local';
+  const from = env.SMTP_FROM?.trim() || user || 'noreply@jiran-coop.local';
 
   return { host, port, secure, user, pass, from };
 }
@@ -323,7 +323,7 @@ function inferTransactionAction(input: {
   if (haystack.includes('profit') || haystack.includes('halal')) {
     return {
       url: resolveSafeEmailActionUrl('/dashboard?page=my-amanah'),
-      label: 'Open My Amanah',
+      label: 'Open My Jiran',
     };
   }
   if (
@@ -373,7 +373,7 @@ export async function deliverEmailDirect(options: {
     return { sent: false, reason: smtpAuthBlock.reason };
   }
 
-  const safeSubject = stripCrlf(options.subject, 260) || 'Amanah Cooperative Notification';
+  const safeSubject = stripCrlf(options.subject, 260) || 'Jiran Cooperative Notification';
   const safeFrom = stripCrlf(client.from, 320);
 
   try {
@@ -510,7 +510,7 @@ export function buildTransactionSummaryEmailPayload(
   });
 
   const subject =
-    rendered.subject || `[Amanah] ${input.eventTitle} — ${amountFormatted} (${input.referenceId})`;
+    rendered.subject || `[Jiran] ${input.eventTitle} — ${amountFormatted} (${input.referenceId})`;
   const headerTop = rendered.headerColor;
   const headerBottom = darkenHexColor(headerTop);
 
@@ -606,7 +606,7 @@ export function buildTempPasswordEmailPayload(options: {
     fundName: options.fundName,
   });
 
-  const subject = rendered.subject || `[Amanah] Temporary Password Issued (${options.memberCode})`;
+  const subject = rendered.subject || `[Jiran] Temporary Password Issued (${options.memberCode})`;
   const headerTop = rendered.headerColor;
   const headerBottom = darkenHexColor(headerTop);
   const loginUrl = resolveSafeEmailActionUrl('/login');
@@ -684,7 +684,7 @@ export function buildPasswordResetAdminAlertEmailPayload(options: {
   });
 
   const subject =
-    rendered.subject || `[Amanah] Manual Password Reset Request: ${options.memberName} (${options.memberCode})`;
+    rendered.subject || `[Jiran] Manual Password Reset Request: ${options.memberName} (${options.memberCode})`;
   const headerTop = rendered.headerColor;
   const headerBottom = darkenHexColor(headerTop);
   const registryUrl = resolveSafeEmailActionUrl('/dashboard?page=member-registry');
@@ -734,7 +734,7 @@ export function buildPasswordResetOtpEmailPayload(options: {
   expiresMinutes: number;
   fundName: string;
 }): { subject: string; text: string; html: string } {
-  const safeFundName = options.fundName || 'Amanah Cooperative Treasury';
+  const safeFundName = options.fundName || 'Jiran Joint Capital & Housing Fund';
   const subject = `[${safeFundName}] Password Reset OTP`;
   const headerTop = '#047857';
   const headerBottom = darkenHexColor(headerTop);
@@ -800,7 +800,7 @@ export function buildAdminDeleteMemberOtpEmailPayload(options: {
   expiresMinutes: number;
   fundName: string;
 }): { subject: string; text: string; html: string } {
-  const safeFundName = stripCrlf(options.fundName || 'Amanah Cooperative Treasury');
+  const safeFundName = stripCrlf(options.fundName || 'Jiran Joint Capital & Housing Fund');
   const safeOtp = stripCrlf(options.otp);
   const subject = `[${safeFundName}] Admin Verification OTP (Account Removal)`;
   const headerTop = '#b91c1c';
@@ -892,7 +892,7 @@ export function buildMonthlyPdfSummaryEmailPayload(options: {
     activeLoanTotal: activeLoanTotalText,
   });
 
-  const subject = rendered.subject || `[Amanah] Monthly Fund Summary — ${options.monthKey}`;
+  const subject = rendered.subject || `[Jiran] Monthly Fund Summary — ${options.monthKey}`;
   const headerTop = rendered.headerColor;
   const headerBottom = darkenHexColor(headerTop);
   const balanceSheetUrl = resolveSafeEmailActionUrl('/dashboard?page=balance-sheet');
@@ -902,7 +902,7 @@ export function buildMonthlyPdfSummaryEmailPayload(options: {
     '',
     rendered.introBody,
     '',
-    `- Total Raised (Amanah Height): ${amanahHeightText}`,
+    `- Total Raised (Jiran Height): ${amanahHeightText}`,
     `- Available Balance: ${currentBalanceText}`,
     `- Active Qard Hasan: ${activeLoanTotalText}`,
     `- Collected (${options.monthKey}): ${monthlyCollectedText}`,
@@ -921,7 +921,7 @@ export function buildMonthlyPdfSummaryEmailPayload(options: {
       <p style="margin:0 0 10px;font-weight:600;color:#0f172a;">${escapeHtmlWithBreaks(rendered.greeting)}</p>
       <p style="margin:0 0 14px;">${escapeHtmlWithBreaks(rendered.introBody)}</p>
       <table style="width:100%;border-collapse:collapse;border:1px solid #e2e8f0;background:#f8fafc;">
-        <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;font-size:12px;color:#475569;">Total Raised (Amanah Height)</td><td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;font-size:12px;font-weight:700;text-align:right;font-family:'Manrope','Anek Bangla';font-variant-numeric:tabular-nums;">${escapeHtml(amanahHeightText)}</td></tr>
+        <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;font-size:12px;color:#475569;">Total Raised (Jiran Height)</td><td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;font-size:12px;font-weight:700;text-align:right;font-family:'Manrope','Anek Bangla';font-variant-numeric:tabular-nums;">${escapeHtml(amanahHeightText)}</td></tr>
         <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;font-size:12px;color:#475569;">Available Balance</td><td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;font-size:12px;font-weight:700;text-align:right;font-family:'Manrope','Anek Bangla';font-variant-numeric:tabular-nums;">${escapeHtml(currentBalanceText)}</td></tr>
         <tr><td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;font-size:12px;color:#475569;">Active Qard Hasan</td><td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;font-size:12px;font-weight:700;text-align:right;font-family:'Manrope','Anek Bangla';font-variant-numeric:tabular-nums;">${escapeHtml(activeLoanTotalText)}</td></tr>
         <tr><td style="padding:8px 12px;font-size:12px;color:#475569;">Collected (${escapeHtml(options.monthKey)})</td><td style="padding:8px 12px;font-size:12px;font-weight:700;text-align:right;font-family:'Manrope','Anek Bangla';font-variant-numeric:tabular-nums;">${escapeHtml(monthlyCollectedText)}</td></tr>
@@ -1070,7 +1070,7 @@ export function buildRegistrationPendingAdminEmailPayload(options: {
 
   const subject =
     rendered.subject ||
-    `[Amanah] New Signup Request: ${options.applicantName} (${options.applicantCode})`;
+    `[Jiran] New Signup Request: ${options.applicantName} (${options.applicantCode})`;
   const headerTop = rendered.headerColor;
   const headerBottom = darkenHexColor(headerTop);
   const registryUrl = resolveSafeEmailActionUrl('/dashboard?page=member-registry');
@@ -1147,7 +1147,7 @@ export function buildRegistrationApprovedEmailPayload(options: {
     fundName: options.fundName,
   });
 
-  const subject = rendered.subject || `[Amanah] Membership Approved — ${options.memberCode}`;
+  const subject = rendered.subject || `[Jiran] Membership Approved — ${options.memberCode}`;
   const headerTop = rendered.headerColor;
   const headerBottom = darkenHexColor(headerTop);
   const loginUrl = resolveSafeEmailActionUrl('/login');
@@ -1210,7 +1210,7 @@ export function buildMemberActivationCodesEmailPayload(options: {
   const resolved = resolveEmailTemplate('registrationApproved', options.templateOverrides);
   const headerTop = resolved.headerColor || '#059669';
   const headerBottom = darkenHexColor(headerTop);
-  const subject = `[Amanah] Activation Codes — Member ID (${options.memberCode})`;
+  const subject = `[Jiran] Activation Codes — Member ID (${options.memberCode})`;
   const loginUrl = resolveSafeEmailActionUrl('/login');
 
   const text = [
@@ -1285,7 +1285,7 @@ export function buildMembershipActivatedConfirmationEmailPayload(options: {
   const activatedAtText = formatEmailTimestamp(options.activatedAtIso);
   const dashboardUrl = resolveSafeEmailActionUrl('/dashboard?page=fund-overview');
 
-  const subject = `[Amanah] Account Activated — Welcome (${options.memberCode})`;
+  const subject = `[Jiran] Account Activated — Welcome (${options.memberCode})`;
 
   const text = [
     `As-Salamu Alaikum ${options.memberName},`,
@@ -1341,7 +1341,7 @@ export function buildEmailTemplatePreview(options: {
   fundName?: string;
   currency?: string;
 }): { subject: string; text: string; html: string } {
-  const fundName = options.fundName?.trim() || 'Amanah Cooperative Treasury';
+  const fundName = options.fundName?.trim() || 'Jiran Joint Capital & Housing Fund';
   const currency = options.currency?.trim() || 'BDT';
   const sample = buildSampleTemplateVars(options.key, fundName, currency);
 
@@ -1349,7 +1349,7 @@ export function buildEmailTemplatePreview(options: {
     case 'transactionSummary':
       return buildTransactionSummaryEmailPayload(
         {
-          to: 'preview@amanahcoop.org',
+          to: 'preview@jirancoop.org',
           recipientName: sample.recipientName,
           fundName,
           currency,
@@ -1422,8 +1422,8 @@ export function buildMemberCodeUpdatedEmailPayload(options: {
   adminName: string;
   fundName: string;
 }): { subject: string; text: string; html: string } {
-  const safeFundName = options.fundName.trim() || 'Amanah Cooperative Treasury';
-  const subject = `[Amanah] Member ID Updated: ${options.previousMemberCode} → ${options.newMemberCode}`;
+  const safeFundName = options.fundName.trim() || 'Jiran Joint Capital & Housing Fund';
+  const subject = `[Jiran] Member ID Updated: ${options.previousMemberCode} → ${options.newMemberCode}`;
   const profileUrl = resolveSafeEmailActionUrl('/dashboard?page=my-profile');
 
   const text = [

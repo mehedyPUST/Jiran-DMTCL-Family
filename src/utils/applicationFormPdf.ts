@@ -35,7 +35,7 @@ export function buildMembershipApplicationPdfFileName(
   const dateStamp = date.toISOString().slice(0, 10);
   const slug =
     sanitizeCapitalizedFileSegment(input.memberCode || input.applicantName) || 'Applicant';
-  return `Amanah-Digital-Agreement-${slug}-${dateStamp}.pdf`;
+  return `Jiran-Digital-Agreement-${slug}-${dateStamp}.pdf`;
 }
 
 /**
@@ -236,7 +236,7 @@ function renderMainAgreementSection(
     memberCode,
     status,
     submittedAt,
-    fundName = 'Amanah Cooperative',
+    fundName = 'Jiran Cooperative',
     registrationDetails: reg,
   } = input;
 
@@ -327,7 +327,7 @@ function renderMainAgreementSection(
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(profile.headerCharterSize);
   const charterLines = doc.splitTextToSize(
-    'Shariah-Compliant · Interest-Free Qard Hasan · Constitution (Articles 1–22 · Rev. Dec 2026 · VISION-36)',
+    'Shariah-Compliant · Interest-Free Qard Hasan · Jiran Constitution (2027–2031)',
     headerLeftW
   ) as string[];
   if (!dryRun) {
@@ -1046,7 +1046,7 @@ function renderMainAgreementSection(
   const agreement = reg.digitalAgreement;
   const declarationText =
     agreement?.declarationText ||
-    `I hereby declare that all personal, address, employment, and nominee information provided in this membership application is true, accurate, and complete. By signing and submitting this application, I execute my official Digital Membership Agreement with ${fundName} and agree to abide by the Constitution Charter (Articles 1–22 · Rev. Dec 2026 · VISION-36) and governance policies, including monthly savings obligations and Shariah-compliant interest-free Qard Hasan principles.`;
+    `I hereby declare that all personal, address, employment, and nominee information provided in this membership application is true, accurate, and complete. By signing and submitting this application, I execute my official Digital Membership Agreement with ${fundName} and agree to abide by the Jiran Constitution Charter (2027–2031) and governance policies, including monthly savings obligations and Shariah-compliant interest-free Qard Hasan principles.`;
   const agreementMetaLine = agreement
     ? `Agreement ID: ${agreement.agreementId}  ·  Signed: ${formatDateTime(agreement.signedAt)}${
         agreement.activatedAt ? `  ·  Activated: ${formatDateTime(agreement.activatedAt)}` : ''
@@ -1294,7 +1294,7 @@ function renderMainAgreementSection(
 }
 
 /**
- * Builds the official A4 jsPDF document for an Amanah Cooperative Membership
+ * Builds the official A4 jsPDF document for a Jiran Cooperative Membership
  * Application & Digital Agreement, automatically selecting the most legible
  * layout density so the complete Main Agreement (Sections 01 through Digital
  * Agreement & Signatures, including optional Bank Info and Social Media)
@@ -1375,7 +1375,7 @@ export async function buildMembershipApplicationPdfDocument(
     memberCode,
     status,
     submittedAt,
-    fundName = 'Amanah Cooperative',
+    fundName = 'Jiran Cooperative',
     registrationDetails: reg,
   } = input;
 
@@ -1783,7 +1783,7 @@ export async function buildMembershipApplicationPdfDocument(
 
 /**
  * Generates and downloads a well-organized, official A4 PDF of a
- * submitted Amanah Cooperative Membership Application Form, laid out so
+ * submitted Jiran Cooperative Membership Application Form, laid out so
  * the full application and agreement always stay cleanly onto Page 1.
  *
  * All labels and dropdown values (gender, marital status, relation, addresses)

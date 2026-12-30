@@ -116,7 +116,7 @@ export const MAX_AGENDA_PDF_BYTES = 10 * 1024 * 1024;
 
 export function buildMinutesPlainText(meeting: CoopMeeting): string {
   const lines: string[] = [
-    `AMANAH COOPERATIVE — OFFICIAL MEETING MINUTES`,
+    `JIRAN COOPERATIVE — OFFICIAL MEETING MINUTES`,
     `Title: ${meeting.title}`,
     `Date & Time: ${formatDateTime(meeting.scheduledFor)}`,
     `Hosted By: ${meeting.createdByName}`,

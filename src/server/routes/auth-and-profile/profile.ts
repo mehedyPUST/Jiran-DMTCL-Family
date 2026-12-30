@@ -890,7 +890,7 @@ apiRouter.patch('/profile', requireAuth, async (req: AuthenticatedRequest, res) 
 
       let existingDetails: UserRegistrationDetails = {
         dateOfBirth: '',
-        referenceMemberName: 'Amanah Administrator',
+        referenceMemberName: 'Jiran Administrator',
         mobile,
         occupation: occupation || '',
         companyOrganization: companyOrganization || '',
@@ -1121,7 +1121,7 @@ apiRouter.patch(
 
           let existingDetails: UserRegistrationDetails = {
             dateOfBirth: '',
-            referenceMemberName: 'Amanah Administrator',
+            referenceMemberName: 'Jiran Administrator',
             mobile: ch.mobile || '',
             occupation: ch.occupation || '',
             companyOrganization: ch.companyOrganization || '',

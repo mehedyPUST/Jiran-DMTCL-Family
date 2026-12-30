@@ -503,7 +503,7 @@ export function About({ embedded = false }: { embedded?: boolean }) {
         </div>
       </section>
 
-      {/* Section 4: VISION-36 & Long-Term Ummah Aspirations (Articles 19–20) */}
+      {/* Section 4: 2027–2031 Housing Fund & Long-Term Goals */}
       <section className="space-y-5">
         <div className="space-y-1.5 pb-4 border-b border-slate-200/75 dark:border-[#163948]">
           <div className="text-[13px] font-semibold text-emerald-700 dark:text-[#00ED64]">

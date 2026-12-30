@@ -790,7 +790,7 @@ export function SignInForm() {
                     className="p-3 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/40 text-xs text-rose-700 dark:text-rose-300 leading-relaxed space-y-1.5"
                   >
                     <p>{error}</p>
-                    {error.includes('Join Amanah') && (
+                    {error.includes('Join Jiran') && (
                       <Link
                         href="/signup-and-agreement"
                         className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
@@ -921,7 +921,7 @@ export function SignInForm() {
 
           <div className="h-px bg-slate-200/80 dark:bg-[#163948]" aria-hidden="true" />
 
-          {/* New to Amanah Section */}
+          {/* New to Jiran Section */}
           <div className="space-y-2.5">
             <div className="text-xs font-semibold tracking-tight text-slate-600 dark:text-slate-300">
               {tAuth('mobileGate.newToAmanah')}
@@ -1212,7 +1212,7 @@ export function SignInForm() {
                     className="p-3.5 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/40 text-[13px] text-rose-700 dark:text-rose-300 leading-relaxed space-y-2"
                   >
                     <p>{error}</p>
-                    {error.includes('Join Amanah') && (
+                    {error.includes('Join Jiran') && (
                       <Link
                         href="/signup-and-agreement"
                         className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"

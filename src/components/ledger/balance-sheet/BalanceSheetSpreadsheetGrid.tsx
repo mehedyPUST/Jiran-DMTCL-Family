@@ -410,7 +410,7 @@ export function BalanceSheetSpreadsheetGrid({
               </button>
             </th>
 
-            {/* L: Closing — Net Amanah */}
+            {/* L: Closing — Net Jiran */}
             <th
               scope="col"
               className="min-w-[94px] px-2 py-2 text-right border-r border-b-2 border-sky-200 dark:border-sky-900 bg-[#e0f2fe] dark:bg-[#0c314f] text-sky-950 dark:text-sky-100 whitespace-nowrap"
@@ -825,7 +825,7 @@ export function BalanceSheetSpreadsheetGrid({
                       : '—'}
                   </td>
 
-                  {/* L: Closing — Net Amanah & M: Closing — Comment */}
+                  {/* L: Closing — Net Jiran & M: Closing — Comment */}
                   {(() => {
                     const closeNet = getClosingNetAmanah(row);
                     const closeComment = getClosingCommentMeta(row);

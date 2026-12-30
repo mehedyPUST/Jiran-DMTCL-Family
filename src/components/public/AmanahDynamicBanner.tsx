@@ -384,7 +384,7 @@ export function AmanahDynamicBanner({
   voteThresholdNumerator = 3,
   voteThresholdDenominator = 4,
   projectStartDate = '2027-01-01',
-  maturityDate = '2036-12-31',
+  maturityDate = '2031-12-31',
   headline,
   subtitlePrimary,
   subtitleSecondary,
@@ -397,7 +397,7 @@ export function AmanahDynamicBanner({
 
   const computed = useMemo(() => {
     const startYear = parseYear(projectStartDate) ?? 2027;
-    const endYear = parseYear(maturityDate) ?? 2036;
+    const endYear = parseYear(maturityDate) ?? 2031;
     const visionTag = tBanner('visionTag', {
       year: toLocaleDigits(String(endYear).slice(-2), locale),
     });

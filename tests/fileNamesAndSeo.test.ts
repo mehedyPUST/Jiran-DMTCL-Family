@@ -21,7 +21,7 @@ describe('semantic download filenames and header safety', () => {
         dateStamp: '2026-12-14',
         ext: '.PDF',
       })
-    ).toBe('Amanah-Qard-Hasan-Dossier-LN-2026-004-2026-12-14.pdf');
+    ).toBe('Jiran-Qard-Hasan-Dossier-LN-2026-004-2026-12-14.pdf');
     expect(
       buildSemanticDownloadFileName({
         category: 'statement-of-account',
@@ -29,7 +29,7 @@ describe('semantic download filenames and header safety', () => {
         dateStamp: '2026-12-14',
         ext: 'pdf',
       })
-    ).toBe('Amanah-Statement-of-Account-Coop-All-2026-12-14.pdf');
+    ).toBe('Jiran-Statement-of-Account-Coop-All-2026-12-14.pdf');
   });
 
   it('strips CRLF, quotes, and path separators from Content-Disposition headers', () => {

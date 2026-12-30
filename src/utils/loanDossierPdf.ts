@@ -400,7 +400,7 @@ export async function buildLoanSignedDossierPdf(params: {
   fundName?: string;
 }): Promise<{ pdf: jsPDF; filename: string; totalPages: number }> {
   const { loan, docData } = params;
-  const fundName = docData.fundName || params.fundName || 'Amanah Cooperative Society';
+  const fundName = docData.fundName || params.fundName || 'Jiran Joint Capital & Housing Fund';
   const pdf = new jsPDF({ unit: 'mm', format: 'a4' });
   const ccy = docData.request.currency || 'BDT';
 
@@ -419,7 +419,7 @@ export async function buildLoanSignedDossierPdf(params: {
       400
     ),
     generateAgreementQrDataUrl(
-      `AMANAH-QARD-HASAN|APP:${docData.applicationId}|LOAN:${docData.loanId}|SHA256:${docData.documentSha256}`,
+      `JIRAN-QARD-HASAN|APP:${docData.applicationId}|LOAN:${docData.loanId}|SHA256:${docData.documentSha256}`,
       200
     ).catch(() => null),
   ]);

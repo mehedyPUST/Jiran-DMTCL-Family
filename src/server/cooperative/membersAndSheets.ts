@@ -422,9 +422,9 @@ export function buildGoogleSheetsBlueprint(
       'Closing Cumul Qard',
       'Closing Qard Due',
       'Status',
-      'Prev Net Amanah',
+      'Prev Net Jiran',
       'Prev Comment',
-      'Closing Net Amanah',
+      'Closing Net Jiran',
       'Closing Comment',
     ],
     ...balanceSheet.rows.map((r) => {
@@ -519,7 +519,7 @@ export function buildGoogleSheetsBlueprint(
     ['Verified Repayments (+)', totalRepaid, 'Installments returned to fund'],
     ['Central Fund Balance (=)', centralBalance, 'Live available cooperative treasury'],
     ['Active Members', state.users.filter((u) => u.status === 'active').length, 'Eligible voters'],
-    ['Last Blueprint Generated', new Date().toISOString(), 'Amanah'],
+    ['Last Blueprint Generated', new Date().toISOString(), 'Jiran'],
   ];
 
   const memberSummaries = buildMemberSummaries(state).filter((m) => !isAdminOnlyUser(m));

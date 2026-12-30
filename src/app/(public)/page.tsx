@@ -12,7 +12,7 @@ import { isAdminOnlyUser } from '../../utils/roles.ts';
 
 export const dynamic = 'force-dynamic';
 
-function parseYearFromIso(iso?: string, fallback = 2036): number {
+function parseYearFromIso(iso?: string, fallback = 2031): number {
   const m = iso?.match(/^(\d{4})/);
   return m ? Number(m[1]) : fallback;
 }
@@ -31,7 +31,7 @@ export default async function HomePage() {
     ? dbState.loans.filter((l) => l.status === 'repaid').length
     : 0;
   const startYear = parseYearFromIso(fundConfig?.projectStartDate, 2027);
-  const maturityYear = parseYearFromIso(fundConfig?.maturityDate, 2036);
+  const maturityYear = parseYearFromIso(fundConfig?.maturityDate, 2031);
   const termYears = Math.max(1, maturityYear - startYear);
   const maxMembersCap = fundConfig?.maxMembersCap ?? 20;
 

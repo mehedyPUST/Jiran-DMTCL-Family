@@ -945,7 +945,7 @@ export function verifyDigitalAgreementByToken(
   }
 
   const needle = cleaned.toUpperCase();
-  const projectHeading = state.fundConfig?.fundName?.trim() || 'Amanah Cooperative';
+  const projectHeading = state.fundConfig?.fundName?.trim() || 'Jiran Cooperative';
 
   for (const user of state.users || []) {
     let reg: UserRegistrationDetails | undefined;
@@ -987,7 +987,7 @@ export function verifyDigitalAgreementByToken(
           applicantName: user.name,
           memberCode: user.memberCode,
           submittedAt: user.joinedAt,
-          fundName: 'Amanah Cooperative',
+          fundName: 'Jiran Cooperative',
           signedAt: reg.digitalAgreement?.signedAt,
         }).toUpperCase()
       );

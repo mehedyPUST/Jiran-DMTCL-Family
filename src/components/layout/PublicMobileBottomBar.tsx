@@ -397,7 +397,7 @@ export function PublicMobileBottomBar() {
             </span>
           </Link>
 
-          {/* 3. Amanah Dashboard */}
+          {/* 3. Jiran Dashboard */}
           <Link
             href={isAuthenticated ? '/dashboard' : '/login'}
             onClick={() => {

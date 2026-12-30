@@ -93,10 +93,10 @@ export function buildSemanticDownloadFileName(params: {
 }): string {
   const ext = sanitizeExtension(params.ext);
   const formatSegment = ext === 'pdf' ? formatPdfFileSegment : sanitizeFileSegment;
-  const fallbackPrefix = ext === 'pdf' ? 'Amanah' : 'amanah';
+  const fallbackPrefix = ext === 'pdf' ? 'Jiran' : 'jiran';
   const fallbackCategory = ext === 'pdf' ? 'Document' : 'document';
 
-  const prefix = formatSegment(params.prefix || 'amanah', 20) || fallbackPrefix;
+  const prefix = formatSegment(params.prefix || 'jiran', 20) || fallbackPrefix;
   const category = formatSegment(params.category, 40) || fallbackCategory;
   const scope = formatSegment(params.scope, 36);
   const dateStamp = sanitizeFileSegment(params.dateStamp || getIsoDateStamp(), 16);
@@ -109,7 +109,7 @@ export function buildSemanticDownloadFileName(params: {
  * Strips path separators, quotes, CR/LF, and control characters so a filename
  * is always safe inside an HTTP Content-Disposition header.
  */
-export function sanitizeHeaderFileName(filename: string, fallback = 'amanah-document'): string {
+export function sanitizeHeaderFileName(filename: string, fallback = 'jiran-document'): string {
   const base = String(filename || '')
     .replace(/[\u0000-\u001F\u007F]/g, '')
     .split(/[\\/]/)

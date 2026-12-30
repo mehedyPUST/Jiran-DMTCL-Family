@@ -746,7 +746,7 @@ html.dark .amanah-ambient-canvas {
   }
 }
 
-/* Natural left/start typography alignment across Amanah cards for clean scanning in both EN & BN */
+/* Natural left/start typography alignment across Jiran cards for clean scanning in both EN & BN */
 :is(
   .amanah-card-emerald,
   .amanah-card-teal,

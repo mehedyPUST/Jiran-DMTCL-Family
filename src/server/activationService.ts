@@ -11,7 +11,7 @@ import { computeSha256Hash, decryptSensitiveObject, encryptSensitiveObject } fro
 import type { StoredUser, DatabaseState } from './database.ts';
 
 export const DIGITAL_AGREEMENT_CHARTER_VERSION =
-  'Constitution Charter (Articles 1–22 · Rev. Dec 2026 · VISION-36: 2027–2036)';
+  'Jiran Constitution Charter (2027–2031)';
 
 export function buildDigitalAgreementRecord(params: {
   applicantName: string;
@@ -21,7 +21,7 @@ export function buildDigitalAgreementRecord(params: {
   signedAt: string;
   activatedAt?: string;
 }): DigitalAgreementRecord {
-  const fundLabel = params.fundName?.trim() || 'Amanah Cooperative';
+  const fundLabel = params.fundName?.trim() || 'Jiran Cooperative';
   const declarationText = `I hereby declare that all personal, address, employment, and nominee information provided in this membership application is true, accurate, and complete. By signing and submitting this application, I execute my official Digital Membership Agreement with ${fundLabel} and agree to abide by the ${DIGITAL_AGREEMENT_CHARTER_VERSION}, monthly savings obligations, and Shariah-compliant interest-free Qard Hasan governance principles.`;
 
   const canonicalPayload = {
@@ -180,7 +180,7 @@ function generateRangeScopedAmanahMemberId(
 }
 
 /**
- * Generates the next unique official Amanah Member ID reserved for self-registration
+ * Generates the next unique official Jiran Member ID reserved for self-registration
  * and applicant approval/activation strictly within AC001–AC025.
  */
 export function generateNextAmanahMemberId(
@@ -197,7 +197,7 @@ export function generateNextAmanahMemberId(
 }
 
 /**
- * Generates the next unique Amanah Member ID reserved for accounts created directly
+ * Generates the next unique Jiran Member ID reserved for accounts created directly
  * by an administrator in the Admin Panel, sequentially within AC050–AC100.
  */
 export function generateNextAdminCreatedMemberId(
@@ -452,7 +452,7 @@ export function verifyMemberActivationInState(
       ok: false,
       code: 'AGREEMENT_REQUIRED',
       message:
-        'Please confirm the final Amanah membership agreement checkbox before activating your account.',
+        'Please confirm the final Jiran membership agreement checkbox before activating your account.',
     };
   }
 
@@ -501,7 +501,7 @@ export function verifyMemberActivationInState(
     return {
       ok: false,
       code: 'NO_ACTIVATION_ISSUED',
-      message: 'Activation credentials have not been issued yet. Contact an Amanah administrator.',
+      message: 'Activation credentials have not been issued yet. Contact a Jiran administrator.',
     };
   }
 
@@ -517,7 +517,7 @@ export function verifyMemberActivationInState(
     return {
       ok: false,
       code: 'TOO_MANY_ATTEMPTS',
-      message: `Too many incorrect activation attempts. Please wait ${minsLeft} minute(s) or ask an Amanah administrator to resend your activation email.`,
+      message: `Too many incorrect activation attempts. Please wait ${minsLeft} minute(s) or ask a Jiran administrator to resend your activation email.`,
     };
   }
 
@@ -545,7 +545,7 @@ export function verifyMemberActivationInState(
       ok: false,
       code: 'INVALID_ACTIVATION_CODES',
       message:
-        'The Member ID or 6-digit Activation OTP does not match. Please double-check your activation email or ask an Amanah administrator to resend it.',
+        'The Member ID or 6-digit Activation OTP does not match. Please double-check your activation email or ask a Jiran administrator to resend it.',
     };
   }
 
@@ -626,7 +626,7 @@ export function verifyMemberActivationInState(
     action: 'MEMBER_ACTIVATION_COMPLETED',
     resourceType: 'auth',
     resourceId: user.id,
-    summary: `${user.name} (${expectedCode}) verified Member ID & 6-digit OTP and confirmed final membership agreement to join Amanah`,
+    summary: `${user.name} (${expectedCode}) verified Member ID & 6-digit OTP and confirmed final membership agreement to join Jiran`,
     payload: {
       userId: user.id,
       memberCode: expectedCode,

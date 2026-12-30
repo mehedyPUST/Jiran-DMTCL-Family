@@ -1,4 +1,4 @@
-# Amanah
+# Jiran (জীরান)
 
 An encrypted, Shariah-governed cooperative fund management and member community platform built with **Next.js 16 (App Router)**, **Express 5**, **TypeScript**, and **Tailwind CSS v4**. Members contribute monthly via Bank or Mobile Financial Services (MFS), track repayment schedules and participation streaks, democratically vote on 0% interest **Qard Hasan** loans using an anonymized 2/3 supermajority quorum, collaborate in a moderated **Community** hub with encrypted 1-on-1 messaging, and transition accumulated capital into vetted Halal real-economy investments upon reaching a pre-specified maturity date.
 
@@ -144,7 +144,7 @@ Copy `.env.example` to `.env` and configure values as needed:
 IMAGEKIT_PRIVATE_KEY= # ImageKit.io Private API Key (server-side PDF & photo uploads)
 IMAGEKIT_PUBLIC_KEY=  # Optional ImageKit.io Public Key reference
 IMAGEKIT_URL_ENDPOINT= # Optional ImageKit.io URL Endpoint (e.g. https://ik.imagekit.io/your_id)
-IMAGEKIT_FOLDER=      # Optional destination folder inside ImageKit.io (defaults to /amanah)
+IMAGEKIT_FOLDER=      # Optional destination folder inside ImageKit.io (defaults to /jiran)
 ENCRYPTION_KEY=       # Optional 64-char hex key for AES-256-GCM encryption (falls back to SHA-256 of JWT_SECRET)
 JWT_SECRET=           # Secret for signing HttpOnly JWT session cookies & onboarding tokens
 MONGODB_URI=          # Optional MongoDB Atlas URI (falls back to data/amanah-database.json if omitted)
@@ -159,11 +159,11 @@ FIREBASE_PROJECT_ID=  # Optional override for firebase-applet-config.json projec
 
 ## Export Policy
 
-Amanah provides transparent, self-service and assisted record exports so every cooperative member can obtain an accurate summary of their contributions, Qard Hasan loan repayments, and cooperative equity for personal accounting, Zakat calculation, or external verification.
+Jiran provides transparent, self-service and assisted record exports so every cooperative member can obtain an accurate summary of their contributions, Qard Hasan loan repayments, and cooperative equity for personal accounting, Zakat calculation, or external verification.
 
 ### 1. Member Self-Service Exports (Personal Records)
 Active authenticated members can download their personal financial records anytime from **Dashboard -> Transaction History**:
-- **CSV Ledger Summary (`Export CSV`)**: Downloads a UTF-8 spreadsheet (`amanah-transactions-YYYY-MM-DD.csv`) scoped to your current filters (type, status, and search query). Columns include transaction type, member code/name, description, billing or due period, submission/verification timestamp, payment channel/provider, reference ID, status, and amount.
+- **CSV Ledger Summary (`Export CSV`)**: Downloads a UTF-8 spreadsheet (`jiran-transactions-YYYY-MM-DD.csv`) scoped to your current filters (type, status, and search query). Columns include transaction type, member code/name, description, billing or due period, submission/verification timestamp, payment channel/provider, reference ID, status, and amount.
 - **PDF Financial Statement (`Download PDF Statement`)**: Generates an itemized A4 statement summarizing your approved monthly contributions, active loan balance, verified installment repayments, and chronological ledger entries.
 - **Annual Zakat & Equity Statement (`Zakat & Equity PDF`)**: Generates an annual cooperative equity summary showing paid-in contributions, distributed post-maturity Halal profit dividends, outstanding Qard Hasan liabilities, net cooperative equity, and an indicative `2.5%` Zakat reference calculation.
 
@@ -195,7 +195,7 @@ If a member cannot access the self-service dashboard (for example, following acc
 
 ## Development History
 
-Chronological summary of major engineering milestones across the **Amanah** cooperative platform:
+Chronological summary of major engineering milestones across the **Jiran** cooperative platform:
 
 1. **Foundation & Security-First Monolith (`Next.js 16` + `Express` + Cryptographic Vault)**
    - Unified Next.js App Router frontend and Express API server on port `3000` with security headers, rate-limited endpoints (`rateLimit.ts`), and HttpOnly JWT cookie sessions (`auth.ts`).
@@ -213,7 +213,7 @@ Chronological summary of major engineering milestones across the **Amanah** coop
 5. **Immutable Audit Chain, Governance Desk & Google Sheets Integration**
    - Implemented sequential SHA-256 hash-chained `SystemAuditLogsView` (with before/after diffs, chain integrity verification, and JSON/CSV proof exports) and live-streamed `AdminAuditLog` (`Site Activity`).
    - Consolidated cooperative oversight into `MemberRegistrySection`, `ManagerDeskView`, `AdminSiteSettingsView`, `HalalProjectsView` (post-maturity pro-rata profit distributions), and `GoogleSheetSyncCard` for 7-tab Google Sheets & Gmail sync.
-6. **Community Hub, Direct Messages & Cooperative Expansion (VISION-36)**
+6. **Community Hub, Direct Messages & Cooperative Expansion (2027–2031)**
    - Built `CommunityView` supporting categorized posts, image attachments, multi-reactions, threaded comments, interactive single/multi-choice `CommunityPoll`s, `@mention` autocomplete/alerts, and AES-256-GCM encrypted 1-on-1 Direct Messages.
    - Added 2-stage Firebase Google Sign-In (`googleAuth.ts`) feeding progressive KYC (`/signup?mode=google`), Nominee registration & share-percentage validation (`NomineeDetailsList`), `ManagerCycleView` & `ManagerRotationTimeline` round-robin tenure scheduling, `MyAmanahView`, `MemberPublicProfileView`, Gemini AI payment slip OCR extraction (`geminiService.ts`), and RFC 6238 TOTP Two-Factor Authentication (`totp.ts`).
 7. **ImageKit.io Storage for User-Uploaded PDFs & Photos**

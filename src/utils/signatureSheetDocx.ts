@@ -393,7 +393,7 @@ export async function generateAndDownloadSignatureSheetDocx(
   );
 
   const doc = new Document({
-    creator: 'Amanah Cooperative',
+    creator: 'Jiran Cooperative',
     title: title.trim() || 'সদস্য তালিকা ও স্বাক্ষর',
     sections: [
       {
@@ -418,7 +418,7 @@ export async function generateAndDownloadSignatureSheetDocx(
 
   const blob = await Packer.toBlob(doc);
   const dateTag = new Date().toISOString().slice(0, 10);
-  const fileName = options.fileName || `amanah-member-signatures-${dateTag}.docx`;
+  const fileName = options.fileName || `jiran-member-signatures-${dateTag}.docx`;
   triggerBlobDownload(blob, fileName);
 
   return {

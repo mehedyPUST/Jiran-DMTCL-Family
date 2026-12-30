@@ -127,7 +127,7 @@ export function exportBalanceSheetPdf({
     // Prev cumulative (4 cols = 296 pt)
     { key: 'pSavings', label: 'Savings', width: 68, align: 'right' as const },
     { key: 'pDue', label: 'Due Qard', width: 66, align: 'right' as const },
-    { key: 'pNet', label: 'Net Amanah', width: 70, align: 'right' as const },
+    { key: 'pNet', label: 'Net Jiran', width: 70, align: 'right' as const },
     { key: 'pComment', label: 'Comment', width: 92, align: 'left' as const },
     // This month transactions (3 cols = 204 pt)
     { key: 'cSavings', label: 'Savings', width: 68, align: 'right' as const },
@@ -136,7 +136,7 @@ export function exportBalanceSheetPdf({
     // Closing summary (4 cols = 358 pt)
     { key: 'nSavings', label: 'Savings', width: 72, align: 'right' as const },
     { key: 'nDue', label: 'Due Qard', width: 68, align: 'right' as const },
-    { key: 'nNet', label: 'Net Amanah', width: 74, align: 'right' as const },
+    { key: 'nNet', label: 'Net Jiran', width: 74, align: 'right' as const },
   ];
   const usedWidth = fixedCols.reduce((sum, c) => sum + c.width, 0);
   const colDefs = [

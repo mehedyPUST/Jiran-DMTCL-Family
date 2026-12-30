@@ -56,7 +56,7 @@ apiRouter.post('/auth/login', authRateLimiter, async (req, res) => {
     if (state.users.length === 0) {
       res.status(401).json({
         error:
-          'No member accounts exist yet. Use "Join Amanah" to register the first cooperative administrator account.',
+          'No member accounts exist yet. Use "Join Jiran" to register the first cooperative administrator account.',
       });
       return;
     }
@@ -108,7 +108,7 @@ apiRouter.post('/auth/login', authRateLimiter, async (req, res) => {
           fundName: state.fundConfig.fundName,
         },
         message:
-          'Your application has been approved. Enter your official Member ID and 6-digit Activation OTP to confirm your final agreement and activate your Amanah account.',
+          'Your application has been approved. Enter your official Member ID and 6-digit Activation OTP to confirm your final agreement and activate your Jiran account.',
       });
       return;
     }
@@ -167,7 +167,7 @@ apiRouter.post('/auth/google', authRateLimiter, async (req, res) => {
     if (state.users.length === 0) {
       res.status(401).json({
         error:
-          'No member accounts exist yet. Use "Join Amanah" to register the first cooperative administrator account.',
+          'No member accounts exist yet. Use "Join Jiran" to register the first cooperative administrator account.',
       });
       return;
     }
@@ -187,7 +187,7 @@ apiRouter.post('/auth/google', authRateLimiter, async (req, res) => {
     if (!user) {
       res.status(401).json({
         error:
-          'No Amanah account is registered with this Gmail address. Please use your registered Gmail or apply via Join Amanah.',
+          'No Jiran account is registered with this Gmail address. Please use your registered Gmail or apply via Join Jiran.',
       });
       return;
     }
@@ -210,7 +210,7 @@ apiRouter.post('/auth/google', authRateLimiter, async (req, res) => {
           fundName: state.fundConfig.fundName,
         },
         message:
-          'Your application has been approved. Enter your official Member ID and 6-digit Activation OTP to confirm your final agreement and activate your Amanah account.',
+          'Your application has been approved. Enter your official Member ID and 6-digit Activation OTP to confirm your final agreement and activate your Jiran account.',
       });
       return;
     }
@@ -334,7 +334,7 @@ apiRouter.post('/auth/activate-membership', authRateLimiter, async (req, res) =>
           to: activatedUser.email,
           memberName: activatedUser.name,
           memberCode: activatedUser.memberCode,
-          adminName: activatedUser.activationMeta?.issuedByName || 'Amanah Administration',
+          adminName: activatedUser.activationMeta?.issuedByName || 'Jiran Administration',
           fundName: nextState.fundConfig.fundName,
           activatedAtIso: activatedAt,
           templateOverrides: nextState.fundConfig.emailTemplates,

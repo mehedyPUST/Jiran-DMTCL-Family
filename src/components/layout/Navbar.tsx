@@ -122,7 +122,7 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Zone 3: Mobile shows User Avatar (if logged in) OR Join Amanah (if logged out).
+        {/* Zone 3: Mobile shows User Avatar (if logged in) OR Join Jiran (if logged out).
             Desktop retains full Language, PWA Update, Theme & Primary Actions. */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 xl:justify-self-end">
           {/* Desktop Controls */}
@@ -138,7 +138,7 @@ export function Navbar() {
             className="hidden lg:inline-flex"
           />
 
-          {/* Mobile Right Slot: Profile Avatar (logged in) or Join Amanah (logged out) */}
+          {/* Mobile Right Slot: Profile Avatar (logged in) or Join Jiran (logged out) */}
           <div className="lg:hidden flex items-center shrink-0">
             {authChecking ? (
               <Skeleton circle width={36} height={36} />
