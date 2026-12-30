@@ -6,14 +6,14 @@ import { prefetchSignUpPageState } from '../../../server/serverSideData.ts';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Join Amanah & Agreement — Amanah',
+  title: 'Join Jiran & Agreement — Jiran (জীরান)',
   description:
-    'Apply for membership in the Amanah Cooperative Fund and complete the digital membership agreement.',
+    'Apply for membership in the Jiran Joint Capital & Housing Fund and complete the digital membership agreement.',
   alternates: { canonical: '/signup-and-agreement' },
   openGraph: {
-    title: 'Join Amanah & Agreement — Amanah',
+    title: 'Join Jiran & Agreement — Jiran (জীরান)',
     description:
-      'Apply for membership in the Amanah Cooperative Fund and complete the digital membership agreement.',
+      'Apply for membership in the Jiran Joint Capital & Housing Fund and complete the digital membership agreement.',
     url: '/signup-and-agreement',
     type: 'website',
   },

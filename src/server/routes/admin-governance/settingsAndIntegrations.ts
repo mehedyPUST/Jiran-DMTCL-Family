@@ -6,7 +6,9 @@ import {
   assertStepUpTotp,
   broadcastRealtimeEvent,
   buildEmailTemplatePreview,
+  buildUserKycFolderSegment,
   checkImageKitHealth,
+  KYC_DOCUMENT_CATEGORIES,
   computeContributionRateReviewStatus,
   computeEmailQueueStats,
   decryptSensitiveObject,
@@ -282,6 +284,44 @@ export function registerSettingsAndIntegrationsRoutes(apiRouter: Router): void {
           }
         }
 
+        let validatedCommitteeSeatLimits:
+          | Record<'shura' | 'accounts' | 'bank_holders', number>
+          | undefined;
+        if (body.committeeSeatLimits !== undefined) {
+          const rawLimits = body.committeeSeatLimits as Partial<
+            Record<'shura' | 'accounts' | 'bank_holders', unknown>
+          > | null;
+          if (!rawLimits || typeof rawLimits !== 'object' || Array.isArray(rawLimits)) {
+            res.status(400).json({ error: 'Committee seat limits must be an object.' });
+            return;
+          }
+          const shuraLimit = Number(rawLimits.shura);
+          const accountsLimit = Number(rawLimits.accounts);
+          const bankHolderLimit = Number(rawLimits.bank_holders);
+          if (
+            !Number.isInteger(shuraLimit) ||
+            shuraLimit < 1 ||
+            shuraLimit > 20 ||
+            !Number.isInteger(accountsLimit) ||
+            accountsLimit < 1 ||
+            accountsLimit > 20 ||
+            !Number.isInteger(bankHolderLimit) ||
+            bankHolderLimit < 1 ||
+            bankHolderLimit > 20
+          ) {
+            res.status(400).json({
+              error: 'Each committee seat limit must be an integer between 1 and 20.',
+            });
+            return;
+          }
+          validatedCommitteeSeatLimits = {
+            shura: shuraLimit,
+            accounts: accountsLimit,
+            bank_holders: bankHolderLimit,
+          };
+        }
+
+        let committeeSeatLimitsChanged = false;
         const nextState = await updateDatabaseState((draft) => {
           const cfg = draft.fundConfig;
           const changes: Record<string, { from: unknown; to: unknown }> = {};
@@ -592,6 +632,21 @@ export function registerSettingsAndIntegrationsRoutes(apiRouter: Router): void {
               cfg.centralAccount = nextCentral;
             }
           }
+          if (validatedCommitteeSeatLimits) {
+            const prevLimits = cfg.committeeSeatLimits || {
+              shura: 3,
+              accounts: 3,
+              bank_holders: 3,
+            };
+            if (JSON.stringify(prevLimits) !== JSON.stringify(validatedCommitteeSeatLimits)) {
+              changes.committeeSeatLimits = {
+                from: prevLimits,
+                to: validatedCommitteeSeatLimits,
+              };
+              committeeSeatLimitsChanged = true;
+            }
+            cfg.committeeSeatLimits = validatedCommitteeSeatLimits;
+          }
           cfg.updatedAt = new Date().toISOString();
           cfg.updatedBy = viewer.name;
 
@@ -622,7 +677,14 @@ export function registerSettingsAndIntegrationsRoutes(apiRouter: Router): void {
         broadcastRealtimeEvent('config:updated', {
           projectStartDate: nextState.fundConfig.projectStartDate,
           maturityDate: nextState.fundConfig.maturityDate,
+          committeeSeatLimits: nextState.fundConfig.committeeSeatLimits,
         });
+        if (committeeSeatLimitsChanged) {
+          broadcastRealtimeEvent('committee:updated', {
+            action: 'COMMITTEE_SEAT_LIMITS_UPDATED',
+            seatLimits: nextState.fundConfig.committeeSeatLimits,
+          });
+        }
         broadcastRealtimeEvent('audit:updated', {
           action: 'FUND_POLICY_UPDATED',
           resourceType: 'config',
@@ -1483,6 +1545,60 @@ export function registerSettingsAndIntegrationsRoutes(apiRouter: Router): void {
           const { rawUrls } = collectVaultMediaUrls(state);
           const localUrls = rawUrls.filter((u) => u.startsWith('/api/uploads/'));
           const uploadsRoot = path.resolve(UPLOADS_DIR);
+          const ownerFolderByLocalUrl = new Map<string, string>();
+          for (const u of state.users || []) {
+            const folder = buildUserKycFolderSegment({
+              memberCode: u.memberCode,
+              userId: u.id,
+              fallbackName: u.name,
+            });
+            if (u.photoUrl?.startsWith('/api/uploads/')) {
+              ownerFolderByLocalUrl.set(u.photoUrl, folder);
+            }
+            if (u.encryptedRegistrationDetails) {
+              try {
+                const details = decryptSensitiveObject<{
+                  photoUrl?: string;
+                  nidFrontUrl?: string;
+                  nidBackUrl?: string;
+                  signatureUrl?: string;
+                  signedAgreementPdfUrl?: string;
+                  nomineePhotoUrl?: string;
+                  nomineeNidFrontUrl?: string;
+                  nomineeNidBackUrl?: string;
+                  nominees?: Array<{
+                    photoUrl?: string;
+                    identityFrontUrl?: string;
+                    identityBackUrl?: string;
+                  }>;
+                }>(u.encryptedRegistrationDetails);
+                const candidateUrls: Array<string | undefined> = [
+                  details.photoUrl,
+                  details.nidFrontUrl,
+                  details.nidBackUrl,
+                  details.signatureUrl,
+                  details.signedAgreementPdfUrl,
+                  details.nomineePhotoUrl,
+                  details.nomineeNidFrontUrl,
+                  details.nomineeNidBackUrl,
+                  ...(Array.isArray(details.nominees)
+                    ? details.nominees.flatMap((n) => [
+                        n?.photoUrl,
+                        n?.identityFrontUrl,
+                        n?.identityBackUrl,
+                      ])
+                    : []),
+                ];
+                for (const url of candidateUrls) {
+                  if (url?.startsWith('/api/uploads/')) {
+                    ownerFolderByLocalUrl.set(url, folder);
+                  }
+                }
+              } catch {
+                // Skip undecryptable registration details during owner lookup
+              }
+            }
+          }
 
           for (const localUrl of localUrls) {
             const safeName = path.basename(localUrl);
@@ -1519,6 +1635,10 @@ export function registerSettingsAndIntegrationsRoutes(apiRouter: Router): void {
                                 : safeName.startsWith('loan-repayment-slip')
                                   ? 'loan-repayment-slip'
                                   : 'document';
+            const userFolder = KYC_DOCUMENT_CATEGORIES.has(category)
+              ? ownerFolderByLocalUrl.get(localUrl) ||
+                buildUserKycFolderSegment({ subject: safeName })
+              : undefined;
             try {
               const buf = fs.readFileSync(filePath);
               const uploaded = await uploadToImageKit({
@@ -1526,6 +1646,7 @@ export function registerSettingsAndIntegrationsRoutes(apiRouter: Router): void {
                 base64Payload: buf.toString('base64'),
                 mimeType,
                 category,
+                userFolder,
                 config: cfg,
               });
               localMigratedMap.set(localUrl, { url: uploaded.url, fileId: uploaded.fileId });

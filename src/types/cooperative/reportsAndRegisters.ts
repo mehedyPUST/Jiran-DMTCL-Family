@@ -78,8 +78,8 @@ export interface MonthlySheetData {
 export type CommitteeKey = 'shura' | 'accounts' | 'bank_holders';
 
 export const COMMITTEE_SEAT_LIMITS: Record<CommitteeKey, number> = {
-  shura: 5,
-  accounts: 4,
+  shura: 3,
+  accounts: 3,
   bank_holders: 3,
 };
 
@@ -88,17 +88,42 @@ export const TOTAL_COMMITTEE_SEATS =
   COMMITTEE_SEAT_LIMITS.accounts +
   COMMITTEE_SEAT_LIMITS.bank_holders;
 
+export function resolveCommitteeSeatLimits(
+  config?: Pick<FundConfig, 'committeeSeatLimits'> | null
+): Record<CommitteeKey, number> {
+  const raw = config?.committeeSeatLimits;
+  const clamp = (val: unknown, fallback: number): number => {
+    const n = Number(val);
+    if (!Number.isInteger(n) || n < 1 || n > 20) return fallback;
+    return n;
+  };
+  return {
+    shura: clamp(raw?.shura, COMMITTEE_SEAT_LIMITS.shura),
+    accounts: clamp(raw?.accounts, COMMITTEE_SEAT_LIMITS.accounts),
+    bank_holders: clamp(raw?.bank_holders, COMMITTEE_SEAT_LIMITS.bank_holders),
+  };
+}
+
+export function getTotalCommitteeSeats(
+  limits: Record<CommitteeKey, number> = COMMITTEE_SEAT_LIMITS
+): number {
+  return limits.shura + limits.accounts + limits.bank_holders;
+}
+
 export type CommitteeEndDateMode = 'auto' | 'custom';
 
-export function areAllCommitteeSeatsFilled(counts: {
-  shuraCount: number;
-  accountsCount: number;
-  bankHolderCount: number;
-}): boolean {
+export function areAllCommitteeSeatsFilled(
+  counts: {
+    shuraCount: number;
+    accountsCount: number;
+    bankHolderCount: number;
+  },
+  limits: Record<CommitteeKey, number> = COMMITTEE_SEAT_LIMITS
+): boolean {
   return (
-    counts.shuraCount >= COMMITTEE_SEAT_LIMITS.shura &&
-    counts.accountsCount >= COMMITTEE_SEAT_LIMITS.accounts &&
-    counts.bankHolderCount >= COMMITTEE_SEAT_LIMITS.bank_holders
+    counts.shuraCount >= limits.shura &&
+    counts.accountsCount >= limits.accounts &&
+    counts.bankHolderCount >= limits.bank_holders
   );
 }
 

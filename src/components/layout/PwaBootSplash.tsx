@@ -84,7 +84,7 @@ export function PwaBootSplash() {
           <span aria-hidden="true" className="amanah-boot-ring amanah-boot-ring-inner" />
           <div className="amanah-boot-emblem">
             <img
-              src="/brand-logo-white.png"
+              src="/brand-logo.png"
               alt=""
               aria-hidden="true"
               width={88}
@@ -92,7 +92,7 @@ export function PwaBootSplash() {
               decoding="sync"
               fetchPriority="high"
               referrerPolicy="no-referrer"
-              className="w-full h-full object-contain"
+              className="w-full h-full object-cover"
             />
           </div>
         </div>

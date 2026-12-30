@@ -2,8 +2,10 @@ import type { Router } from 'express';
 
 import {
   IDENTITY_DOC_CATEGORIES,
+  KYC_DOCUMENT_CATEGORIES,
   authRateLimiter,
   buildContentDispositionHeader,
+  buildUserKycFolderSegment,
   createImageKitClientUploadAuth,
   fs,
   getImageKitConfig,
@@ -181,11 +183,21 @@ async function handleFileUpload(req: AuthenticatedRequest, res: Response) {
     // 1. Primary provider: ImageKit.io Media Storage (supports both PDFs & photos)
     const imagekitConfig = getImageKitConfig();
     if (imagekitConfig) {
+      const userFolder =
+        decoded.category && KYC_DOCUMENT_CATEGORIES.has(decoded.category)
+          ? buildUserKycFolderSegment({
+              memberCode: optionalUser?.memberCode,
+              userId: optionalUser?.id,
+              fallbackName: optionalUser?.name,
+              subject: explicitSubject || subject,
+            })
+          : undefined;
       const uploaded = await uploadToImageKit({
         fileName: decoded.filename,
         base64Payload: decoded.base64Payload,
         mimeType: decoded.mimeType,
         category: decoded.category,
+        userFolder,
         config: imagekitConfig,
       });
       res.json({
@@ -351,9 +363,19 @@ apiRouter.post('/upload/imagekit-auth', uploadRateLimiter, async (req: Authentic
       return;
     }
 
+    const userFolder = KYC_DOCUMENT_CATEGORIES.has(category)
+      ? buildUserKycFolderSegment({
+          memberCode: optionalUser?.memberCode,
+          userId: optionalUser?.id,
+          fallbackName: optionalUser?.name,
+          subject: explicitSubject || subject,
+        })
+      : undefined;
+
     const auth = createImageKitClientUploadAuth({
       category,
       subject,
+      userFolder,
       rawName,
       ext,
       isPdf,
@@ -409,7 +431,7 @@ apiRouter.get('/public/verify-agreement/:token', publicVerifyRateLimiter, async 
     if (!verification) {
       res.status(404).json({
         found: false,
-        projectHeading: state.fundConfig?.fundName?.trim() || 'Amanah Cooperative',
+        projectHeading: state.fundConfig?.fundName?.trim() || 'Jiran Cooperative',
         error: 'No digital membership agreement record matched this verification code.',
       });
       return;

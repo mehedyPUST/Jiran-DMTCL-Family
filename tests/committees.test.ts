@@ -60,6 +60,7 @@ function makeVault(users: StoredUser[]): DatabaseState {
       voteThresholdDenominator: 4,
       maturityDate: '2036-12-31',
       projectStartDate: '2026-01-01',
+      committeeSeatLimits: { shura: 5, accounts: 4, bank_holders: 3 },
       halalInvestmentThesis: 'Halal cooperative fund',
       updatedAt: '2026-01-01T00:00:00.000Z',
       updatedBy: 'System',
@@ -321,7 +322,7 @@ describe('Organizational structure & 1-year committees', () => {
     ).toThrow(/not currently assigned/i);
   });
 
-  it('allows setting automatic 1-year or custom effective period only when all 12 committee seats are filled', () => {
+  it('allows setting automatic 1-year or custom effective period only when all configured committee seats are filled', () => {
     const members = Array.from({ length: 8 }, (_, idx) =>
       makeUser({
         id: `m-${idx + 1}`,
@@ -330,6 +331,7 @@ describe('Organizational structure & 1-year committees', () => {
       })
     );
     const state = makeVault(members);
+    state.fundConfig.committeeSeatLimits = { shura: 5, accounts: 4, bank_holders: 3 };
     const actor = makeActor();
 
     // Create active term with 11/12 seats (Accounts has 3/4)
@@ -382,5 +384,29 @@ describe('Organizational structure & 1-year committees', () => {
         endDateMode: 'custom',
       })
     ).toThrow(/earlier than start date/i);
+  });
+
+  it('defaults committee seat limits to 3/3/3 per the Jiran constitution PDF', () => {
+    const members = Array.from({ length: 6 }, (_, idx) =>
+      makeUser({
+        id: `m-${idx + 1}`,
+        name: `Member ${idx + 1}`,
+        memberCode: `AC00${idx + 1}`,
+      })
+    );
+    const state = makeVault(members);
+    delete state.fundConfig.committeeSeatLimits;
+    const actor = makeActor();
+
+    const overview = buildCommitteesOverview(state);
+    expect(overview.seatLimits).toEqual({ shura: 3, accounts: 3, bank_holders: 3 });
+
+    expect(() =>
+      createCommitteeTermInState(state, actor, {
+        title: 'Over Limit',
+        startDate: '2027-01-01',
+        shuraMemberIds: ['m-1', 'm-2', 'm-3', 'm-4'],
+      })
+    ).toThrow(/seat limit exceeded/i);
   });
 });

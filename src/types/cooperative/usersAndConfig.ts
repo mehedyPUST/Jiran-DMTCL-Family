@@ -382,6 +382,7 @@ export interface FundConfig {
   loanSavingsCapPct?: number;
   monthlyDueDay?: number;
   registrationFeeAmount?: number;
+  committeeSeatLimits?: Record<'shura' | 'accounts' | 'bank_holders', number>;
   centralAccount?: CentralAccountConfig;
   halalInvestmentThesis: string;
   constitutionPdfUrl?: string;

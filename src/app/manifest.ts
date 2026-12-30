@@ -3,10 +3,10 @@ import type { MetadataRoute } from 'next';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
-    name: 'Amanah — Qard Hasan & Halal Fund Management',
-    short_name: 'Amanah',
+    name: 'Jiran (জীরান) — Joint Capital & Housing Fund Group',
+    short_name: 'Jiran',
     description:
-      'Encrypted Savings, Investment and Interest-Free Loan Fund platform (2027–2036) for monthly savings, 75% member-voted Qard Hasan interest-free loans, and Halal investments.',
+      'Jiran (জীরান) Joint Capital and Housing Fund platform (2027–2031) for monthly savings, Qard Hasan interest-free loans, and community housing.',
     start_url: '/',
     scope: '/',
     display: 'standalone',

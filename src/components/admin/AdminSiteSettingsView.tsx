@@ -23,15 +23,17 @@ import {
   Settings,
 } from 'lucide-react';
 import { queryKeys } from '../../lib/queryKeys.ts';
-import type {
-  CentralAccountConfig,
-  DashboardOverview,
-  DashboardSectionId,
-  FundConfig,
-  HalalProject,
-  LoanRequest,
-  MonthlyContributionRateEntry,
-  PublicUser,
+import {
+  COMMITTEE_SEAT_LIMITS,
+  resolveCommitteeSeatLimits,
+  type CentralAccountConfig,
+  type DashboardOverview,
+  type DashboardSectionId,
+  type FundConfig,
+  type HalalProject,
+  type LoanRequest,
+  type MonthlyContributionRateEntry,
+  type PublicUser,
 } from '../../types/cooperative.ts';
 import { api } from '../../utils/api.ts';
 import { subscribeRealtimeEvents } from '../../utils/realtimeClient.ts';
@@ -202,6 +204,12 @@ export function AdminSiteSettingsView({
   const [voteThresholdDenominator, setVoteThresholdDenominator] = useState(
     String(config?.voteThresholdDenominator ?? 4)
   );
+  const initialSeatLimits = resolveCommitteeSeatLimits(config);
+  const [shuraSeatLimit, setShuraSeatLimit] = useState(String(initialSeatLimits.shura));
+  const [accountsSeatLimit, setAccountsSeatLimit] = useState(String(initialSeatLimits.accounts));
+  const [bankHolderSeatLimit, setBankHolderSeatLimit] = useState(
+    String(initialSeatLimits.bank_holders)
+  );
   const [monthlyReportAutoEmail, setMonthlyReportAutoEmail] = useState<boolean>(
     config?.monthlyReportAutoEmail ?? true
   );
@@ -266,6 +274,10 @@ export function AdminSiteSettingsView({
     setRegistrationFeeAmount(String(cfg.registrationFeeAmount ?? 200));
     setVoteThresholdNumerator(String(cfg.voteThresholdNumerator ?? 3));
     setVoteThresholdDenominator(String(cfg.voteThresholdDenominator ?? 4));
+    const nextSeatLimits = resolveCommitteeSeatLimits(cfg);
+    setShuraSeatLimit(String(nextSeatLimits.shura));
+    setAccountsSeatLimit(String(nextSeatLimits.accounts));
+    setBankHolderSeatLimit(String(nextSeatLimits.bank_holders));
     setMonthlyReportAutoEmail(cfg.monthlyReportAutoEmail ?? true);
     setHalalThesis(cfg.halalInvestmentThesis);
     setCentralAccountDraft({
@@ -438,6 +450,9 @@ export function AdminSiteSettingsView({
       Number(registrationFeeAmount) !== (config.registrationFeeAmount ?? 200) ||
       Number(voteThresholdNumerator) !== (config.voteThresholdNumerator ?? 3) ||
       Number(voteThresholdDenominator) !== (config.voteThresholdDenominator ?? 4) ||
+      Number(shuraSeatLimit) !== resolveCommitteeSeatLimits(config).shura ||
+      Number(accountsSeatLimit) !== resolveCommitteeSeatLimits(config).accounts ||
+      Number(bankHolderSeatLimit) !== resolveCommitteeSeatLimits(config).bank_holders ||
       monthlyReportAutoEmail !== (config.monthlyReportAutoEmail ?? true) ||
       halalThesis.trim() !== (config.halalInvestmentThesis || '').trim() ||
       !areCentralAccountsEqual(centralAccountDraft, config.centralAccount)
@@ -462,6 +477,9 @@ export function AdminSiteSettingsView({
     registrationFeeAmount,
     voteThresholdNumerator,
     voteThresholdDenominator,
+    shuraSeatLimit,
+    accountsSeatLimit,
+    bankHolderSeatLimit,
     monthlyReportAutoEmail,
     halalThesis,
     centralAccountDraft,
@@ -557,6 +575,29 @@ export function AdminSiteSettingsView({
       return;
     }
 
+    const nextShuraSeats = Number(shuraSeatLimit);
+    const nextAccountsSeats = Number(accountsSeatLimit);
+    const nextBankHolderSeats = Number(bankHolderSeatLimit);
+    if (
+      !Number.isInteger(nextShuraSeats) ||
+      nextShuraSeats < 1 ||
+      nextShuraSeats > 20 ||
+      !Number.isInteger(nextAccountsSeats) ||
+      nextAccountsSeats < 1 ||
+      nextAccountsSeats > 20 ||
+      !Number.isInteger(nextBankHolderSeats) ||
+      nextBankHolderSeats < 1 ||
+      nextBankHolderSeats > 20
+    ) {
+      setModal({
+        mode: 'notice',
+        tone: 'red',
+        title: t('invalidCommitteeSeatsTitle'),
+        description: t('invalidCommitteeSeatsDesc'),
+      });
+      return;
+    }
+
     const effectiveYmClean = isValidYearMonth(monthlyContributionEffectiveMonth)
       ? monthlyContributionEffectiveMonth.trim()
       : currentMonthYm;
@@ -597,6 +638,12 @@ export function AdminSiteSettingsView({
             currency,
             months: maxInstallmentMonths,
           }),
+        },
+        {
+          label: t('detailCommitteeSizes'),
+          value: `${nextShuraSeats} / ${nextAccountsSeats} / ${nextBankHolderSeats} (${
+            nextShuraSeats + nextAccountsSeats + nextBankHolderSeats
+          })`,
         },
         {
           label: t('detailQuorumRule'),
@@ -642,6 +689,11 @@ export function AdminSiteSettingsView({
           maxMembersCap: Number(maxMembersCap),
           monthlyDueDay: Number(monthlyDueDay),
           registrationFeeAmount: Number(registrationFeeAmount),
+          committeeSeatLimits: {
+            shura: nextShuraSeats || COMMITTEE_SEAT_LIMITS.shura,
+            accounts: nextAccountsSeats || COMMITTEE_SEAT_LIMITS.accounts,
+            bank_holders: nextBankHolderSeats || COMMITTEE_SEAT_LIMITS.bank_holders,
+          },
           voteThresholdNumerator: quorumNum,
           voteThresholdDenominator: quorumDen,
           monthlyReportAutoEmail,
@@ -1361,6 +1413,12 @@ export function AdminSiteSettingsView({
                   setVoteThresholdNumerator={setVoteThresholdNumerator}
                   voteThresholdDenominator={voteThresholdDenominator}
                   setVoteThresholdDenominator={setVoteThresholdDenominator}
+                  shuraSeatLimit={shuraSeatLimit}
+                  setShuraSeatLimit={setShuraSeatLimit}
+                  accountsSeatLimit={accountsSeatLimit}
+                  setAccountsSeatLimit={setAccountsSeatLimit}
+                  bankHolderSeatLimit={bankHolderSeatLimit}
+                  setBankHolderSeatLimit={setBankHolderSeatLimit}
                   centralAccountDraft={centralAccountDraft}
                   setCentralAccountDraft={setCentralAccountDraft}
                   onSubmit={handleSavePolicy}

@@ -111,6 +111,12 @@ interface PolicySettingsTabProps {
   setVoteThresholdNumerator: (v: string) => void;
   voteThresholdDenominator: string;
   setVoteThresholdDenominator: (v: string) => void;
+  shuraSeatLimit: string;
+  setShuraSeatLimit: (v: string) => void;
+  accountsSeatLimit: string;
+  setAccountsSeatLimit: (v: string) => void;
+  bankHolderSeatLimit: string;
+  setBankHolderSeatLimit: (v: string) => void;
   centralAccountDraft: CentralAccountConfig;
   setCentralAccountDraft: (
     updater: CentralAccountConfig | ((prev: CentralAccountConfig) => CentralAccountConfig)
@@ -188,6 +194,12 @@ export function PolicySettingsTab({
   setVoteThresholdNumerator,
   voteThresholdDenominator,
   setVoteThresholdDenominator,
+  shuraSeatLimit,
+  setShuraSeatLimit,
+  accountsSeatLimit,
+  setAccountsSeatLimit,
+  bankHolderSeatLimit,
+  setBankHolderSeatLimit,
   centralAccountDraft,
   setCentralAccountDraft,
   onSubmit,
@@ -1023,6 +1035,67 @@ export function PolicySettingsTab({
                   required: previewRequiredVotes,
                 })}
               </span>
+            </div>
+          </div>
+
+          {/* Dynamic Committee Seat Limits */}
+          <div className="pt-4 border-t border-sky-200/70 dark:border-sky-900/50 space-y-3">
+            <div className="space-y-0.5">
+              <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
+                {t('committeeSeatLimitsHeading')}
+              </h4>
+              <p className="text-xs text-slate-600 dark:text-slate-400">
+                {t('committeeSeatLimitsDesc')}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+              <div>
+                <label className={settingsLabelCls}>{t('committeeSeatShuraLabel')}</label>
+                <input
+                  type="number"
+                  min={1}
+                  max={20}
+                  step={1}
+                  required
+                  value={shuraSeatLimit}
+                  onChange={(e) => setShuraSeatLimit(e.target.value)}
+                  className={settingsInputMonoCls}
+                />
+              </div>
+              <div>
+                <label className={settingsLabelCls}>{t('committeeSeatAccountsLabel')}</label>
+                <input
+                  type="number"
+                  min={1}
+                  max={20}
+                  step={1}
+                  required
+                  value={accountsSeatLimit}
+                  onChange={(e) => setAccountsSeatLimit(e.target.value)}
+                  className={settingsInputMonoCls}
+                />
+              </div>
+              <div>
+                <label className={settingsLabelCls}>{t('committeeSeatBankHoldersLabel')}</label>
+                <input
+                  type="number"
+                  min={1}
+                  max={20}
+                  step={1}
+                  required
+                  value={bankHolderSeatLimit}
+                  onChange={(e) => setBankHolderSeatLimit(e.target.value)}
+                  className={settingsInputMonoCls}
+                />
+              </div>
+            </div>
+            <div className="text-xs font-mono tabular-nums text-sky-800 dark:text-sky-300">
+              {t('committeeSeatTotalPreview', {
+                total:
+                  Math.max(0, Math.floor(Number(shuraSeatLimit) || 0)) +
+                  Math.max(0, Math.floor(Number(accountsSeatLimit) || 0)) +
+                  Math.max(0, Math.floor(Number(bankHolderSeatLimit) || 0)),
+              })}
             </div>
           </div>
         </div>

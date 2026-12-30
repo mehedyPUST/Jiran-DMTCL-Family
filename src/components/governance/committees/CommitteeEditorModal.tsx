@@ -32,8 +32,7 @@ import type {
 } from '../../../types/cooperative.ts';
 import {
   areAllCommitteeSeatsFilled,
-  COMMITTEE_SEAT_LIMITS,
-  TOTAL_COMMITTEE_SEATS,
+  getTotalCommitteeSeats,
 } from '../../../types/cooperative.ts';
 import {
   triggerHaptic,
@@ -60,6 +59,7 @@ export interface CommitteeEditorModalProps {
   saving: boolean;
   formError: string | null;
   activeTerm: CommitteeTerm | null;
+  seatLimits: Record<CommitteeKey, number>;
   editorCommitteeTab: CommitteeKey;
   onChangeCommitteeTab: (tab: CommitteeKey) => void;
   termTitleInput: string;
@@ -93,6 +93,7 @@ export function CommitteeEditorModal({
   saving,
   formError,
   activeTerm,
+  seatLimits,
   editorCommitteeTab,
   onChangeCommitteeTab,
   termTitleInput,
@@ -160,7 +161,8 @@ export function CommitteeEditorModal({
       : editorCommitteeTab === 'accounts'
         ? accountsIds
         : bankHolderIds;
-  const activeTabLimit = COMMITTEE_SEAT_LIMITS[editorCommitteeTab];
+  const activeTabLimit = seatLimits[editorCommitteeTab];
+  const totalCommitteeSeats = getTotalCommitteeSeats(seatLimits);
 
   const modalHeading =
     mode === 'renew'
@@ -276,19 +278,19 @@ export function CommitteeEditorModal({
                         key: 'shura' as const,
                         label: t('committees.shura.shortTitle'),
                         count: shuraIds.length,
-                        limit: 5,
+                        limit: seatLimits.shura,
                       },
                       {
                         key: 'accounts' as const,
                         label: t('committees.accounts.shortTitle'),
                         count: accountsIds.length,
-                        limit: 4,
+                        limit: seatLimits.accounts,
                       },
                       {
                         key: 'bank_holders' as const,
                         label: t('committees.bankHolders.shortTitle'),
                         count: bankHolderIds.length,
-                        limit: 3,
+                        limit: seatLimits.bank_holders,
                       },
                     ] as const
                   ).map((item) => {
@@ -476,11 +478,14 @@ export function CommitteeEditorModal({
               {(() => {
                 const totalSelectedSeats =
                   shuraIds.length + accountsIds.length + bankHolderIds.length;
-                const allSeatsFilled = areAllCommitteeSeatsFilled({
-                  shuraCount: shuraIds.length,
-                  accountsCount: accountsIds.length,
-                  bankHolderCount: bankHolderIds.length,
-                });
+                const allSeatsFilled = areAllCommitteeSeatsFilled(
+                  {
+                    shuraCount: shuraIds.length,
+                    accountsCount: accountsIds.length,
+                    bankHolderCount: bankHolderIds.length,
+                  },
+                  seatLimits
+                );
                 const displayedEndDate = !endDateManual && /^\d{4}-\d{2}-\d{2}$/.test(startDateInput)
                   ? addOneYearMinusOneDayClient(startDateInput)
                   : endDateInput;
@@ -517,7 +522,7 @@ export function CommitteeEditorModal({
                       >
                         {t('seatsFilledBadge', {
                           filled: totalSelectedSeats,
-                          total: TOTAL_COMMITTEE_SEATS,
+                          total: totalCommitteeSeats,
                         })}
                       </span>
                     </div>
@@ -533,7 +538,7 @@ export function CommitteeEditorModal({
                         ? t('modal.effectivePeriodUnlockedNote')
                         : t('modal.effectivePeriodLockedNote', {
                             filled: totalSelectedSeats,
-                            total: TOTAL_COMMITTEE_SEATS,
+                            total: totalCommitteeSeats,
                           })}
                     </p>
 

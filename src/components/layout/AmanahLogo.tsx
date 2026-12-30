@@ -20,9 +20,9 @@ export function AmanahLogo({
   decorative = false,
 }: AmanahLogoProps) {
   const isMark = variant === 'mark';
-  const src = isMark ? '/brand-logo-white.png' : '/brand-lockup.png';
+  const src = '/brand-logo.png';
   const themeBg = isMark
-    ? 'bg-[#047857] dark:bg-gradient-to-br dark:from-[#065f46] dark:to-[#042f2e] dark:ring-1 dark:ring-[#13aa52]/35 classic:bg-[#f85606] classic:shadow-[#f85606]/20'
+    ? 'bg-[#047857] dark:bg-[#042f2e] dark:ring-1 dark:ring-[#13aa52]/35 classic:bg-[#f85606] classic:shadow-[#f85606]/20'
     : 'bg-[#047857] dark:bg-[#064e3b] classic:bg-[#f85606]';
   return (
     <span
@@ -30,10 +30,10 @@ export function AmanahLogo({
     >
       <img
         src={src}
-        alt={decorative ? '' : 'Amanah'}
+        alt={decorative ? '' : 'Jiran'}
         aria-hidden={decorative || undefined}
         referrerPolicy="no-referrer"
-        className="w-full h-full object-contain"
+        className="w-full h-full object-cover"
       />
     </span>
   );

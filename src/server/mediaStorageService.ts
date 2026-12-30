@@ -186,13 +186,56 @@ export function normalizeImageKitFolder(rawFolder?: string): string {
   return cleaned ? `/${cleaned}` : '/amanah';
 }
 
+export const KYC_DOCUMENT_CATEGORIES = new Set<UploadDocumentCategory>([
+  'member-kyc-photo',
+  'member-nid-front',
+  'member-nid-back',
+  'member-signature',
+  'member-signed-agreement',
+  'nominee-kyc-photo',
+  'nominee-identity-front',
+  'nominee-identity-back',
+]);
+
+export function buildUserKycFolderSegment(params: {
+  memberCode?: string | null;
+  userId?: string | null;
+  subject?: string | null;
+  fallbackName?: string | null;
+}): string {
+  const codeSlug = slugifySemanticSegment(params.memberCode || undefined, 20);
+  const nameSlug = slugifySemanticSegment(
+    params.fallbackName || params.subject || undefined,
+    36
+  );
+  if (codeSlug && nameSlug) {
+    return `${codeSlug}-${nameSlug}`.slice(0, 56).replace(/-+$/g, '');
+  }
+  if (codeSlug) return codeSlug;
+
+  const userIdSlug = slugifySemanticSegment(params.userId || undefined, 24);
+  if (userIdSlug && nameSlug) {
+    return `${userIdSlug}-${nameSlug}`.slice(0, 56).replace(/-+$/g, '');
+  }
+  if (userIdSlug) return `user-${userIdSlug}`;
+  if (nameSlug) return nameSlug;
+  return 'unassigned-applicant';
+}
+
 export function buildImageKitTargetFolder(
   baseFolder: string,
-  category?: UploadDocumentCategory
+  category?: UploadDocumentCategory,
+  userFolder?: string
 ): string {
   const root = normalizeImageKitFolder(baseFolder);
   if (!category) return root;
   const sub = CATEGORY_SUBFOLDER[category] || 'documents';
+  if (KYC_DOCUMENT_CATEGORIES.has(category) && userFolder) {
+    const safeUserFolder = slugifySemanticSegment(userFolder, 56);
+    if (safeUserFolder) {
+      return `${root}/${sub}/${safeUserFolder}`;
+    }
+  }
   return `${root}/${sub}`;
 }
 
@@ -320,6 +363,7 @@ export function extractImageKitFileName(rawUrl?: string | null): string | null {
 export function createImageKitClientUploadAuth(params: {
   category?: UploadDocumentCategory;
   subject?: string;
+  userFolder?: string;
   rawName?: string;
   ext: string;
   isPdf: boolean;
@@ -341,7 +385,7 @@ export function createImageKitClientUploadAuth(params: {
     .update(`${token}${expire}`)
     .digest('hex');
 
-  const folder = buildImageKitTargetFolder(cfg.folder, params.category);
+  const folder = buildImageKitTargetFolder(cfg.folder, params.category, params.userFolder);
   const fileName = buildSemanticFileName({
     category: params.category,
     subject: params.subject?.slice(0, 80),
@@ -367,6 +411,7 @@ export async function uploadToImageKit(params: {
   base64Payload: string;
   mimeType: string;
   category?: UploadDocumentCategory;
+  userFolder?: string;
   config?: ImageKitConfig;
   fetchImpl?: typeof fetch;
 }): Promise<ImageKitUploadResult> {
@@ -375,7 +420,7 @@ export async function uploadToImageKit(params: {
     throw new Error('IMAGEKIT_PRIVATE_KEY is not configured in the server environment.');
   }
 
-  const targetFolder = buildImageKitTargetFolder(cfg.folder, params.category);
+  const targetFolder = buildImageKitTargetFolder(cfg.folder, params.category, params.userFolder);
 
   const form = new FormData();
   form.set('file', `data:${params.mimeType};base64,${params.base64Payload}`);

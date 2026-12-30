@@ -45,9 +45,9 @@ export const viewport: Viewport = {
 };
 
 const SITE_URL = resolveSiteUrl();
-const SITE_TITLE = 'Amanah — Qard Hasan & Halal Fund Management';
+const SITE_TITLE = 'Jiran (জীরান) — Joint Capital & Housing Fund Group';
 const SITE_DESCRIPTION =
-  'Encrypted Savings, Investment and Interest-Free Loan Fund platform (2027–2036) for monthly savings, 75% member-voted Qard Hasan interest-free loans, and Halal investments.';
+  'Jiran (জীরান) Joint Capital and Housing Fund platform (2027–2031) for monthly savings, Qard Hasan interest-free loans, and community housing.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -74,13 +74,13 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'Amanah',
+    title: 'Jiran',
   },
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     url: '/',
-    siteName: 'Amanah Co-op Treasury',
+    siteName: 'Jiran — Joint Capital & Housing Fund',
     type: 'website',
     locale: 'en_US',
     images: [
@@ -88,7 +88,7 @@ export const metadata: Metadata = {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Amanah — Qard Hasan & Halal Cooperative Fund',
+        alt: 'Jiran (জীরান) — Joint Capital & Housing Fund Group',
       },
     ],
   },
@@ -130,7 +130,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       }`}
     >
       <head>
-        <link rel="preload" as="image" href="/brand-logo-white.png" />
+        <link rel="preload" as="image" href="/brand-logo.png" />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var d=document.documentElement;var m=document.cookie.match(/(?:^|; )amanah_theme=([^;]+)/);var c=m?decodeURIComponent(m[1]):null;var s=null;try{s=localStorage.getItem('amanah_theme');}catch(e){}var v=function(x){return x==='dark'||x==='light'||x==='classic';};var t=v(c)?c:v(s)?s:null;if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){t='dark';}if(t){d.classList.toggle('dark',t==='dark');d.classList.toggle('classic',t==='classic');}var sa=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;var booted=false;try{booted=sessionStorage.getItem('amanah_pwa_booted')==='1';}catch(e){}if(sa&&!booted){d.setAttribute('data-pwa-launch','1');}}catch(e){}})();`,

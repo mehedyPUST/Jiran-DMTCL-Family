@@ -1,4 +1,4 @@
-const CACHE_NAME = 'amanah-pwa-v20';
+const CACHE_NAME = 'jiran-pwa-v1';
 const APP_SHELL_URLS = [
   '/manifest.webmanifest',
   '/brand-logo.png',
@@ -26,12 +26,12 @@ const OFFLINE_FALLBACK_HTML = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#047857" />
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#001E2B" />
-  <title>Amanah — Connection Required</title>
+  <title>Jiran — Connection Required</title>
   <style>
     *,*::before,*::after{box-sizing:border-box}
     body{margin:0;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(64% 50% at 50% 30%,rgba(5,150,105,.24) 0%,rgba(4,120,87,0) 70%),linear-gradient(180deg,#058560 0%,#047857 52%,#035f46 100%);color:#f8fafc;font-family:"Manrope","Anek Bangla",system-ui,-apple-system,sans-serif;text-align:center;-webkit-font-smoothing:antialiased}
     .card{max-width:360px;width:100%;padding:32px 26px 28px;border-radius:26px;background:rgba(255,255,255,.97);color:#0f172a;border:1px solid rgba(255,255,255,.35);box-shadow:0 28px 60px -24px rgba(0,24,18,.5)}
-    .emblem{width:84px;height:84px;border-radius:22px;display:block;margin:0 auto 20px;background:#047857;box-shadow:0 0 0 1px rgba(4,120,87,.16),0 16px 32px -14px rgba(4,120,87,.45)}
+    .emblem{width:84px;height:84px;border-radius:22px;display:block;object-fit:cover;margin:0 auto 20px;background:#047857;box-shadow:0 0 0 1px rgba(4,120,87,.16),0 16px 32px -14px rgba(4,120,87,.45)}
     h1{margin:0 0 8px;font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.3;text-wrap:balance}
     .sub{margin:0 0 24px;font-size:13.5px;line-height:1.55;color:#475569;text-wrap:balance}
     .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
@@ -56,14 +56,14 @@ const OFFLINE_FALLBACK_HTML = `<!doctype html>
 </head>
 <body>
   <main class="card">
-    <img class="emblem" src="/brand-logo.png" alt="Amanah" width="84" height="84" referrerpolicy="no-referrer" />
-    <h1>Unable to Reach Amanah</h1>
+    <img class="emblem" src="/brand-logo.png" alt="Jiran" width="84" height="84" referrerpolicy="no-referrer" />
+    <h1>Unable to Reach Jiran</h1>
     <p class="sub">Check your internet connection and reload to sync your cooperative ledger and active session.</p>
     <div class="actions">
       <button type="button" onclick="window.location.reload()">Reload</button>
       <button type="button" class="secondary" onclick="window.location.replace('/')">Home</button>
     </div>
-    <p class="note">Amanah Cooperative Treasury</p>
+    <p class="note">Jiran — Joint Capital &amp; Housing Fund</p>
   </main>
 </body>
 </html>`;
@@ -259,7 +259,7 @@ self.addEventListener('push', (event) => {
     payload = event.data.json();
   } catch {
     try {
-      payload = { notification: { title: 'Amanah Co-op Treasury', body: event.data.text() } };
+      payload = { notification: { title: 'Jiran (জীরান)', body: event.data.text() } };
     } catch {
       payload = {};
     }
@@ -270,7 +270,7 @@ self.addEventListener('push', (event) => {
   const fcmOptions =
     (payload && typeof payload.fcmOptions === 'object' && payload.fcmOptions) || {};
 
-  const title = notif.title || data.title || 'Amanah Co-op Treasury';
+  const title = notif.title || data.title || 'Jiran (জীরান)';
   const body = notif.body || data.body || '';
   const targetUrl =
     data.url || fcmOptions.link || notif.click_action || '/dashboard?page=notifications';

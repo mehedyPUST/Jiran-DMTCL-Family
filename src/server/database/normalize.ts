@@ -1,4 +1,9 @@
-import type { CoopMeeting, FundConfig, PreApprovedPhoneRecord } from '../../types/cooperative.ts';
+import {
+  resolveCommitteeSeatLimits,
+  type CoopMeeting,
+  type FundConfig,
+  type PreApprovedPhoneRecord,
+} from '../../types/cooperative.ts';
 import {
   isValidYearMonth,
   normalizeContributionRateReviews,
@@ -61,23 +66,28 @@ export function createEmptyDatabaseState(): DatabaseState {
   const now = new Date().toISOString();
   const fundConfig: FundConfig = {
     id: DEFAULT_FUND_CONFIG_ID,
-    fundName: 'Amanah — Savings, Investment & Interest-Free Loan Fund Group',
+    fundName: 'Jiran (জীরান) — Joint Capital & Housing Fund Group',
     currency: 'BDT',
-    monthlyContributionAmount: 3000,
-    maxLoanAmount: 50000,
+    monthlyContributionAmount: 10000,
+    maxLoanAmount: 100000,
     maxInstallmentMonths: 10,
     voteThresholdNumerator: 3,
     voteThresholdDenominator: 4,
-    projectStartDate: DEFAULT_PROJECT_START_DATE,
-    maturityDate: '2036-12-31',
-    maxMembersCap: 20,
+    projectStartDate: '2027-01-01',
+    maturityDate: '2031-12-31',
+    maxMembersCap: 18,
     membershipIntakeDeadline: '2027-07-31',
     loanSavingsCapPct: 75,
-    monthlyDueDay: 10,
+    monthlyDueDay: 5,
     registrationFeeAmount: 200,
     monthlyReportAutoEmail: true,
+    committeeSeatLimits: {
+      shura: 3,
+      accounts: 3,
+      bank_holders: 3,
+    },
     halalInvestmentThesis:
-      'VISION-36 (Jan 2027 – Dec 2036): Deploy accumulated Halal capital with 75% member approval into 1 land share per member share, Islamic schools across at least 3 districts, residential housing societies in City Corporations, and Maktab institutions in northern and hill-tract districts as capacity permits.',
+      'Jiran Joint Capital & Housing Fund (Jan 2027 – Dec 2031): Build joint Halal capital and interest-free Qard Hasan lending to purchase land in Dhaka and establish an Islamic values-based community housing society with 75% member approval.',
     updatedAt: now,
     updatedBy: 'System',
   };
@@ -356,11 +366,12 @@ export function normalizeDatabaseState(state: DatabaseState): DatabaseState {
       state.fundConfig.loanSavingsCapPct = 75;
     }
     if (state.fundConfig.monthlyDueDay === undefined) {
-      state.fundConfig.monthlyDueDay = 10;
+      state.fundConfig.monthlyDueDay = 5;
     }
     if (!state.fundConfig.maxLoanAmount || state.fundConfig.maxLoanAmount <= 0) {
-      state.fundConfig.maxLoanAmount = 50000;
+      state.fundConfig.maxLoanAmount = 100000;
     }
+    state.fundConfig.committeeSeatLimits = resolveCommitteeSeatLimits(state.fundConfig);
     if ('maxLoansPerYear' in state.fundConfig) {
       delete (state.fundConfig as unknown as Record<string, unknown>).maxLoansPerYear;
     }

@@ -118,7 +118,7 @@ export function registerMembersAndCommitteesRoutes(apiRouter: Router): void {
           memberCode: target.memberCode,
           status: target.status,
           submittedAt: target.joinedAt,
-          fundName: 'Amanah Cooperative',
+          fundName: 'Jiran Cooperative',
           registrationDetails,
         },
       });
