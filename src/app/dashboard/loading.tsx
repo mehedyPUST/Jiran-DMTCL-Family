@@ -5,12 +5,12 @@ import { MobileDashboardShellSkeleton } from '../../components/layout/DashboardS
 export default function DashboardLoading() {
   return (
     <div
-      className="h-dvh overflow-hidden w-full amanah-ambient-canvas p-0 lg:p-3 flex flex-col gap-0 lg:grid lg:grid-cols-[252px_minmax(0,1fr)] lg:grid-rows-[60px_minmax(0,1fr)] lg:gap-3"
+      className="h-dvh overflow-hidden w-full jiran-ambient-canvas p-0 lg:p-3 flex flex-col gap-0 lg:grid lg:grid-cols-[252px_minmax(0,1fr)] lg:grid-rows-[60px_minmax(0,1fr)] lg:gap-3"
       role="status"
       aria-live="polite"
       aria-label="Loading dashboard workspace"
     >
-      <div className="amanah-route-progress" aria-hidden="true" />
+      <div className="jiran-route-progress" aria-hidden="true" />
       <MobileDashboardShellSkeleton />
 
       <div className="hidden lg:flex lg:col-start-1 lg:row-start-1 h-[60px] shrink-0 px-4 items-center gap-2.5 bg-white/95 dark:bg-slate-900/90 backdrop-blur-md rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-2xs">

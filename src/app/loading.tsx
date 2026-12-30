@@ -24,8 +24,8 @@ export default function AppLoading() {
         {tCommon('loadingHeroSubtitle')}
       </p>
 
-      <div className="mt-6 w-36 amanah-progress-track" aria-hidden="true">
-        <span className="amanah-progress-indicator" />
+      <div className="mt-6 w-36 jiran-progress-track" aria-hidden="true">
+        <span className="jiran-progress-indicator" />
       </div>
       <p className="mt-3 text-xs font-medium tracking-wide text-emerald-700/90 dark:text-[#00ED64]/90">
         {tCommon('loadingWorkspace')}
@@ -36,12 +36,12 @@ export default function AppLoading() {
   if (isFirstVisitLoad) {
     return (
       <div
-        className="min-h-dvh w-full amanah-ambient-canvas flex flex-col items-center justify-center pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] text-center"
+        className="min-h-dvh w-full jiran-ambient-canvas flex flex-col items-center justify-center pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] text-center"
         role="status"
         aria-live="polite"
         aria-label={tCommon('loadingAppAria')}
       >
-        <div className="amanah-route-progress" aria-hidden="true" />
+        <div className="jiran-route-progress" aria-hidden="true" />
         {logoSplashContent}
       </div>
     );
@@ -49,12 +49,12 @@ export default function AppLoading() {
 
   return (
     <div
-      className="min-h-dvh w-full amanah-ambient-canvas"
+      className="min-h-dvh w-full jiran-ambient-canvas"
       role="status"
       aria-live="polite"
       aria-label={tCommon('loadingAppAria')}
     >
-      <div className="amanah-route-progress" aria-hidden="true" />
+      <div className="jiran-route-progress" aria-hidden="true" />
 
       {/* Mobile keeps branded loading screen */}
       <div className="lg:hidden min-h-dvh w-full flex flex-col items-center justify-center pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] pl-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))] text-center">

@@ -411,13 +411,13 @@ export function AdminSiteSettingsView({
     const handleSync = () => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.admin.systemStatus() });
     };
-    window.addEventListener('amanah:refresh', handleSync);
+    window.addEventListener('jiran:refresh', handleSync);
     const unsubscribe = subscribeRealtimeEvents({
       'config:updated': handleSync,
       'members:updated': handleSync,
     });
     return () => {
-      window.removeEventListener('amanah:refresh', handleSync);
+      window.removeEventListener('jiran:refresh', handleSync);
       unsubscribe();
     };
   }, [isAdmin, queryClient]);
@@ -1145,7 +1145,7 @@ export function AdminSiteSettingsView({
     >
       {/* Tinted Hero Context Banner */}
       <header
-        className={`${settingsGlassCardBase} amanah-card-emerald p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4`}
+        className={`${settingsGlassCardBase} jiran-card-emerald p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4`}
       >
         <div className="flex items-start gap-3 min-w-0">
           <span className="w-10 h-10 rounded-xl bg-emerald-100/90 dark:bg-[#023430] border border-emerald-200/80 dark:border-[#0B5340] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
@@ -1212,7 +1212,7 @@ export function AdminSiteSettingsView({
               className={`min-h-[42px] px-3.5 py-2 rounded-xl border text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 active
                   ? tab.activeClass
-                  : 'amanah-card-slate text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white'
+                  : 'jiran-card-slate text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <tab.Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -1239,7 +1239,7 @@ export function AdminSiteSettingsView({
       <div className="lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-6 items-start">
         {/* Sticky Tinted Left Navigation Rail (Desktop) */}
         <aside
-          className={`hidden lg:block sticky top-6 self-start ${settingsGlassCardBase} amanah-card-slate p-3 space-y-4`}
+          className={`hidden lg:block sticky top-6 self-start ${settingsGlassCardBase} jiran-card-slate p-3 space-y-4`}
         >
           <nav aria-label={t('headerEyebrow')} className="space-y-1">
             {tabs.map((tab) => {
@@ -1453,7 +1453,7 @@ export function AdminSiteSettingsView({
                 <div className="space-y-4 sm:space-y-5">
                   <div
                     className={`${settingsGlassCardBase} ${
-                      systemStatus?.smtp.configured ? 'amanah-card-sky' : 'amanah-card-amber'
+                      systemStatus?.smtp.configured ? 'jiran-card-sky' : 'jiran-card-amber'
                     } p-4 sm:p-5 flex items-center gap-3`}
                   >
                     <span

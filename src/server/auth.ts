@@ -19,12 +19,12 @@ import {
 } from './database.ts';
 import { sanitizeRegisteredDevices } from './deviceAuthService.ts';
 
-export const SESSION_COOKIE_NAME = 'amanah_session';
+export const SESSION_COOKIE_NAME = 'jiran_session';
 
 let warnedJwtSecret = false;
 
 declare global {
-  var __amanahEphemeralJwtSecret: string | undefined;
+  var __jiranEphemeralJwtSecret: string | undefined;
 }
 
 export function getJwtSecret(): string {
@@ -53,10 +53,10 @@ export function getJwtSecret(): string {
       .update(derivedSeed)
       .digest('hex');
   }
-  if (!globalThis.__amanahEphemeralJwtSecret) {
-    globalThis.__amanahEphemeralJwtSecret = crypto.randomBytes(32).toString('hex');
+  if (!globalThis.__jiranEphemeralJwtSecret) {
+    globalThis.__jiranEphemeralJwtSecret = crypto.randomBytes(32).toString('hex');
   }
-  return globalThis.__amanahEphemeralJwtSecret;
+  return globalThis.__jiranEphemeralJwtSecret;
 }
 
 export interface AuthenticatedRequest extends Request {
@@ -271,7 +271,7 @@ export function extractSessionTokenCandidates(req: Request): string[] {
 
   // Prefer the explicit client-managed session header when present so a fresh login
   // cannot be shadowed by a stale/unpartitioned browser cookie in cross-site iframes.
-  const headerRaw = req.headers?.['x-amanah-session'];
+  const headerRaw = req.headers?.['x-jiran-session'];
   const headerToken = Array.isArray(headerRaw) ? headerRaw[0] : headerRaw;
   pushUnique(headerToken);
 
@@ -298,7 +298,7 @@ export function extractSessionToken(req: Request): string | null {
     return cookieToken.trim();
   }
 
-  const headerRaw = req.headers['x-amanah-session'];
+  const headerRaw = req.headers['x-jiran-session'];
   const headerToken = Array.isArray(headerRaw) ? headerRaw[0] : headerRaw;
   if (typeof headerToken === 'string' && headerToken.trim()) {
     return headerToken.trim();
@@ -344,7 +344,7 @@ export function clearAuthCookie(req: Request, res: Response): void {
   });
 
   // Also expire alternate cookie-jar attribute variants (unpartitioned, SameSite=Lax, non-Secure)
-  // so legacy or cross-partition amanah_session cookies can never survive sign-out.
+  // so legacy or cross-partition jiran_session cookies can never survive sign-out.
   if (isHttps) {
     res.clearCookie(SESSION_COOKIE_NAME, {
       httpOnly: true,
@@ -443,7 +443,7 @@ function decodeValidSessionCandidates(candidates: string[]): VerifiedSessionCand
         sessionRole,
       });
     } catch {
-      // Try next candidate token (e.g., valid X-Amanah-Session after stale cookie)
+      // Try next candidate token (e.g., valid X-Jiran-Session after stale cookie)
     }
   }
   return decodedList;
@@ -640,7 +640,7 @@ export function validateSameOriginRequest(req: Request): boolean {
   }
 
   // Browser custom session headers cannot be forged across origins without CORS preflight approval.
-  const customSessionHeader = req.headers?.['x-amanah-session'];
+  const customSessionHeader = req.headers?.['x-jiran-session'];
   const hasExplicitSessionHeader =
     typeof customSessionHeader === 'string'
       ? customSessionHeader.trim().length > 0

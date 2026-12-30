@@ -520,7 +520,7 @@ describe('Dual-channel P2P / Central accounting, separated fund pools & priority
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': senderToken,
+        'x-jiran-session': senderToken,
       },
       body: JSON.stringify({
         billingMonth: monthKey,
@@ -552,7 +552,7 @@ describe('Dual-channel P2P / Central accounting, separated fund pools & priority
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': accountsToken,
+        'x-jiran-session': accountsToken,
       },
       body: JSON.stringify({ decision: 'approved' }),
     });
@@ -563,7 +563,7 @@ describe('Dual-channel P2P / Central accounting, separated fund pools & priority
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': senderToken,
+        'x-jiran-session': senderToken,
       },
       body: JSON.stringify({ decision: 'acknowledge' }),
     });
@@ -574,7 +574,7 @@ describe('Dual-channel P2P / Central accounting, separated fund pools & priority
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': recipientToken,
+        'x-jiran-session': recipientToken,
       },
       body: JSON.stringify({ decision: 'acknowledge', note: 'Received in bKash' }),
     });
@@ -595,7 +595,7 @@ describe('Dual-channel P2P / Central accounting, separated fund pools & priority
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': senderToken,
+        'x-jiran-session': senderToken,
       },
       body: JSON.stringify({
         amount: 5000,
@@ -618,7 +618,7 @@ describe('Dual-channel P2P / Central accounting, separated fund pools & priority
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          'x-amanah-session': accountsToken,
+          'x-jiran-session': accountsToken,
         },
         body: JSON.stringify({ decision: 'approve' }),
       }
@@ -632,7 +632,7 @@ describe('Dual-channel P2P / Central accounting, separated fund pools & priority
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-amanah-session': recipientToken,
+          'x-jiran-session': recipientToken,
         },
         body: JSON.stringify({ decision: 'dispute', note: 'TrxID not received' }),
       }
@@ -647,7 +647,7 @@ describe('Dual-channel P2P / Central accounting, separated fund pools & priority
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': adminToken,
+        'x-jiran-session': adminToken,
       },
       body: JSON.stringify({}),
     });
@@ -658,7 +658,7 @@ describe('Dual-channel P2P / Central accounting, separated fund pools & priority
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': accountsToken,
+        'x-jiran-session': accountsToken,
       },
       body: JSON.stringify({}),
     });
@@ -711,7 +711,7 @@ describe('Dual-channel P2P / Central accounting, separated fund pools & priority
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': otherHolderToken,
+        'x-jiran-session': otherHolderToken,
       },
       body: JSON.stringify({
         billingMonth: monthKey,
@@ -730,7 +730,7 @@ describe('Dual-channel P2P / Central accounting, separated fund pools & priority
     for (const token of [accountsToken, adminToken, otherHolderToken]) {
       const blocked = await fetch(`${baseUrl}/api/contributions/${centralContrib.id}/review`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', 'x-amanah-session': token },
+        headers: { 'Content-Type': 'application/json', 'x-jiran-session': token },
         body: JSON.stringify({ decision: 'approved' }),
       });
       expect(blocked.status).toBe(403);
@@ -739,7 +739,7 @@ describe('Dual-channel P2P / Central accounting, separated fund pools & priority
     // Designated 1-person SMS Receiver approves the central deposit (200)
     const approvedContrib = await fetch(`${baseUrl}/api/contributions/${centralContrib.id}/review`, {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json', 'x-amanah-session': receiverToken },
+      headers: { 'Content-Type': 'application/json', 'x-jiran-session': receiverToken },
       body: JSON.stringify({ decision: 'approved' }),
     });
     expect(approvedContrib.status).toBe(200);
@@ -748,7 +748,7 @@ describe('Dual-channel P2P / Central accounting, separated fund pools & priority
     // 2. Bilal submits a central installment repayment -> only SMS Receiver can verify
     const instSubmit = await fetch(`${baseUrl}/api/loans/loan-active-payer/installments/1/submit`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-amanah-session': otherHolderToken },
+      headers: { 'Content-Type': 'application/json', 'x-jiran-session': otherHolderToken },
       body: JSON.stringify({
         channel: 'bank',
         providerName: 'Islami Bank Bangladesh PLC',
@@ -763,7 +763,7 @@ describe('Dual-channel P2P / Central accounting, separated fund pools & priority
       `${baseUrl}/api/loans/loan-active-payer/installments/1/verify`,
       {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', 'x-amanah-session': accountsToken },
+        headers: { 'Content-Type': 'application/json', 'x-jiran-session': accountsToken },
         body: JSON.stringify({ decision: 'approve' }),
       }
     );
@@ -773,7 +773,7 @@ describe('Dual-channel P2P / Central accounting, separated fund pools & priority
       `${baseUrl}/api/loans/loan-active-payer/installments/1/verify`,
       {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', 'x-amanah-session': receiverToken },
+        headers: { 'Content-Type': 'application/json', 'x-jiran-session': receiverToken },
         body: JSON.stringify({ decision: 'approve' }),
       }
     );
@@ -784,7 +784,7 @@ describe('Dual-channel P2P / Central accounting, separated fund pools & priority
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': receiverToken,
+        'x-jiran-session': receiverToken,
       },
       body: JSON.stringify({
         billingMonth: monthKey,
@@ -801,7 +801,7 @@ describe('Dual-channel P2P / Central accounting, separated fund pools & priority
 
     const selfApproveRes = await fetch(`${baseUrl}/api/contributions/${selfContrib.id}/review`, {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json', 'x-amanah-session': receiverToken },
+      headers: { 'Content-Type': 'application/json', 'x-jiran-session': receiverToken },
       body: JSON.stringify({ decision: 'approved' }),
     });
     expect(selfApproveRes.status).toBe(200);
@@ -835,7 +835,7 @@ describe('Dual-channel P2P / Central accounting, separated fund pools & priority
 
     const loanApplyRes = await fetch(`${baseUrl}/api/loans`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-amanah-session': borrowerToken },
+      headers: { 'Content-Type': 'application/json', 'x-jiran-session': borrowerToken },
       body: JSON.stringify({
         amount: 5000,
         installmentMonths: 2,
@@ -871,7 +871,7 @@ describe('Dual-channel P2P / Central accounting, separated fund pools & priority
 
     // Shura member can see it in GET /api/loans and sign it
     const loansListRes = await fetch(`${baseUrl}/api/loans`, {
-      headers: { 'x-amanah-session': accountsToken },
+      headers: { 'x-jiran-session': accountsToken },
     });
     expect(loansListRes.status).toBe(200);
     const listedLoans = (await loansListRes.json()).loans as LoanRequest[];
@@ -881,7 +881,7 @@ describe('Dual-channel P2P / Central accounting, separated fund pools & priority
 
     const shuraSignRes = await fetch(`${baseUrl}/api/loans/${submittedLoan.id}/shura-review`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-amanah-session': accountsToken },
+      headers: { 'Content-Type': 'application/json', 'x-jiran-session': accountsToken },
       body: JSON.stringify({ decision: 'approve', reason: 'Verified savings cap' }),
     });
     expect(shuraSignRes.status).toBe(200);

@@ -346,7 +346,7 @@ export function HeroLifecycle({ embedded = false }: { embedded?: boolean }) {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 dark:divide-[#163948] classic:divide-[#f85606]/15 pt-4 border-t border-slate-200/80 dark:border-[#163948] classic:border-[#f85606]/15">
-            <div className="pb-4 sm:pb-0 sm:pr-6 space-y-2 animate__animated animate__fadeInUp amanah-stagger-1">
+            <div className="pb-4 sm:pb-0 sm:pr-6 space-y-2 animate__animated animate__fadeInUp jiran-stagger-1">
               <div className="font-mono text-[13px] font-semibold text-emerald-700 dark:text-[#00ED64] classic:text-[#c43c00]">
                 {tLife('stage1Index')}
               </div>
@@ -358,7 +358,7 @@ export function HeroLifecycle({ embedded = false }: { embedded?: boolean }) {
               </p>
             </div>
 
-            <div className="pt-4 sm:pt-0 sm:pl-6 space-y-2 animate__animated animate__fadeInUp amanah-stagger-2">
+            <div className="pt-4 sm:pt-0 sm:pl-6 space-y-2 animate__animated animate__fadeInUp jiran-stagger-2">
               <div className="font-mono text-[13px] font-semibold text-teal-700 dark:text-teal-300 classic:text-[#9a3412]">
                 {tLife('stage2Index')}
               </div>

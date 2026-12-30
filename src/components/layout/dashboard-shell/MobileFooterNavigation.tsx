@@ -147,8 +147,8 @@ export function MobileFooterNavigation({
               aria-current={tab.active ? 'page' : undefined}
               className={`relative overflow-hidden min-h-[44px] h-full flex items-center justify-center px-1.5 transition-[color,background-color,transform] duration-150 cursor-pointer select-none active:scale-[0.95] active:bg-slate-900/[0.06] dark:active:bg-white/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-500/60 ${
                 tab.active
-                  ? 'text-emerald-700 dark:text-[#00ED64] [--amanah-icon-accent:#059669] dark:[--amanah-icon-accent:#13AA52]'
-                  : 'text-slate-500 dark:text-[#9FB3C0] hover:text-slate-700 dark:hover:text-[#E3FCF7] [--amanah-icon-accent:currentColor]'
+                  ? 'text-emerald-700 dark:text-[#00ED64] [--jiran-icon-accent:#059669] dark:[--jiran-icon-accent:#13AA52]'
+                  : 'text-slate-500 dark:text-[#9FB3C0] hover:text-slate-700 dark:hover:text-[#E3FCF7] [--jiran-icon-accent:currentColor]'
               }`}
             >
               <AnimatePresence>
@@ -188,8 +188,8 @@ export function MobileFooterNavigation({
                           aria-hidden="true"
                           className={`absolute inset-0 rounded-full pointer-events-none ${
                             tab.priorityBlink
-                              ? 'bg-red-500 amanah-blink-ring-urgent'
-                              : 'bg-amber-500 amanah-blink-ring'
+                              ? 'bg-red-500 jiran-blink-ring-urgent'
+                              : 'bg-amber-500 jiran-blink-ring'
                           }`}
                         />
                       )}

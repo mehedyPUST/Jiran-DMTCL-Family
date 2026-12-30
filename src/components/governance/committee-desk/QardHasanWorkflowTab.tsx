@@ -271,7 +271,7 @@ export function QardHasanWorkflowTab({
       </section>
 
       {/* Stage 1: Awaiting Vote Initiation */}
-      <section className="amanah-card-sky border border-sky-200/85 dark:border-sky-800/60 backdrop-blur-xl ring-1 ring-inset ring-white/75 dark:ring-white/5 rounded-2xl p-4 sm:p-5 space-y-4 shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)] dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.45)]">
+      <section className="jiran-card-sky border border-sky-200/85 dark:border-sky-800/60 backdrop-blur-xl ring-1 ring-inset ring-white/75 dark:ring-white/5 rounded-2xl p-4 sm:p-5 space-y-4 shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)] dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.45)]">
         <div>
           <h3 className="text-base font-semibold text-slate-900 dark:text-white">
             {t('stage1Heading', { count: pendingReviewLoans.length })}
@@ -355,7 +355,7 @@ export function QardHasanWorkflowTab({
       </section>
 
       {/* Stage 2: Ongoing Ballots */}
-      <section className="amanah-card-teal backdrop-blur-xl border border-teal-200/85 dark:border-teal-800/60 ring-1 ring-inset ring-white/75 dark:ring-white/5 rounded-2xl p-4 sm:p-5 space-y-4 shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)] dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.45)]">
+      <section className="jiran-card-teal backdrop-blur-xl border border-teal-200/85 dark:border-teal-800/60 ring-1 ring-inset ring-white/75 dark:ring-white/5 rounded-2xl p-4 sm:p-5 space-y-4 shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)] dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.45)]">
         <div>
           <h3 className="text-base font-semibold text-slate-900 dark:text-white">
             {t('stage2Heading', { count: votingLoans.length })}
@@ -424,7 +424,7 @@ export function QardHasanWorkflowTab({
 
       {/* Shura Desk: Applications Returned by Accounts for Priority Re-Order */}
       {isShuraMember && returnedToShuraLoans.length > 0 && (
-        <section className="amanah-card-amber border border-amber-300/90 dark:border-amber-700/70 backdrop-blur-xl ring-1 ring-inset ring-white/75 dark:ring-white/5 rounded-2xl p-4 sm:p-5 space-y-4 shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)]">
+        <section className="jiran-card-amber border border-amber-300/90 dark:border-amber-700/70 backdrop-blur-xl ring-1 ring-inset ring-white/75 dark:ring-white/5 rounded-2xl p-4 sm:p-5 space-y-4 shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)]">
           <div className="space-y-1">
             <h3 className="text-base font-semibold text-amber-900 dark:text-amber-200 flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -488,7 +488,7 @@ export function QardHasanWorkflowTab({
       )}
 
       {/* Stage 3: Accounts Committee Allocation & Disbursement Confirmation */}
-      <section className="amanah-card-emerald backdrop-blur-xl border border-emerald-200/85 dark:border-emerald-800/60 ring-1 ring-inset ring-white/75 dark:ring-white/5 rounded-2xl p-4 sm:p-5 space-y-4 shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)] dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.45)]">
+      <section className="jiran-card-emerald backdrop-blur-xl border border-emerald-200/85 dark:border-emerald-800/60 ring-1 ring-inset ring-white/75 dark:ring-white/5 rounded-2xl p-4 sm:p-5 space-y-4 shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)] dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.45)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <h3 className="text-base font-semibold text-slate-900 dark:text-white">
             {t('stage3Heading', { count: pendingDisbursementLoans.length })}

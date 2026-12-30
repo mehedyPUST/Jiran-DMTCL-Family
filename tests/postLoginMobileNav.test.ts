@@ -217,7 +217,7 @@ describe('Post-login mobile PWA & auth navigation reliability', () => {
     expect(loginData.user.role).toBe('admin');
 
     const meRes = await fetch(`${baseUrl}/api/auth/me`, {
-      headers: { 'X-Amanah-Session': loginData.sessionToken },
+      headers: { 'X-Jiran-Session': loginData.sessionToken },
     });
     expect(meRes.status).toBe(200);
 
@@ -225,7 +225,7 @@ describe('Post-login mobile PWA & auth navigation reliability', () => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'X-Amanah-Session': loginData.sessionToken,
+        'X-Jiran-Session': loginData.sessionToken,
       },
       body: JSON.stringify({
         pin: '4829',

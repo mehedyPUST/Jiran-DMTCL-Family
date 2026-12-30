@@ -251,10 +251,10 @@ export function LoanTrackingTimeline({
 
   const toneSurface =
     loan.status === 'active' || loan.status === 'repaid'
-      ? 'amanah-card-emerald'
+      ? 'jiran-card-emerald'
       : loan.status === 'rejected' || loan.status === 'shura_declined'
         ? 'border-rose-200/85 dark:border-rose-900/60 bg-rose-50/45 dark:bg-rose-950/20'
-        : 'amanah-card-amber';
+        : 'jiran-card-amber';
 
   const getNodeClasses = (state: StageState) => {
     switch (state) {

@@ -222,12 +222,12 @@ describe('Pre-approved mobile API routes (/api/auth/check-preapproved-mobile & /
     expect(unauthRes.status).toBe(401);
 
     const memberRes = await fetch(`${baseUrl}/api/admin/preapproved-phones`, {
-      headers: { 'X-Amanah-Session': memberToken },
+      headers: { 'X-Jiran-Session': memberToken },
     });
     expect(memberRes.status).toBe(403);
 
     const listRes = await fetch(`${baseUrl}/api/admin/preapproved-phones`, {
-      headers: { 'X-Amanah-Session': adminToken },
+      headers: { 'X-Jiran-Session': adminToken },
     });
     expect(listRes.status).toBe(200);
     const listData = await listRes.json();
@@ -238,7 +238,7 @@ describe('Pre-approved mobile API routes (/api/auth/check-preapproved-mobile & /
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'X-Amanah-Session': adminToken,
+        'X-Jiran-Session': adminToken,
       },
       body: JSON.stringify({ phones: addedTestPhone, label: 'VIP Test Batch' }),
     });
@@ -261,7 +261,7 @@ describe('Pre-approved mobile API routes (/api/auth/check-preapproved-mobile & /
       `${baseUrl}/api/admin/preapproved-phones/${encodeURIComponent(createdEntry.id)}`,
       {
         method: 'DELETE',
-        headers: { 'X-Amanah-Session': adminToken },
+        headers: { 'X-Jiran-Session': adminToken },
       }
     );
     expect(delRes.status).toBe(200);
@@ -408,7 +408,7 @@ describe('Pre-approved mobile API routes (/api/auth/check-preapproved-mobile & /
 
     // 6. Admin list tracks exactly which member joined with the pre-approved number
     const trackedListRes = await fetch(`${baseUrl}/api/admin/preapproved-phones`, {
-      headers: { 'X-Amanah-Session': adminToken },
+      headers: { 'X-Jiran-Session': adminToken },
     });
     expect(trackedListRes.status).toBe(200);
     const trackedListData = await trackedListRes.json();
@@ -459,7 +459,7 @@ describe('Pre-approved mobile API routes (/api/auth/check-preapproved-mobile & /
       `${baseUrl}/api/admin/members/${encodeURIComponent(targetId)}`,
       {
         method: 'DELETE',
-        headers: { 'X-Amanah-Session': adminToken },
+        headers: { 'X-Jiran-Session': adminToken },
       }
     );
     expect(unverifiedDelRes.status).toBe(403);
@@ -487,7 +487,7 @@ describe('Pre-approved mobile API routes (/api/auth/check-preapproved-mobile & /
       {
         method: 'DELETE',
         headers: {
-          'X-Amanah-Session': adminToken,
+          'X-Jiran-Session': adminToken,
           'X-Delete-Member-Otp': '000000',
         },
       }
@@ -500,7 +500,7 @@ describe('Pre-approved mobile API routes (/api/auth/check-preapproved-mobile & /
       {
         method: 'DELETE',
         headers: {
-          'X-Amanah-Session': adminToken,
+          'X-Jiran-Session': adminToken,
           'X-Delete-Member-Otp': deleteOtp,
         },
       }
@@ -513,7 +513,7 @@ describe('Pre-approved mobile API routes (/api/auth/check-preapproved-mobile & /
       {
         method: 'DELETE',
         headers: {
-          'X-Amanah-Session': adminToken,
+          'X-Jiran-Session': adminToken,
           'X-Delete-Member-Otp': deleteOtp,
         },
       }
@@ -521,7 +521,7 @@ describe('Pre-approved mobile API routes (/api/auth/check-preapproved-mobile & /
     expect(replayDelRes.status).toBe(404);
 
     const listAfterDeleteRes = await fetch(`${baseUrl}/api/admin/preapproved-phones`, {
-      headers: { 'X-Amanah-Session': adminToken },
+      headers: { 'X-Jiran-Session': adminToken },
     });
     const listAfterDeleteData = await listAfterDeleteRes.json();
     const freedEntry = listAfterDeleteData.phones.find(

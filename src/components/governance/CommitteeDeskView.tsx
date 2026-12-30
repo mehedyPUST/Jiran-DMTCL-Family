@@ -2466,7 +2466,7 @@ export function CommitteeDeskView({
       count: activeP2pAssignmentsCount,
       Icon: ArrowRightLeft,
       activeClass: 'border-sky-500 dark:border-sky-500/80 bg-sky-50/85 dark:bg-sky-950/40 shadow-xs',
-      idleClass: 'amanah-card-sky border-sky-200/85 dark:border-sky-800/60',
+      idleClass: 'jiran-card-sky border-sky-200/85 dark:border-sky-800/60',
       activeTextClass: 'text-sky-800 dark:text-sky-300',
       activeIconClass: 'text-sky-600 dark:text-sky-400',
       hoverClass: 'hover:border-sky-400 dark:hover:border-sky-700',
@@ -2477,7 +2477,7 @@ export function CommitteeDeskView({
       count: pendingContributions.length,
       Icon: CreditCard,
       activeClass: 'border-emerald-500 dark:border-emerald-500/80 bg-emerald-50/85 dark:bg-emerald-950/40 shadow-xs',
-      idleClass: 'amanah-card-emerald border-emerald-200/85 dark:border-emerald-800/60',
+      idleClass: 'jiran-card-emerald border-emerald-200/85 dark:border-emerald-800/60',
       activeTextClass: 'text-emerald-800 dark:text-emerald-300',
       activeIconClass: 'text-emerald-600 dark:text-emerald-400',
       hoverClass: 'hover:border-emerald-400 dark:hover:border-emerald-700',
@@ -2488,7 +2488,7 @@ export function CommitteeDeskView({
       count: qardHasanActionCount,
       Icon: HandCoins,
       activeClass: 'border-teal-500 dark:border-teal-500/80 bg-teal-50/85 dark:bg-teal-950/40 shadow-xs',
-      idleClass: 'amanah-card-teal border-teal-200/85 dark:border-teal-800/60',
+      idleClass: 'jiran-card-teal border-teal-200/85 dark:border-teal-800/60',
       activeTextClass: 'text-teal-800 dark:text-teal-300',
       activeIconClass: 'text-teal-600 dark:text-teal-400',
       hoverClass: 'hover:border-teal-400 dark:hover:border-teal-700',
@@ -2499,7 +2499,7 @@ export function CommitteeDeskView({
       count: pendingInstallments.length,
       Icon: ShieldCheck,
       activeClass: 'border-emerald-500 dark:border-emerald-500/80 bg-emerald-50/85 dark:bg-emerald-950/40 shadow-xs',
-      idleClass: 'amanah-card-emerald border-emerald-200/85 dark:border-emerald-800/60',
+      idleClass: 'jiran-card-emerald border-emerald-200/85 dark:border-emerald-800/60',
       activeTextClass: 'text-emerald-800 dark:text-emerald-300',
       activeIconClass: 'text-emerald-600 dark:text-emerald-400',
       hoverClass: 'hover:border-emerald-400 dark:hover:border-emerald-700',
@@ -2510,7 +2510,7 @@ export function CommitteeDeskView({
       count: ballotsCount,
       Icon: Vote,
       activeClass: 'border-amber-500 dark:border-amber-500/80 bg-amber-50/85 dark:bg-amber-950/40 shadow-xs',
-      idleClass: 'amanah-card-amber border-amber-200/85 dark:border-amber-800/60',
+      idleClass: 'jiran-card-amber border-amber-200/85 dark:border-amber-800/60',
       activeTextClass: 'text-amber-800 dark:text-amber-300',
       activeIconClass: 'text-amber-600 dark:text-amber-400',
       hoverClass: 'hover:border-amber-400 dark:hover:border-amber-700',
@@ -2521,7 +2521,7 @@ export function CommitteeDeskView({
       count: meetingsProfilesCount,
       Icon: CalendarPlus,
       activeClass: 'border-sky-500 dark:border-sky-500/80 bg-sky-50/85 dark:bg-sky-950/40 shadow-xs',
-      idleClass: 'amanah-card-sky border-sky-200/85 dark:border-sky-800/60',
+      idleClass: 'jiran-card-sky border-sky-200/85 dark:border-sky-800/60',
       activeTextClass: 'text-sky-800 dark:text-sky-300',
       activeIconClass: 'text-sky-600 dark:text-sky-400',
       hoverClass: 'hover:border-sky-400 dark:hover:border-sky-700',
@@ -2626,7 +2626,7 @@ export function CommitteeDeskView({
 
         {/* Mobile compact balance strip only when tab rail needs full width (3+ tabs) */}
         {visibleTabs.length > 2 && (
-          <div className="flex sm:hidden items-center justify-between px-4 py-2.5 rounded-2xl amanah-card-emerald border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] text-xs">
+          <div className="flex sm:hidden items-center justify-between px-4 py-2.5 rounded-2xl jiran-card-emerald border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] text-xs">
             <span className="text-emerald-800 dark:text-emerald-300 font-semibold">
               {isBn ? 'তহবিল ব্যালেন্স' : 'Fund Balance'}
             </span>

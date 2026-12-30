@@ -415,7 +415,7 @@ export function HisabDeskDuesPanel({
   return (
     <div className="space-y-4 sm:space-y-5">
       {/* Tinted Hero Context Banner + Month Selector */}
-      <section className="amanah-card-emerald backdrop-blur-xl border ring-1 ring-inset ring-white/80 dark:ring-white/[0.06] rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4 shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)] dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.45)]">
+      <section className="jiran-card-emerald backdrop-blur-xl border ring-1 ring-inset ring-white/80 dark:ring-white/[0.06] rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4 shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)] dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.45)]">
         <div className="flex items-start gap-3 min-w-0">
           <span className="w-10 h-10 rounded-xl bg-emerald-100/90 dark:bg-[#023430] border border-emerald-200/80 dark:border-[#0B5340] flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
             <ArrowRightLeft
@@ -457,7 +457,7 @@ export function HisabDeskDuesPanel({
 
       {/* Signature Jiran 4-Card Semantic KPI Grid (2x2 on mobile, 4x1 on desktop) */}
       <section className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-        <div className="amanah-card-amber backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between gap-2 transition-all duration-200">
+        <div className="jiran-card-amber backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between gap-2 transition-all duration-200">
           <div className="flex items-center justify-between gap-2 text-xs sm:text-[13px] font-medium text-amber-800 dark:text-amber-300">
             <span className="truncate">{th('kpiTotalDue')}</span>
             <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-[10px] bg-amber-100/90 dark:bg-amber-950/60 border border-amber-200/85 dark:border-amber-800/70 flex items-center justify-center shrink-0">
@@ -479,7 +479,7 @@ export function HisabDeskDuesPanel({
           </div>
         </div>
 
-        <div className="amanah-card-sky backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between gap-2 transition-all duration-200">
+        <div className="jiran-card-sky backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between gap-2 transition-all duration-200">
           <div className="flex items-center justify-between gap-2 text-xs sm:text-[13px] font-medium text-sky-800 dark:text-sky-300">
             <span className="truncate">{th('kpiAssignedP2p')}</span>
             <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-[10px] bg-sky-100/90 dark:bg-sky-950/60 border border-sky-200/85 dark:border-sky-800/70 flex items-center justify-center shrink-0">
@@ -505,7 +505,7 @@ export function HisabDeskDuesPanel({
 
         <div
           className={`${
-            isCentralSet ? 'amanah-card-teal' : 'amanah-card-rose'
+            isCentralSet ? 'jiran-card-teal' : 'jiran-card-rose'
           } backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between gap-2 transition-all duration-200`}
         >
           <div
@@ -558,7 +558,7 @@ export function HisabDeskDuesPanel({
           </div>
         </div>
 
-        <div className="amanah-card-emerald backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between gap-2 transition-all duration-200">
+        <div className="jiran-card-emerald backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between gap-2 transition-all duration-200">
           <div className="flex items-center justify-between gap-2 text-xs sm:text-[13px] font-medium text-emerald-800 dark:text-emerald-300">
             <span className="truncate">{th('kpiP2pCoverage')}</span>
             <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-[10px] bg-emerald-100/90 dark:bg-[#023430] border border-emerald-200/85 dark:border-[#0B5340] flex items-center justify-center shrink-0">
@@ -586,7 +586,7 @@ export function HisabDeskDuesPanel({
       {reassignmentNeededAssignments.length > 0 && (
         <div
           role="alert"
-          className="amanah-card-rose backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          className="jiran-card-rose backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl px-4 py-3.5 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
           <div className="flex items-start gap-3 text-xs text-rose-900 dark:text-rose-100 min-w-0">
             <span className="w-8 h-8 rounded-xl bg-rose-100 dark:bg-rose-900/50 border border-rose-200 dark:border-rose-800/70 flex items-center justify-center shrink-0">
@@ -656,7 +656,7 @@ export function HisabDeskDuesPanel({
               className={`min-h-[42px] sm:min-h-[38px] px-3.5 sm:px-4 py-2 rounded-xl border text-xs sm:text-[13px] font-semibold inline-flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/40 ${
                 active
                   ? item.activeClass
-                  : 'amanah-card-slate text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white'
+                  : 'jiran-card-slate text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <span>{item.label}</span>
@@ -706,7 +706,7 @@ export function HisabDeskDuesPanel({
             </div>
 
             {eligibleTargets.length === 0 ? (
-              <div className="amanah-card-slate backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl px-6 py-12 text-center space-y-2.5">
+              <div className="jiran-card-slate backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl px-6 py-12 text-center space-y-2.5">
                 <span className="w-11 h-11 rounded-2xl bg-emerald-100/80 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/70 flex items-center justify-center mx-auto">
                   <HandCoins
                     className="w-5 h-5 text-emerald-700 dark:text-emerald-400"
@@ -740,12 +740,12 @@ export function HisabDeskDuesPanel({
                   const loanAssignments = assignmentsByLoan.get(target.loanId) || [];
 
                   const cardSurface = isComplete
-                    ? 'amanah-card-emerald'
+                    ? 'jiran-card-emerald'
                     : target.urgencyLevel === 'emergency'
-                      ? 'amanah-card-rose'
+                      ? 'jiran-card-rose'
                       : isUrgent
-                        ? 'amanah-card-amber'
-                        : 'amanah-card-sky';
+                        ? 'jiran-card-amber'
+                        : 'jiran-card-sky';
 
                   return (
                     <article
@@ -991,7 +991,7 @@ export function HisabDeskDuesPanel({
 
             {/* Next Step Action Banner → Monthly Payment Order */}
             {paymentOrderContent && (
-              <div className="amanah-card-teal backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl px-4 py-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="jiran-card-teal backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl px-4 py-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-0.5 text-xs min-w-0">
                   <div className="font-bold text-sm text-teal-900 dark:text-teal-200">
                     {th('nextStepOrderTitle')}
@@ -1013,7 +1013,7 @@ export function HisabDeskDuesPanel({
 
             {/* Secondary Qard Hasan Applications */}
             {otherLoanApplications.length > 0 && (
-              <details className="amanah-card-slate backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl overflow-hidden group">
+              <details className="jiran-card-slate backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl overflow-hidden group">
                 <summary className="min-h-[46px] px-4 py-3 sm:px-5 flex items-center justify-between gap-2 cursor-pointer select-none text-xs sm:text-[13px] font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
                   <span>{th('otherAppsHeading', { count: otherLoanApplications.length })}</span>
                   <ChevronDown
@@ -1064,7 +1064,7 @@ export function HisabDeskDuesPanel({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -3 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="amanah-card-amber backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl overflow-hidden shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)] dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.45)]"
+            className="jiran-card-amber backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl overflow-hidden shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)] dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.45)]"
           >
             {/* Search & Segmented Filter Toolbar */}
             <div className="px-4 py-3.5 sm:px-5 border-b border-amber-200/70 dark:border-slate-800 bg-white/55 dark:bg-slate-950/35 flex flex-col md:flex-row md:items-center justify-between gap-2.5 sm:gap-3">
@@ -1349,7 +1349,7 @@ export function HisabDeskDuesPanel({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -3 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="amanah-card-teal backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl overflow-hidden shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)] dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.45)]"
+            className="jiran-card-teal backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl overflow-hidden shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)] dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.45)]"
           >
             <MemberOutstandingSheet
               ccy={ccy}
@@ -1374,7 +1374,7 @@ export function HisabDeskDuesPanel({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -3 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="amanah-card-sky backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl overflow-hidden shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)] dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.45)]"
+            className="jiran-card-sky backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl overflow-hidden shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)] dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.45)]"
           >
             {paymentOrderContent}
           </motion.div>
@@ -1388,7 +1388,7 @@ export function HisabDeskDuesPanel({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -3 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="amanah-card-slate backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl overflow-hidden shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)] dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.45)]"
+            className="jiran-card-slate backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl overflow-hidden shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)] dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.45)]"
           >
             {ledgerContent}
           </motion.div>

@@ -280,7 +280,7 @@ describe('Reserved Member ID pools (self-reg AC001–AC025 & admin creation AC05
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-amanah-session': adminToken,
+          'x-jiran-session': adminToken,
         },
         body: JSON.stringify({
           name: 'Admin Provisioned One',
@@ -299,7 +299,7 @@ describe('Reserved Member ID pools (self-reg AC001–AC025 & admin creation AC05
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-amanah-session': adminToken,
+          'x-jiran-session': adminToken,
         },
         body: JSON.stringify({
           name: 'Admin Provisioned Two',
@@ -343,7 +343,7 @@ describe('Reserved Member ID pools (self-reg AC001–AC025 & admin creation AC05
       ];
 
       const pendingRes = await fetch(`${baseUrl}/api/admin/registrations/pending`, {
-        headers: { 'x-amanah-session': adminToken },
+        headers: { 'x-jiran-session': adminToken },
       });
       expect(pendingRes.status).toBe(200);
       const pendingJson = await pendingRes.json();
@@ -353,7 +353,7 @@ describe('Reserved Member ID pools (self-reg AC001–AC025 & admin creation AC05
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-amanah-session': adminToken,
+          'x-jiran-session': adminToken,
         },
         body: JSON.stringify({
           name: 'Overflow Admin User',
@@ -538,7 +538,7 @@ describe('Reserved Member ID pools (self-reg AC001–AC025 & admin creation AC05
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          'x-amanah-session': adminToken,
+          'x-jiran-session': adminToken,
         },
         body: JSON.stringify({ memberCode: 'PENDING' }),
       });
@@ -549,7 +549,7 @@ describe('Reserved Member ID pools (self-reg AC001–AC025 & admin creation AC05
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          'x-amanah-session': adminToken,
+          'x-jiran-session': adminToken,
         },
         body: JSON.stringify({ memberCode: 'ac001' }),
       });
@@ -560,7 +560,7 @@ describe('Reserved Member ID pools (self-reg AC001–AC025 & admin creation AC05
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          'x-amanah-session': adminToken,
+          'x-jiran-session': adminToken,
         },
         body: JSON.stringify({ memberCode: ' ac-077 ' }),
       });
@@ -643,7 +643,7 @@ describe('Reserved Member ID pools (self-reg AC001–AC025 & admin creation AC05
 
       // Baseline dashboard target with 1 contributing member (mem-2; adm-main is admin-only)
       const baseDashRes = await fetch(`${baseUrl}/api/dashboard`, {
-        headers: { 'x-amanah-session': adminToken },
+        headers: { 'x-jiran-session': adminToken },
       });
       expect(baseDashRes.status).toBe(200);
       const baseDash = await baseDashRes.json();
@@ -653,7 +653,7 @@ describe('Reserved Member ID pools (self-reg AC001–AC025 & admin creation AC05
       // Create two Only Admin users
       const createAd1 = await fetch(`${baseUrl}/api/admin/members`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-amanah-session': adminToken },
+        headers: { 'Content-Type': 'application/json', 'x-jiran-session': adminToken },
         body: JSON.stringify({
           name: 'Governance Admin One',
           email: 'gov.admin1@gmail.com',
@@ -673,7 +673,7 @@ describe('Reserved Member ID pools (self-reg AC001–AC025 & admin creation AC05
 
       const createAd2 = await fetch(`${baseUrl}/api/admin/members`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-amanah-session': adminToken },
+        headers: { 'Content-Type': 'application/json', 'x-jiran-session': adminToken },
         body: JSON.stringify({
           name: 'Governance Admin Two',
           email: 'gov.admin2@gmail.com',
@@ -690,7 +690,7 @@ describe('Reserved Member ID pools (self-reg AC001–AC025 & admin creation AC05
       // New AD001 user has full regular admin access
       const ad1Token = signAuthToken(ad1Stored!);
       const mgmtRes = await fetch(`${baseUrl}/api/admin/members`, {
-        headers: { 'x-amanah-session': ad1Token },
+        headers: { 'x-jiran-session': ad1Token },
       });
       expect(mgmtRes.status).toBe(200);
       const mgmtBody = await mgmtRes.json();
@@ -700,7 +700,7 @@ describe('Reserved Member ID pools (self-reg AC001–AC025 & admin creation AC05
 
       // ADXXX users do NOT appear in Members Directory
       const dirRes = await fetch(`${baseUrl}/api/members/active`, {
-        headers: { 'x-amanah-session': ad1Token },
+        headers: { 'x-jiran-session': ad1Token },
       });
       expect(dirRes.status).toBe(200);
       const dirBody = await dirRes.json();
@@ -711,7 +711,7 @@ describe('Reserved Member ID pools (self-reg AC001–AC025 & admin creation AC05
 
       // ADXXX users do NOT affect financial calculations
       const afterDashRes = await fetch(`${baseUrl}/api/dashboard`, {
-        headers: { 'x-amanah-session': ad1Token },
+        headers: { 'x-jiran-session': ad1Token },
       });
       expect(afterDashRes.status).toBe(200);
       const afterDash = await afterDashRes.json();
@@ -721,7 +721,7 @@ describe('Reserved Member ID pools (self-reg AC001–AC025 & admin creation AC05
       // Existing AD001 admin-only user CAN still be edited via PATCH
       const editAd1 = await fetch(`${baseUrl}/api/admin/members/${ad1Stored!.id}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', 'x-amanah-session': adminToken },
+        headers: { 'Content-Type': 'application/json', 'x-jiran-session': adminToken },
         body: JSON.stringify({ name: 'Governance Admin One Updated', roles: ['admin'] }),
       });
       expect(editAd1.status).toBe(200);
@@ -732,12 +732,12 @@ describe('Reserved Member ID pools (self-reg AC001–AC025 & admin creation AC05
       // Ordinary member gets 404 when requesting AD001 profile or KYC
       const memberToken = signAuthToken(mockState.users[1]);
       const profRes = await fetch(`${baseUrl}/api/members/${ad1Stored!.id}/profile`, {
-        headers: { 'x-amanah-session': memberToken },
+        headers: { 'x-jiran-session': memberToken },
       });
       expect(profRes.status).toBe(404);
 
       const kycRes = await fetch(`${baseUrl}/api/members/${ad1Stored!.id}/kyc`, {
-        headers: { 'x-amanah-session': memberToken },
+        headers: { 'x-jiran-session': memberToken },
       });
       expect(kycRes.status).toBe(404);
     });
@@ -762,7 +762,7 @@ describe('Reserved Member ID pools (self-reg AC001–AC025 & admin creation AC05
       // Cannot convert self-registered user to Only Admin
       const convertSelfRegRes = await fetch(`${baseUrl}/api/admin/members/${selfRegUser!.id}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', 'x-amanah-session': adminToken },
+        headers: { 'Content-Type': 'application/json', 'x-jiran-session': adminToken },
         body: JSON.stringify({ role: 'admin', roles: ['admin'] }),
       });
       expect(convertSelfRegRes.status).toBe(400);
@@ -770,7 +770,7 @@ describe('Reserved Member ID pools (self-reg AC001–AC025 & admin creation AC05
       // Cannot convert existing participating member mem-2 to Only Admin
       const convertMem2Res = await fetch(`${baseUrl}/api/admin/members/mem-2`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', 'x-amanah-session': adminToken },
+        headers: { 'Content-Type': 'application/json', 'x-jiran-session': adminToken },
         body: JSON.stringify({ role: 'admin', roles: ['admin'] }),
       });
       expect(convertMem2Res.status).toBe(400);
@@ -778,7 +778,7 @@ describe('Reserved Member ID pools (self-reg AC001–AC025 & admin creation AC05
       // Cannot assign an AD* ID to a non-admin-only member
       const assignAdCodeRes = await fetch(`${baseUrl}/api/admin/members/mem-2`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json', 'x-amanah-session': adminToken },
+        headers: { 'Content-Type': 'application/json', 'x-jiran-session': adminToken },
         body: JSON.stringify({ memberCode: 'AD001' }),
       });
       expect(assignAdCodeRes.status).toBe(400);

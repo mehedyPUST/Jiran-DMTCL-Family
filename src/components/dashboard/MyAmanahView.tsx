@@ -263,7 +263,7 @@ export function MyAmanahView({
       <div className="space-y-4 sm:space-y-5">
         {/* Primary KPI Grid */}
         <section className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-          <div className="amanah-card-emerald border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-xl sm:rounded-2xl p-3.5 sm:p-5 transition-all duration-200">
+          <div className="jiran-card-emerald border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-xl sm:rounded-2xl p-3.5 sm:p-5 transition-all duration-200">
             <div className="flex items-center justify-between gap-2 text-xs sm:text-[13px] font-medium text-emerald-700 dark:text-emerald-400">
               <span className="truncate">{t('totalContribution')}</span>
               <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-[10px] bg-emerald-100/85 dark:bg-[#023430] border border-emerald-200/80 dark:border-[#0B5340] flex items-center justify-center shrink-0">
@@ -284,7 +284,7 @@ export function MyAmanahView({
             </div>
           </div>
 
-          <div className="amanah-card-teal border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-xl sm:rounded-2xl p-3.5 sm:p-5 transition-all duration-200">
+          <div className="jiran-card-teal border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-xl sm:rounded-2xl p-3.5 sm:p-5 transition-all duration-200">
             <div className="flex items-center justify-between gap-2 text-xs sm:text-[13px] font-medium text-teal-700 dark:text-teal-400">
               <span className="truncate">{t('lastContribution')}</span>
               <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-[10px] bg-teal-100/85 dark:bg-[#042E38] border border-teal-200/80 dark:border-[#114B59] flex items-center justify-center shrink-0">
@@ -310,7 +310,7 @@ export function MyAmanahView({
 
           <div
             className={`${
-              personal.dueContributionAmount > 0 ? 'amanah-card-amber' : 'amanah-card-teal'
+              personal.dueContributionAmount > 0 ? 'jiran-card-amber' : 'jiran-card-teal'
             } rounded-xl sm:rounded-2xl p-3.5 sm:p-5 border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] transition-all duration-200`}
           >
             <div
@@ -354,7 +354,7 @@ export function MyAmanahView({
             </div>
           </div>
 
-          <div className="amanah-card-sky border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-xl sm:rounded-2xl p-3.5 sm:p-5 transition-all duration-200">
+          <div className="jiran-card-sky border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-xl sm:rounded-2xl p-3.5 sm:p-5 transition-all duration-200">
             <div className="flex items-center justify-between gap-2 text-xs sm:text-[13px] font-medium text-sky-700 dark:text-sky-400">
               <span className="truncate">{t('nextDeadline')}</span>
               <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-[10px] bg-sky-100/85 dark:bg-[#06293B] border border-sky-200/80 dark:border-[#134C6B] flex items-center justify-center shrink-0">
@@ -372,7 +372,7 @@ export function MyAmanahView({
 
         {/* Qard Hasan Personal Summary & Eligibility */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-5 items-stretch">
-          <section className="xl:col-span-7 amanah-card-slate backdrop-blur-xl border ring-1 ring-inset ring-white/80 dark:ring-white/[0.06] rounded-xl sm:rounded-2xl p-4 sm:p-5 space-y-5">
+          <section className="xl:col-span-7 jiran-card-slate backdrop-blur-xl border ring-1 ring-inset ring-white/80 dark:ring-white/[0.06] rounded-xl sm:rounded-2xl p-4 sm:p-5 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-base font-semibold text-slate-900 dark:text-white">
@@ -493,7 +493,7 @@ export function MyAmanahView({
           {/* Qard Hasan Eligibility Card */}
           <section
             className={`xl:col-span-5 ${
-              isEligible ? 'amanah-card-emerald' : 'amanah-card-amber'
+              isEligible ? 'jiran-card-emerald' : 'jiran-card-amber'
             } backdrop-blur-xl border ring-1 ring-inset ring-white/80 dark:ring-white/[0.06] rounded-xl sm:rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-5`}
           >
             <div className="space-y-4">
@@ -643,9 +643,9 @@ export function MyAmanahView({
                 key={tab.id}
                 type="button"
                 role="tab"
-                id={`my-amanah-tab-${tab.id}`}
+                id={`my-jiran-tab-${tab.id}`}
                 aria-selected={active}
-                aria-controls={`my-amanah-panel-${tab.id}`}
+                aria-controls={`my-jiran-panel-${tab.id}`}
                 onClick={() => handleSelectTab(tab.id)}
                 className={`relative min-w-0 min-h-[38px] lg:min-h-[34px] px-1.5 sm:px-2.5 lg:px-3.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-medium inline-flex items-center justify-center gap-1 sm:gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                   active
@@ -655,7 +655,7 @@ export function MyAmanahView({
               >
                 {active && (
                   <motion.span
-                    layoutId="my-amanah-subtab-pill"
+                    layoutId="my-jiran-subtab-pill"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     className="absolute inset-0 rounded-lg bg-white dark:bg-[#052735] shadow-xs ring-1 ring-emerald-500/25"
                     aria-hidden="true"
@@ -688,8 +688,8 @@ export function MyAmanahView({
 
       <div
         role="tabpanel"
-        id={`my-amanah-panel-${activeTab}`}
-        aria-labelledby={`my-amanah-tab-${activeTab}`}
+        id={`my-jiran-panel-${activeTab}`}
+        aria-labelledby={`my-jiran-tab-${activeTab}`}
       >
         {activeTab === 'payment-assignment' && (
           <>
@@ -736,7 +736,7 @@ export function MyAmanahView({
         {activeTab === 'savings' && (
           <div className="space-y-4 sm:space-y-5">
             {!isAdminOnly && overview && (
-              <section className="amanah-card-emerald border ring-1 ring-inset ring-white/80 dark:ring-white/[0.06] rounded-xl sm:rounded-2xl p-4 sm:p-5 transition-all duration-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4">
+              <section className="jiran-card-emerald border ring-1 ring-inset ring-white/80 dark:ring-white/[0.06] rounded-xl sm:rounded-2xl p-4 sm:p-5 transition-all duration-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4">
                 <p className="text-[13px] text-slate-700 dark:text-slate-300 leading-relaxed">
                   {t('quickActionsSummary')}
                 </p>

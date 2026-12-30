@@ -27,7 +27,7 @@ export function LanguageSwitcher({
   surface = 'default',
   fullWidth = false,
   showDots = false,
-  layoutId = 'amanah-lang-pill',
+  layoutId = 'jiran-lang-pill',
   className = '',
 }: LanguageSwitcherProps) {
   const { locale, setLocale } = useCoopSession();

@@ -225,7 +225,7 @@ export function PolicySettingsTab({
 
   if (loading && !config) {
     return (
-      <div className={`${settingsGlassCardBase} amanah-card-slate p-5 sm:p-6`}>
+      <div className={`${settingsGlassCardBase} jiran-card-slate p-5 sm:p-6`}>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {Array.from({ length: 9 }).map((_, idx) => (
             <div key={idx} className="space-y-1.5">
@@ -250,7 +250,7 @@ export function PolicySettingsTab({
     <form onSubmit={onSubmit} className="space-y-4 sm:space-y-5">
       {/* 4 Separate Semantic Live Rules KPI Cards */}
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-        <div className={`${settingsGlassCardBase} amanah-card-emerald p-3.5 sm:p-4 space-y-2`}>
+        <div className={`${settingsGlassCardBase} jiran-card-emerald p-3.5 sm:p-4 space-y-2`}>
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11.5px] font-semibold text-emerald-900/80 dark:text-emerald-200/85 truncate">
               {t('labelMonthlyTarget', { currency })}
@@ -264,7 +264,7 @@ export function PolicySettingsTab({
           </div>
         </div>
 
-        <div className={`${settingsGlassCardBase} amanah-card-amber p-3.5 sm:p-4 space-y-2`}>
+        <div className={`${settingsGlassCardBase} jiran-card-amber p-3.5 sm:p-4 space-y-2`}>
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11.5px] font-semibold text-amber-900/80 dark:text-amber-200/85 truncate">
               {t('labelDueDay')}
@@ -278,7 +278,7 @@ export function PolicySettingsTab({
           </div>
         </div>
 
-        <div className={`${settingsGlassCardBase} amanah-card-sky p-3.5 sm:p-4 space-y-2`}>
+        <div className={`${settingsGlassCardBase} jiran-card-sky p-3.5 sm:p-4 space-y-2`}>
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11.5px] font-semibold text-sky-900/80 dark:text-sky-200/85 truncate">
               {t('labelMaxLoanCap', { currency })}
@@ -292,7 +292,7 @@ export function PolicySettingsTab({
           </div>
         </div>
 
-        <div className={`${settingsGlassCardBase} amanah-card-violet p-3.5 sm:p-4 space-y-2`}>
+        <div className={`${settingsGlassCardBase} jiran-card-violet p-3.5 sm:p-4 space-y-2`}>
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11.5px] font-semibold text-violet-900/80 dark:text-violet-200/85 truncate">
               {t('labelQuorumRatio')}
@@ -315,7 +315,7 @@ export function PolicySettingsTab({
       {/* 01. Identity, Timeline & Capacity */}
       <section
         ref={identityGroupRef}
-        className={`${settingsGlassCardBase} amanah-card-emerald p-4 sm:p-6 scroll-mt-24 space-y-5`}
+        className={`${settingsGlassCardBase} jiran-card-emerald p-4 sm:p-6 scroll-mt-24 space-y-5`}
       >
         <div className="flex items-start gap-3">
           <span className="w-9 h-9 rounded-xl bg-emerald-100/90 dark:bg-[#023430] border border-emerald-200/80 dark:border-[#0B5340] flex items-center justify-center shrink-0 mt-0.5">
@@ -474,7 +474,7 @@ export function PolicySettingsTab({
       {/* 02. Monthly Contributions, Schedule & Periodic Review */}
       <section
         ref={monthlyGroupRef}
-        className={`${settingsGlassCardBase} amanah-card-amber p-4 sm:p-6 scroll-mt-24 space-y-5`}
+        className={`${settingsGlassCardBase} jiran-card-amber p-4 sm:p-6 scroll-mt-24 space-y-5`}
       >
         <div className="flex items-start gap-3">
           <span className="w-9 h-9 rounded-xl bg-amber-100/90 dark:bg-amber-950/60 border border-amber-200/80 dark:border-amber-800/70 flex items-center justify-center shrink-0 mt-0.5">
@@ -909,7 +909,7 @@ export function PolicySettingsTab({
       {/* 03. Qard Hasan Lending & Governance Voting */}
       <section
         ref={lendingGroupRef}
-        className={`${settingsGlassCardBase} amanah-card-sky p-4 sm:p-6 scroll-mt-24 space-y-5`}
+        className={`${settingsGlassCardBase} jiran-card-sky p-4 sm:p-6 scroll-mt-24 space-y-5`}
       >
         <div className="flex items-start gap-3">
           <span className="w-9 h-9 rounded-xl bg-sky-100/90 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800/70 flex items-center justify-center shrink-0 mt-0.5">
@@ -1105,7 +1105,7 @@ export function PolicySettingsTab({
       <section
         ref={centralGroupRef}
         className={`${settingsGlassCardBase} ${
-          centralConfigured ? 'amanah-card-teal' : 'amanah-card-rose'
+          centralConfigured ? 'jiran-card-teal' : 'jiran-card-rose'
         } p-4 sm:p-6 scroll-mt-24 space-y-5`}
       >
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
@@ -1326,8 +1326,8 @@ export function PolicySettingsTab({
       <div
         className={`${settingsGlassCardBase} px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all ${
           isDirty
-            ? 'amanah-card-amber sticky bottom-4 z-20 shadow-[0_16px_38px_-12px_rgba(15,23,42,0.28)] dark:shadow-[0_18px_42px_-12px_rgba(0,0,0,0.72)]'
-            : 'amanah-card-emerald'
+            ? 'jiran-card-amber sticky bottom-4 z-20 shadow-[0_16px_38px_-12px_rgba(15,23,42,0.28)] dark:shadow-[0_18px_42px_-12px_rgba(0,0,0,0.72)]'
+            : 'jiran-card-emerald'
         }`}
       >
         <div className="text-xs">

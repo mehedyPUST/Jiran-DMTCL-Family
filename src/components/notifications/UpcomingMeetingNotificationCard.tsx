@@ -57,7 +57,7 @@ export function UpcomingMeetingNotificationCard({
   const hasAgendaPdf = Boolean(meeting.agendaPdfUrl && toSafeHref(meeting.agendaPdfUrl));
   const isImminent = countdownBar.isImminent && !countdownBar.isPast;
 
-  const cardSurface = isImminent ? 'amanah-card-amber' : 'amanah-card-emerald';
+  const cardSurface = isImminent ? 'jiran-card-amber' : 'jiran-card-emerald';
   const accentBorder = isImminent
     ? 'border-l-amber-500 dark:border-l-amber-400'
     : 'border-l-emerald-600 dark:border-l-[#00ED64]';

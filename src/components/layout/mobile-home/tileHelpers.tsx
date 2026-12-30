@@ -461,8 +461,8 @@ export function MfsGridTileButton({
             aria-hidden="true"
             className={`absolute inset-0 rounded-full pointer-events-none ${
               tile.badgeBlink === 'red'
-                ? 'bg-red-500 amanah-blink-ring-urgent'
-                : 'bg-amber-500 amanah-blink-ring'
+                ? 'bg-red-500 jiran-blink-ring-urgent'
+                : 'bg-amber-500 jiran-blink-ring'
             }`}
           />
         )}

@@ -1174,7 +1174,7 @@ export function LoansView({
         </section>
       )}
       {myIncomingP2pInstallments.length > 0 && (
-        <section className="amanah-card-sky border border-sky-200/85 dark:border-sky-800/60 backdrop-blur-xl ring-1 ring-inset ring-white/75 dark:ring-white/5 rounded-2xl p-4 sm:p-5 space-y-3 shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)]">
+        <section className="jiran-card-sky border border-sky-200/85 dark:border-sky-800/60 backdrop-blur-xl ring-1 ring-inset ring-white/75 dark:ring-white/5 rounded-2xl p-4 sm:p-5 space-y-3 shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-xs font-semibold text-sky-900 dark:text-sky-200">
               <ArrowRightLeft className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" aria-hidden="true" />
@@ -1540,13 +1540,13 @@ export function LoansView({
         >
           {!eligibility && loading ? (
             <>
-              <div className="amanah-card-emerald border rounded-2xl p-4 sm:p-5 space-y-3">
+              <div className="jiran-card-emerald border rounded-2xl p-4 sm:p-5 space-y-3">
                 <Skeleton width="45%" height={14} />
                 <Skeleton width="35%" height={28} />
                 <Skeleton height={10} borderRadius={999} />
                 <Skeleton width="70%" height={12} />
               </div>
-              <div className="amanah-card-teal border rounded-2xl p-4 sm:p-5 space-y-3">
+              <div className="jiran-card-teal border rounded-2xl p-4 sm:p-5 space-y-3">
                 <Skeleton width="45%" height={14} />
                 <Skeleton width="55%" height={28} />
                 <Skeleton height={10} borderRadius={999} />
@@ -1556,7 +1556,7 @@ export function LoansView({
           ) : (
             <>
               {/* Card 1: Borrowing Limit */}
-              <div className="amanah-card-emerald backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between gap-3 shadow-[0_6px_24px_-14px_rgba(15,23,42,0.08)] dark:shadow-[0_12px_30px_-14px_rgba(0,0,0,0.48)] transition-all duration-200">
+              <div className="jiran-card-emerald backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between gap-3 shadow-[0_6px_24px_-14px_rgba(15,23,42,0.08)] dark:shadow-[0_12px_30px_-14px_rgba(0,0,0,0.48)] transition-all duration-200">
                 <div className="flex items-start gap-2.5 min-w-0">
                   <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-100/85 dark:bg-emerald-500/15 border border-emerald-200/80 dark:border-emerald-500/30 flex items-center justify-center shrink-0 mt-0.5">
                     <Wallet
@@ -1627,9 +1627,9 @@ export function LoansView({
                 className={`${
                   myActiveOrPendingLoan || hasSyncedEligibilityActive
                     ? myActiveOrPendingLoan?.status === 'active'
-                      ? 'amanah-card-emerald'
-                      : 'amanah-card-amber'
-                    : 'amanah-card-teal'
+                      ? 'jiran-card-emerald'
+                      : 'jiran-card-amber'
+                    : 'jiran-card-teal'
                 } backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between gap-3 shadow-[0_6px_24px_-14px_rgba(15,23,42,0.08)] dark:shadow-[0_12px_30px_-14px_rgba(0,0,0,0.48)] transition-all duration-200`}
               >
                 <div className="flex items-start gap-2.5 min-w-0">
@@ -1797,7 +1797,7 @@ export function LoansView({
             <div className="grid grid-cols-2 xl:grid-cols-4 gap-2.5 sm:gap-4">
               <div
                 className={`${
-                  eligibility.noActiveLoan ? 'amanah-card-emerald' : 'amanah-card-rose'
+                  eligibility.noActiveLoan ? 'jiran-card-emerald' : 'jiran-card-rose'
                 } border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-2 transition-all duration-200`}
               >
                 <div className="text-xs font-medium text-slate-600 dark:text-slate-300 leading-snug">
@@ -1832,7 +1832,7 @@ export function LoansView({
 
               <div
                 className={`${
-                  effectiveMaxLoanAmount >= 100 ? 'amanah-card-emerald' : 'amanah-card-rose'
+                  effectiveMaxLoanAmount >= 100 ? 'jiran-card-emerald' : 'jiran-card-rose'
                 } border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-2 transition-all duration-200`}
               >
                 <div className="text-xs font-medium text-slate-600 dark:text-slate-300 leading-snug">
@@ -1864,7 +1864,7 @@ export function LoansView({
 
               <div
                 className={`${
-                  eligibility.beforeMaturityDate ? 'amanah-card-emerald' : 'amanah-card-amber'
+                  eligibility.beforeMaturityDate ? 'jiran-card-emerald' : 'jiran-card-amber'
                 } border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-2 transition-all duration-200`}
               >
                 <div className="text-xs font-medium text-slate-600 dark:text-slate-300 leading-snug">
@@ -1893,7 +1893,7 @@ export function LoansView({
 
               <div
                 className={`${
-                  eligibility.noOverdueInstallments ? 'amanah-card-emerald' : 'amanah-card-rose'
+                  eligibility.noOverdueInstallments ? 'jiran-card-emerald' : 'jiran-card-rose'
                 } border ring-1 ring-inset ring-white/75 dark:ring-white/[0.06] rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-2 transition-all duration-200`}
               >
                 <div className="text-xs font-medium text-slate-600 dark:text-slate-300 leading-snug">

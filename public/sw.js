@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jiran-pwa-v2';
+const CACHE_NAME = 'jiran-pwa-v3';
 const APP_SHELL_URLS = [
   '/manifest.webmanifest',
   '/brand-logo.png',
@@ -274,7 +274,7 @@ self.addEventListener('push', (event) => {
   const body = notif.body || data.body || '';
   const targetUrl =
     data.url || fcmOptions.link || notif.click_action || '/dashboard?page=notifications';
-  const tag = notif.tag || data.tag || 'amanah-push';
+  const tag = notif.tag || data.tag || 'jiran-push';
 
   event.waitUntil(
     self.clients
@@ -287,7 +287,7 @@ self.addEventListener('push', (event) => {
           }
           try {
             client.postMessage({
-              type: 'AMANAH_PUSH_RECEIVED',
+              type: 'JIRAN_PUSH_RECEIVED',
               notification: {
                 title,
                 body,
@@ -350,7 +350,7 @@ self.addEventListener('notificationclick', (event) => {
               if (clientUrl.origin === self.location.origin) {
                 await client.focus();
                 client.postMessage({
-                  type: 'AMANAH_PUSH_NAVIGATE',
+                  type: 'JIRAN_PUSH_NAVIGATE',
                   url: targetUrl,
                   data: rawData,
                 });
@@ -376,7 +376,7 @@ self.addEventListener('pushsubscriptionchange', (event) => {
       .then((windowClients) => {
         for (const client of windowClients) {
           try {
-            client.postMessage({ type: 'AMANAH_PUSH_RESUBSCRIBE' });
+            client.postMessage({ type: 'JIRAN_PUSH_RESUBSCRIBE' });
           } catch {
             // ignore client postMessage error
           }

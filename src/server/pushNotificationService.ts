@@ -26,7 +26,7 @@ import { buildAbsoluteUrl } from '../utils/siteUrl.ts';
 import { updateDatabaseState, type DatabaseState } from './database.ts';
 import { getMemberCommitteeAccess, type CommitteeAccessSummary } from './loanWorkflowService.ts';
 
-const FCM_APP_NAME = 'amanah-fcm-server';
+const FCM_APP_NAME = 'jiran-fcm-server';
 const MAX_TOKENS_PER_USER = 10;
 
 interface RawAppletConfigFile {
@@ -688,7 +688,7 @@ async function sendMulticastPush(
       android: {
         priority: 'high',
         notification: {
-          channelId: 'amanah_alerts',
+          channelId: 'jiran_alerts',
           tag: payload.tag,
         },
       },
@@ -834,7 +834,7 @@ export async function dispatchPushForNewNotifications(
       title: notif.subject,
       body: notif.body,
       url,
-      tag: `amanah-${notif.type}-${notif.relatedId || notif.id}`,
+      tag: `jiran-${notif.type}-${notif.relatedId || notif.id}`,
       data: {
         type: notif.type,
         notificationId: notif.id,
@@ -887,7 +887,7 @@ export async function sendTestPushToUser(
     title: 'Jiran Alerts Connected',
     body: `As-Salamu Alaikum ${memberName}, push notifications are active on this device.`,
     url: '/dashboard?page=notifications',
-    tag: `amanah-push-test-${userId}`,
+    tag: `jiran-push-test-${userId}`,
     data: {
       type: 'push_test',
       userId,

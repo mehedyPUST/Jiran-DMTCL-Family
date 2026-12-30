@@ -117,12 +117,12 @@ const PUBLIC_SLICE_CACHE_TTL_MS = IS_SERVERLESS ? 10_000 : 15_000;
 const SCHEMA_INIT_VERSION = 4;
 
 const globalForDatabase = globalThis as typeof globalThis & {
-  __amanahDatabaseRuntime?: DatabaseRuntimeState;
+  __jiranDatabaseRuntime?: DatabaseRuntimeState;
 };
 
 const runtime: DatabaseRuntimeState =
-  globalForDatabase.__amanahDatabaseRuntime ??
-  (globalForDatabase.__amanahDatabaseRuntime = {
+  globalForDatabase.__jiranDatabaseRuntime ??
+  (globalForDatabase.__jiranDatabaseRuntime = {
     databaseClient: null,
     database: null,
     storageEngine: 'encrypted_local_vault',

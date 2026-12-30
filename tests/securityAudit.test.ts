@@ -226,7 +226,7 @@ describe('Security Hardening Regression Suite', () => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': oldToken,
+        'x-jiran-session': oldToken,
       },
       body: JSON.stringify({
         currentPassword: 'Password123!',
@@ -241,15 +241,15 @@ describe('Security Hardening Regression Suite', () => {
     // Old token must immediately fail verification even without cookie/jti revocation
     expect(await verifySessionTokenToUser(oldToken)).toBeNull();
     const staleMeRes = await fetch(`${baseUrl}/api/auth/me`, {
-      headers: { 'x-amanah-session': oldToken },
+      headers: { 'x-jiran-session': oldToken },
     });
     expect(staleMeRes.status).toBe(401);
 
     // Rotated token works and survives cookie precedence check
     const rotatedMeRes = await fetch(`${baseUrl}/api/auth/me`, {
       headers: {
-        'x-amanah-session': pwBody.sessionToken!,
-        cookie: `amanah_session=${encodeURIComponent(oldToken)}`,
+        'x-jiran-session': pwBody.sessionToken!,
+        cookie: `jiran_session=${encodeURIComponent(oldToken)}`,
       },
     });
     expect(rotatedMeRes.status).toBe(200);
@@ -261,7 +261,7 @@ describe('Security Hardening Regression Suite', () => {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': adminToken,
+        'x-jiran-session': adminToken,
       },
       body: JSON.stringify({ roles: ['member'] }),
     });
@@ -277,7 +277,7 @@ describe('Security Hardening Regression Suite', () => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': adminToken,
+        'x-jiran-session': adminToken,
       },
       body: JSON.stringify({ tempPassword: 'TempReset99!' }),
     });
@@ -324,7 +324,7 @@ describe('Security Hardening Regression Suite', () => {
       method: 'POST',
       headers: {
         Origin: 'https://preview-frame.example',
-        'x-amanah-session': 'dummy-token-value',
+        'x-jiran-session': 'dummy-token-value',
       },
     });
     expect(explicitHeaderRes.status).toBe(200);
@@ -429,7 +429,7 @@ describe('Security Hardening Regression Suite', () => {
     // Invalid report export type returns 400
     const adminToken = signAuthToken(mockState.users[0], 'admin');
     const badExportRes = await fetch(`${baseUrl}/api/reports/export?type=../../secrets`, {
-      headers: { 'x-amanah-session': adminToken },
+      headers: { 'x-jiran-session': adminToken },
     });
     expect(badExportRes.status).toBe(400);
 
@@ -439,7 +439,7 @@ describe('Security Hardening Regression Suite', () => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': memberToken,
+        'x-jiran-session': memberToken,
       },
       body: JSON.stringify({
         month: '2026-06',
@@ -510,7 +510,7 @@ describe('Security Hardening Regression Suite', () => {
     // 1. Fresh /auth/2fa/setup succeeds with no-store cache headers
     const setupRes = await fetch(`${baseUrl}/api/auth/2fa/setup`, {
       method: 'POST',
-      headers: { 'x-amanah-session': memberToken },
+      headers: { 'x-jiran-session': memberToken },
     });
     expect(setupRes.status).toBe(200);
     expect(setupRes.headers.get('cache-control')).toContain('no-store');
@@ -524,7 +524,7 @@ describe('Security Hardening Regression Suite', () => {
     // Attempting /auth/2fa/setup again while active must be rejected with 409
     const overwriteRes = await fetch(`${baseUrl}/api/auth/2fa/setup`, {
       method: 'POST',
-      headers: { 'x-amanah-session': memberToken },
+      headers: { 'x-jiran-session': memberToken },
     });
     expect(overwriteRes.status).toBe(409);
 
@@ -533,7 +533,7 @@ describe('Security Hardening Regression Suite', () => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': adminToken,
+        'x-jiran-session': adminToken,
       },
       body: JSON.stringify({
         templateKey: 'registrationApproved',
@@ -546,7 +546,7 @@ describe('Security Hardening Regression Suite', () => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': adminToken,
+        'x-jiran-session': adminToken,
       },
       body: JSON.stringify({ billingMonth: 'invalid-month' }),
     });
@@ -565,7 +565,7 @@ describe('Security Hardening Regression Suite', () => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': memberToken,
+        'x-jiran-session': memberToken,
       },
       body: JSON.stringify({ decision: 'kept', cycleMonth: '2026-06' }),
     });
@@ -575,7 +575,7 @@ describe('Security Hardening Regression Suite', () => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': adminToken,
+        'x-jiran-session': adminToken,
       },
       body: JSON.stringify({
         decision: 'changed',
@@ -590,7 +590,7 @@ describe('Security Hardening Regression Suite', () => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': adminToken,
+        'x-jiran-session': adminToken,
       },
       body: JSON.stringify({
         decision: 'kept',
@@ -614,7 +614,7 @@ describe('Security Hardening Regression Suite', () => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': adminToken,
+        'x-jiran-session': adminToken,
       },
       body: JSON.stringify({
         decision: 'changed',
@@ -693,7 +693,7 @@ describe('Security Hardening Regression Suite', () => {
     expect(unauthActiveRes.status).toBe(401);
 
     const activeRes = await fetch(`${baseUrl}/api/members/active`, {
-      headers: { 'x-amanah-session': memberToken },
+      headers: { 'x-jiran-session': memberToken },
     });
     expect(activeRes.status).toBe(200);
     const activeBody = (await activeRes.json()) as {
@@ -712,7 +712,7 @@ describe('Security Hardening Regression Suite', () => {
     expect(unauthKycRes.status).toBe(401);
 
     const kycRes = await fetch(`${baseUrl}/api/members/${member.id}/kyc`, {
-      headers: { 'x-amanah-session': memberToken },
+      headers: { 'x-jiran-session': memberToken },
     });
     expect(kycRes.status).toBe(200);
     const kycBody = (await kycRes.json()) as {
@@ -728,12 +728,12 @@ describe('Security Hardening Regression Suite', () => {
     expect(kycBody.kyc.registrationDetails?.nid).toBe('1991123456789');
 
     const memberViewingPendingRes = await fetch(`${baseUrl}/api/members/${pendingUser.id}/kyc`, {
-      headers: { 'x-amanah-session': memberToken },
+      headers: { 'x-jiran-session': memberToken },
     });
     expect(memberViewingPendingRes.status).toBe(404);
 
     const adminViewingPendingRes = await fetch(`${baseUrl}/api/members/${pendingUser.id}/kyc`, {
-      headers: { 'x-amanah-session': adminToken },
+      headers: { 'x-jiran-session': adminToken },
     });
     expect(adminViewingPendingRes.status).toBe(200);
   });
@@ -830,7 +830,7 @@ describe('Security Hardening Regression Suite', () => {
     const memberToken = signAuthToken(member, 'member');
 
     const shuraListRes = await fetch(`${baseUrl}/api/notifications`, {
-      headers: { 'x-amanah-session': shuraToken },
+      headers: { 'x-jiran-session': shuraToken },
     });
     expect(shuraListRes.status).toBe(200);
     const shuraListBody = (await shuraListRes.json()) as {
@@ -840,7 +840,7 @@ describe('Security Hardening Regression Suite', () => {
     expect(shuraListBody.notifications.some((n) => n.id === 'notif-broadcast-meeting')).toBe(false);
 
     const adminListRes = await fetch(`${baseUrl}/api/notifications`, {
-      headers: { 'x-amanah-session': adminToken },
+      headers: { 'x-jiran-session': adminToken },
     });
     expect(adminListRes.status).toBe(200);
     const adminListBody = (await adminListRes.json()) as {
@@ -853,7 +853,7 @@ describe('Security Hardening Regression Suite', () => {
       `${baseUrl}/api/notifications/notif-private-member/read`,
       {
         method: 'PATCH',
-        headers: { 'x-amanah-session': shuraToken },
+        headers: { 'x-jiran-session': shuraToken },
       }
     );
     expect(crossReadRes.status).toBe(403);
@@ -862,7 +862,7 @@ describe('Security Hardening Regression Suite', () => {
       `${baseUrl}/api/notifications/notif-private-member/read`,
       {
         method: 'PATCH',
-        headers: { 'x-amanah-session': memberToken },
+        headers: { 'x-jiran-session': memberToken },
       }
     );
     expect(ownReadRes.status).toBe(200);
@@ -871,7 +871,7 @@ describe('Security Hardening Regression Suite', () => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': shuraToken,
+        'x-jiran-session': shuraToken,
         Authorization: 'Bearer fake-google-token',
       },
       body: JSON.stringify({ notificationIds: ['notif-private-member'] }),
@@ -943,7 +943,7 @@ describe('Security Hardening Regression Suite', () => {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          'x-amanah-session': adminToken,
+          'x-jiran-session': adminToken,
         },
         body: JSON.stringify({ decision: 'approved' }),
       }
@@ -954,7 +954,7 @@ describe('Security Hardening Regression Suite', () => {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': adminToken,
+        'x-jiran-session': adminToken,
       },
       body: JSON.stringify({ urgencyLevel: 'emergency' }),
     });
@@ -966,7 +966,7 @@ describe('Security Hardening Regression Suite', () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-amanah-session': adminToken,
+          'x-jiran-session': adminToken,
         },
         body: JSON.stringify({ durationHours: 48 }),
       }
@@ -979,7 +979,7 @@ describe('Security Hardening Regression Suite', () => {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
-          'x-amanah-session': adminToken,
+          'x-jiran-session': adminToken,
         },
         body: JSON.stringify({ decision: 'approve' }),
       }
@@ -992,7 +992,7 @@ describe('Security Hardening Regression Suite', () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-amanah-session': adminToken,
+          'x-jiran-session': adminToken,
         },
         body: JSON.stringify({ action: 'approve_allocate' }),
       }
@@ -1003,7 +1003,7 @@ describe('Security Hardening Regression Suite', () => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': adminToken,
+        'x-jiran-session': adminToken,
       },
       body: JSON.stringify({ transactionNumber: 'DISB-SELF-1' }),
     });
@@ -1020,14 +1020,14 @@ describe('Security Hardening Regression Suite', () => {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': staleAdminToken,
+        'x-jiran-session': staleAdminToken,
       },
       body: JSON.stringify({ email: 'tariq.new@amanah.test' }),
     });
     expect(adminUpdateMemberRes.status).toBe(200);
 
     const memberAfterEmailChangeRes = await fetch(`${baseUrl}/api/auth/me`, {
-      headers: { 'x-amanah-session': staleMemberToken },
+      headers: { 'x-jiran-session': staleMemberToken },
     });
     expect(memberAfterEmailChangeRes.status).toBe(401);
 
@@ -1035,7 +1035,7 @@ describe('Security Hardening Regression Suite', () => {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
-        'x-amanah-session': staleAdminToken,
+        'x-jiran-session': staleAdminToken,
       },
       body: JSON.stringify({
         email: 'admin.rotated@amanah.test',
@@ -1051,12 +1051,12 @@ describe('Security Hardening Regression Suite', () => {
     expect(typeof adminSelfBody.sessionToken).toBe('string');
 
     const staleAdminMeRes = await fetch(`${baseUrl}/api/auth/me`, {
-      headers: { 'x-amanah-session': staleAdminToken },
+      headers: { 'x-jiran-session': staleAdminToken },
     });
     expect(staleAdminMeRes.status).toBe(401);
 
     const rotatedAdminMeRes = await fetch(`${baseUrl}/api/auth/me`, {
-      headers: { 'x-amanah-session': adminSelfBody.sessionToken! },
+      headers: { 'x-jiran-session': adminSelfBody.sessionToken! },
     });
     expect(rotatedAdminMeRes.status).toBe(200);
   });
@@ -1147,7 +1147,7 @@ describe('Security Hardening Regression Suite', () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-amanah-session': adminToken,
+          'x-jiran-session': adminToken,
         },
         body: JSON.stringify({
           amount: 2000,

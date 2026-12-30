@@ -7,7 +7,7 @@ export function AmanahAmbientBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="amanah-app-backdrop pointer-events-none fixed inset-0 -z-10 overflow-hidden select-none print:hidden [transform:translateZ(0)]"
+      className="jiran-app-backdrop pointer-events-none fixed inset-0 -z-10 overflow-hidden select-none print:hidden [transform:translateZ(0)]"
     >
       {/* Theme-aware layered gradient base harmonized with all 3 themes */}
       <div className="absolute inset-0 bg-[linear-gradient(155deg,#f4fbf8_0%,#eaf5f0_48%,#dfefe8_100%)] dark:bg-[linear-gradient(155deg,#001118_0%,#001e2b_52%,#012a26_100%)] classic:bg-[linear-gradient(155deg,#f8f8fa_0%,#f2f0f3_48%,#f6ece4_100%)] transition-colors duration-300" />

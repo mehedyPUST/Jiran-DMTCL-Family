@@ -823,12 +823,12 @@ export function DashboardShell() {
     const handleFaqSync = () => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.public.faqs() });
       if (typeof window !== 'undefined') {
-        window.dispatchEvent(new CustomEvent('amanah:faq-updated'));
+        window.dispatchEvent(new CustomEvent('jiran:faq-updated'));
       }
     };
     const handlePreApprovedPhonesSync = () => {
       if (typeof window !== 'undefined') {
-        window.dispatchEvent(new CustomEvent('amanah:preapproved-phones-updated'));
+        window.dispatchEvent(new CustomEvent('jiran:preapproved-phones-updated'));
       }
     };
     const handleLoanCreated = (evt: MessageEvent) => {
@@ -879,7 +879,7 @@ export function DashboardShell() {
       if (awayMs >= 45_000) {
         handleSyncAll();
         if (typeof window !== 'undefined') {
-          window.dispatchEvent(new CustomEvent('amanah:refresh'));
+          window.dispatchEvent(new CustomEvent('jiran:refresh'));
         }
       }
     };
@@ -1674,10 +1674,10 @@ export function DashboardShell() {
       }
     };
     window.addEventListener('popstate', syncFromUrl);
-    window.addEventListener('amanah:push-navigate', handlePushNavigate);
+    window.addEventListener('jiran:push-navigate', handlePushNavigate);
     return () => {
       window.removeEventListener('popstate', syncFromUrl);
-      window.removeEventListener('amanah:push-navigate', handlePushNavigate);
+      window.removeEventListener('jiran:push-navigate', handlePushNavigate);
     };
   }, [
     roleAccess,
@@ -1733,7 +1733,7 @@ export function DashboardShell() {
       queryClient.invalidateQueries({ queryKey: queryKeys.public.all }),
     ]);
     if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('amanah:refresh'));
+      window.dispatchEvent(new CustomEvent('jiran:refresh'));
     }
     await triggerAutoSheetSyncIfEnabled(freshOverview);
   }, [queryClient, refreshUser, refreshWorkspace, triggerAutoSheetSyncIfEnabled]);
@@ -1823,7 +1823,7 @@ export function DashboardShell() {
     }
     if (typeof window !== 'undefined') {
       window.dispatchEvent(
-        new CustomEvent('amanah:notification-read', { detail: { id: notificationId } })
+        new CustomEvent('jiran:notification-read', { detail: { id: notificationId } })
       );
     }
     try {
@@ -1842,12 +1842,12 @@ export function DashboardShell() {
   if (authChecking || !user) {
     return (
       <div
-        className="h-dvh overflow-hidden w-full amanah-ambient-canvas p-0 lg:p-3 flex flex-col gap-0 lg:grid lg:grid-cols-[252px_minmax(0,1fr)] lg:grid-rows-[60px_minmax(0,1fr)] lg:gap-3"
+        className="h-dvh overflow-hidden w-full jiran-ambient-canvas p-0 lg:p-3 flex flex-col gap-0 lg:grid lg:grid-cols-[252px_minmax(0,1fr)] lg:grid-rows-[60px_minmax(0,1fr)] lg:gap-3"
         role="status"
         aria-live="polite"
         aria-label={authChecking ? tCommon('verifyingSession') : tCommon('redirectingSignIn')}
       >
-        <div className="amanah-route-progress" aria-hidden="true" />
+        <div className="jiran-route-progress" aria-hidden="true" />
         <MobileDashboardShellSkeleton />
 
         <div className="hidden lg:flex lg:col-start-1 lg:row-start-1 h-[60px] shrink-0 px-4 items-center gap-2.5 bg-white/95 dark:bg-slate-900/95 rounded-2xl border border-slate-200/85 dark:border-slate-800/85 shadow-2xs">
@@ -2389,7 +2389,7 @@ export function DashboardShell() {
     <div
       inert={notificationModalOpen}
       aria-hidden={notificationModalOpen || undefined}
-      className={`h-dvh overflow-hidden amanah-ambient-canvas text-slate-900 dark:text-slate-100 p-0 lg:p-3 flex flex-col lg:grid ${
+      className={`h-dvh overflow-hidden jiran-ambient-canvas text-slate-900 dark:text-slate-100 p-0 lg:p-3 flex flex-col lg:grid ${
         sidebarCollapsed
           ? 'lg:grid-cols-[76px_minmax(0,1fr)]'
           : 'lg:grid-cols-[252px_minmax(0,1fr)]'

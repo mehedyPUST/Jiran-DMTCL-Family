@@ -662,7 +662,7 @@ export const api = {
         {
           method: 'POST',
           keepalive: true,
-          headers: tokenToRevoke ? { 'X-Amanah-Session': tokenToRevoke } : undefined,
+          headers: tokenToRevoke ? { 'X-Jiran-Session': tokenToRevoke } : undefined,
           body: JSON.stringify(tokenToRevoke ? { sessionToken: tokenToRevoke } : {}),
         },
         false,

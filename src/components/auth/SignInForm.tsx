@@ -299,9 +299,9 @@ export function SignInForm() {
       }
     };
     syncRegistered();
-    window.addEventListener('amanah:mobile-devices-updated', syncRegistered);
+    window.addEventListener('jiran:mobile-devices-updated', syncRegistered);
     return () => {
-      window.removeEventListener('amanah:mobile-devices-updated', syncRegistered);
+      window.removeEventListener('jiran:mobile-devices-updated', syncRegistered);
     };
   }, []);
 
@@ -964,7 +964,7 @@ export function SignInForm() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}
-        className="hidden lg:grid amanah-card-emerald backdrop-blur-xl border rounded-2xl p-6 sm:p-9 grid-cols-12 gap-8 lg:gap-12 items-center"
+        className="hidden lg:grid jiran-card-emerald backdrop-blur-xl border rounded-2xl p-6 sm:p-9 grid-cols-12 gap-8 lg:gap-12 items-center"
       >
         {/* Left Welcome Column */}
         <div className="lg:col-span-6 self-stretch flex flex-col items-center justify-between text-center pt-6 pb-1 px-4 animate__animated animate__fadeIn">

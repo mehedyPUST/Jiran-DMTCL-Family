@@ -222,7 +222,7 @@ export function CoopRegisterView({
       {/* Tinted Hero Context Banner */}
       <header
         className={`${registerGlassCardBase} ${
-          isLoansTab ? 'amanah-card-sky' : 'amanah-card-emerald'
+          isLoansTab ? 'jiran-card-sky' : 'jiran-card-emerald'
         } p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition-colors`}
       >
         <div className="flex items-start gap-3 min-w-0">
@@ -298,7 +298,7 @@ export function CoopRegisterView({
             className="overflow-hidden"
           >
             <div
-              className={`${registerGlassCardBase} amanah-card-teal px-4 py-3 text-xs leading-relaxed text-slate-700 dark:text-slate-200 flex items-start gap-2.5`}
+              className={`${registerGlassCardBase} jiran-card-teal px-4 py-3 text-xs leading-relaxed text-slate-700 dark:text-slate-200 flex items-start gap-2.5`}
             >
               <ShieldCheck
                 className="w-4 h-4 text-teal-700 dark:text-teal-400 shrink-0 mt-0.5"
@@ -332,7 +332,7 @@ export function CoopRegisterView({
           className={`min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
             isLoansTab
               ? 'bg-sky-600 dark:bg-sky-700 text-white border-sky-600 dark:border-sky-400/35 shadow-sm shadow-sky-700/20'
-              : 'amanah-card-slate text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white'
+              : 'jiran-card-slate text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <HandCoins className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -349,7 +349,7 @@ export function CoopRegisterView({
           className={`min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
             !isLoansTab
               ? 'bg-emerald-600 dark:bg-[#00684A] text-white border-emerald-600 dark:border-[#00ED64]/35 shadow-sm shadow-emerald-700/20'
-              : 'amanah-card-slate text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white'
+              : 'jiran-card-slate text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <Wallet className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -450,7 +450,7 @@ export function CoopRegisterView({
             </div>
 
             <div className="grid grid-cols-3 gap-2.5">
-              <div className="rounded-xl border border-sky-200/80 dark:border-sky-800/60 p-3 amanah-card-sky">
+              <div className="rounded-xl border border-sky-200/80 dark:border-sky-800/60 p-3 jiran-card-sky">
                 <div className="text-[11px] font-semibold text-sky-900/80 dark:text-sky-200/85">
                   {tReg('drawer.approvedAmount')}
                 </div>
@@ -458,7 +458,7 @@ export function CoopRegisterView({
                   {formatMoney(selectedLoan.amount, currency)}
                 </div>
               </div>
-              <div className="rounded-xl border border-emerald-200/80 dark:border-[#0B5340] p-3 amanah-card-emerald">
+              <div className="rounded-xl border border-emerald-200/80 dark:border-[#0B5340] p-3 jiran-card-emerald">
                 <div className="text-[11px] font-semibold text-emerald-900/80 dark:text-emerald-200/85">
                   {tReg('drawer.repaidAmount')}
                 </div>
@@ -466,7 +466,7 @@ export function CoopRegisterView({
                   {formatMoney(selectedLoan.totalRepaid, currency)}
                 </div>
               </div>
-              <div className="rounded-xl border border-amber-200/80 dark:border-amber-800/60 p-3 amanah-card-amber">
+              <div className="rounded-xl border border-amber-200/80 dark:border-amber-800/60 p-3 jiran-card-amber">
                 <div className="text-[11px] font-semibold text-amber-900/80 dark:text-amber-200/85">
                   {tReg('drawer.remainingAmount')}
                 </div>
@@ -679,7 +679,7 @@ export function CoopRegisterView({
               <StatusText status={selectedSavings.status} />
             </div>
 
-            <div className="rounded-xl border border-emerald-200/80 dark:border-[#0B5340] p-4 amanah-card-emerald flex items-center justify-between gap-3">
+            <div className="rounded-xl border border-emerald-200/80 dark:border-[#0B5340] p-4 jiran-card-emerald flex items-center justify-between gap-3">
               <div>
                 <div className="text-xs font-semibold text-emerald-900/80 dark:text-emerald-300">
                   {tReg('drawer.billingMonth')}

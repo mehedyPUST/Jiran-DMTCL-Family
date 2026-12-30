@@ -43,7 +43,7 @@ export function IntegrationsHealthTab({
   return (
     <div className="space-y-4 sm:space-y-5">
       {/* Header Strip */}
-      <section className={`${settingsGlassCardBase} amanah-card-violet p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3`}>
+      <section className={`${settingsGlassCardBase} jiran-card-violet p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3`}>
         <div className="flex items-start gap-3 min-w-0">
           <span className="w-9 h-9 rounded-xl bg-violet-100/90 dark:bg-violet-950/60 border border-violet-200/80 dark:border-violet-800/70 flex items-center justify-center shrink-0 mt-0.5">
             <Server className="w-4 h-4 text-violet-700 dark:text-violet-400" aria-hidden="true" />
@@ -73,7 +73,7 @@ export function IntegrationsHealthTab({
       {!systemStatus ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className={`${settingsGlassCardBase} amanah-card-slate p-5`}>
+            <div key={i} className={`${settingsGlassCardBase} jiran-card-slate p-5`}>
               <Skeleton height={86} borderRadius={12} />
             </div>
           ))}
@@ -85,10 +85,10 @@ export function IntegrationsHealthTab({
             const isAtlas = systemStatus.storageEngine === 'mongodb_atlas';
             const isErr = systemStatus.storageReason === 'connection_failed';
             const cardTone = isAtlas
-              ? 'amanah-card-emerald'
+              ? 'jiran-card-emerald'
               : isErr
-                ? 'amanah-card-rose'
-                : 'amanah-card-amber';
+                ? 'jiran-card-rose'
+                : 'jiran-card-amber';
             const badgeTone = isAtlas
               ? 'bg-emerald-100/90 dark:bg-[#023430] border-emerald-200/80 dark:border-[#0B5340] text-emerald-700 dark:text-[#00ED64]'
               : isErr
@@ -144,10 +144,10 @@ export function IntegrationsHealthTab({
             const mode = systemStatus.encryption.mode;
             const cardTone =
               mode === 'custom_aes256'
-                ? 'amanah-card-emerald'
+                ? 'jiran-card-emerald'
                 : mode === 'jwt_derived'
-                  ? 'amanah-card-teal'
-                  : 'amanah-card-amber';
+                  ? 'jiran-card-teal'
+                  : 'jiran-card-amber';
             const badgeTone =
               mode === 'custom_aes256'
                 ? 'bg-emerald-100/90 dark:bg-[#023430] border-emerald-200/80 dark:border-[#0B5340] text-emerald-700 dark:text-[#00ED64]'
@@ -193,7 +193,7 @@ export function IntegrationsHealthTab({
             return (
               <div
                 className={`${settingsGlassCardBase} ${
-                  ok ? 'amanah-card-sky' : 'amanah-card-amber'
+                  ok ? 'jiran-card-sky' : 'jiran-card-amber'
                 } p-4 sm:p-5 space-y-2.5`}
               >
                 <div className="flex items-center justify-between gap-2 text-xs">
@@ -238,12 +238,12 @@ export function IntegrationsHealthTab({
             const ikStatus = media.imageKitStatus;
             const cardTone =
               ikStatus === 'connected'
-                ? 'amanah-card-emerald'
+                ? 'jiran-card-emerald'
                 : ikStatus === 'auth_failed' || ikStatus === 'unreachable'
-                  ? 'amanah-card-rose'
+                  ? 'jiran-card-rose'
                   : ikStatus === 'partial_config' || media.provider === 'local_vault'
-                    ? 'amanah-card-amber'
-                    : 'amanah-card-teal';
+                    ? 'jiran-card-amber'
+                    : 'jiran-card-teal';
             const badgeTone =
               ikStatus === 'connected'
                 ? 'bg-emerald-100/90 dark:bg-[#023430] border-emerald-200/80 dark:border-[#0B5340] text-emerald-700 dark:text-[#00ED64]'

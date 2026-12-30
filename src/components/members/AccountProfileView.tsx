@@ -491,13 +491,13 @@ export function AccountProfileView({ user, onRefresh }: AccountProfileViewProps)
     const onSyncEvent = () => {
       void handleBackgroundSync();
     };
-    window.addEventListener('amanah:refresh', onSyncEvent);
+    window.addEventListener('jiran:refresh', onSyncEvent);
     const unsubscribe = subscribeRealtimeEvents({
       'profile:updated': onSyncEvent,
       'members:updated': onSyncEvent,
     });
     return () => {
-      window.removeEventListener('amanah:refresh', onSyncEvent);
+      window.removeEventListener('jiran:refresh', onSyncEvent);
       unsubscribe();
     };
   }, [loadProfile, user.id]);
@@ -538,8 +538,8 @@ export function AccountProfileView({ user, onRefresh }: AccountProfileViewProps)
       setDeviceNameInput((prev) => prev || local?.deviceName || detectDefaultMobileDeviceName());
     };
     syncLocal();
-    window.addEventListener('amanah:mobile-devices-updated', syncLocal);
-    return () => window.removeEventListener('amanah:mobile-devices-updated', syncLocal);
+    window.addEventListener('jiran:mobile-devices-updated', syncLocal);
+    return () => window.removeEventListener('jiran:mobile-devices-updated', syncLocal);
   }, [user.id]);
 
   function updateNomineeField<K extends keyof NomineeDraft>(
@@ -1784,7 +1784,7 @@ export function AccountProfileView({ user, onRefresh }: AccountProfileViewProps)
   if (loading) {
     return (
       <div className="space-y-6">
-        <section className="amanah-card-emerald border rounded-2xl p-5 sm:p-6 space-y-4">
+        <section className="jiran-card-emerald border rounded-2xl p-5 sm:p-6 space-y-4">
           <div className="flex items-center gap-4">
             <Skeleton width={64} height={64} borderRadius={12} />
             <div className="space-y-1.5">
@@ -1809,7 +1809,7 @@ export function AccountProfileView({ user, onRefresh }: AccountProfileViewProps)
       className="space-y-6"
     >
       {/* Membership Status & Identity Summary */}
-      <section className="amanah-card-emerald border rounded-2xl p-5 sm:p-6 space-y-5">
+      <section className="jiran-card-emerald border rounded-2xl p-5 sm:p-6 space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-start gap-4 min-w-0">
             {toSafeHref(portraitUrl) && !photoBroken ? (

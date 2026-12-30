@@ -64,8 +64,8 @@ export function MobilePinLoginPanel({
       setAutoLogoutNotice(getMobileAutoLogoutNotice());
     };
     sync();
-    window.addEventListener('amanah:mobile-devices-updated', sync);
-    return () => window.removeEventListener('amanah:mobile-devices-updated', sync);
+    window.addEventListener('jiran:mobile-devices-updated', sync);
+    return () => window.removeEventListener('jiran:mobile-devices-updated', sync);
   }, []);
 
   const selectedAccount =

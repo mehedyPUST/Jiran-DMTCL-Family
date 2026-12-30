@@ -922,7 +922,7 @@ describe('Qard Hasan Shura & Accounts Committee Workflow Integration', () => {
     const beforeRes = await fetch(`${baseUrl}/api/auth/me`, {
       headers: {
         Cookie: `${SESSION_COOKIE_NAME}=${activeToken}`,
-        'X-Amanah-Session': activeToken,
+        'X-Jiran-Session': activeToken,
       },
     });
     expect(beforeRes.status).toBe(200);
@@ -934,7 +934,7 @@ describe('Qard Hasan Shura & Accounts Committee Workflow Integration', () => {
       headers: {
         'Content-Type': 'application/json',
         Cookie: `${SESSION_COOKIE_NAME}=${activeToken}`,
-        'X-Amanah-Session': activeToken,
+        'X-Jiran-Session': activeToken,
       },
       body: JSON.stringify({ sessionToken: activeToken }),
     });
@@ -950,21 +950,21 @@ describe('Qard Hasan Shura & Accounts Committee Workflow Integration', () => {
       )
     ).toBe(true);
 
-    // Replaying the signed-out token via Cookie or X-Amanah-Session must return 401
+    // Replaying the signed-out token via Cookie or X-Jiran-Session must return 401
     const replayCookieRes = await fetch(`${baseUrl}/api/auth/me`, {
       headers: { Cookie: `${SESSION_COOKIE_NAME}=${activeToken}` },
     });
     expect(replayCookieRes.status).toBe(401);
 
     const replayHeaderRes = await fetch(`${baseUrl}/api/auth/me`, {
-      headers: { 'X-Amanah-Session': activeToken },
+      headers: { 'X-Jiran-Session': activeToken },
     });
     expect(replayHeaderRes.status).toBe(401);
 
     // A fresh login issues a distinct jti that authenticates cleanly
     const freshToken = signAuthToken(member);
     const freshRes = await fetch(`${baseUrl}/api/auth/me`, {
-      headers: { 'X-Amanah-Session': freshToken },
+      headers: { 'X-Jiran-Session': freshToken },
     });
     expect(freshRes.status).toBe(200);
   });

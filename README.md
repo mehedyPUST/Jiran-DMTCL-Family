@@ -4,13 +4,17 @@ An encrypted, Shariah-governed cooperative fund management and member community 
 
 ---
 
+> **Codebase Origin & Reference:** This project (**Jiran / জীরান — Joint Capital & Housing Fund Group, 2027–2031**) was adapted, copied, and customized from the original **Amanah** cooperative fund codebase. All user-facing branding, constitution PDF, visual assets, cookies, headers, storage keys, CSS tokens, push tags, and custom DOM events have been renamed to `Jiran` / `jiran`. For backwards compatibility with existing data and legacy IDs, a small number of internal server-side persistence defaults remain intentionally unchanged (e.g., `data/amanah-database.json`, MongoDB fallback DB name `amanah_coop`, legacy vault path `amanah-coop-vault.json`, and legacy `AMANAH-` member/loan code parsers). Keep this reference in mind when syncing upstream improvements or editing database/migration scripts.
+
+---
+
 ## Core Architecture & Features
 
 ### 1. One-Page Public Site (Scrollspy) & Admin-Gated KYC Onboarding
 - **Scrollspy Landing Page (`/`)**: Combines `#overview` (`Hero`), `#architecture` (`About`), and `#governance-charter` (`Rules`) into a single scrollable public experience with `IntersectionObserver` scrollspy underline tracking and smooth click-to-scroll navigation. Dedicated `/about` and `/rules` routes remain available alongside `/login` and `/signup`.
 - **2-Stage Google Sign-In + Progressive KYC (`/login`, `/signup`)**:
   - Clicking **Continue with Google** authenticates via Firebase Auth (`email` and `profile` scopes only—isolated from admin Google Workspace scopes) and verifies the RS256 ID token server-side (`POST /api/auth/google`).
-  - **Approved Active Members** receive an `amanah_session` HttpOnly JWT cookie and enter `/dashboard`.
+  - **Approved Active Members** receive a `jiran_session` HttpOnly JWT cookie and enter `/dashboard`.
   - **Pending or Suspended Accounts** are blocked (`403`) with clear status messaging.
   - **New Applicants** receive a signed `20m` onboarding token and transition to `/signup?mode=google` with Full Name pre-filled, verified email locked, and optional backup password—while all cooperative KYC fields remain mandatory.
 - **Extended Application & Document Uploads**:

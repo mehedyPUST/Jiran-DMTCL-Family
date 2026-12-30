@@ -529,7 +529,7 @@ export function OverviewView({
         initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}
-        className="amanah-card-emerald backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/5 rounded-2xl p-5 lg:p-6 flex flex-col xl:flex-row xl:items-center justify-between gap-5 shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)] dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.45)]"
+        className="jiran-card-emerald backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/5 rounded-2xl p-5 lg:p-6 flex flex-col xl:flex-row xl:items-center justify-between gap-5 shadow-[0_6px_28px_-14px_rgba(15,23,42,0.09)] dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.45)]"
       >
         <div className="space-y-3 min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-[13px] text-slate-600 dark:text-slate-400">
@@ -874,7 +874,7 @@ export function OverviewView({
               ? onOpenCoopRegisterTab('savings')
               : onNavigate('coop-register')
           }
-          className="amanah-card-emerald backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/5 rounded-2xl p-4 sm:p-5 text-left hover:border-emerald-400/70 dark:hover:border-[#00ED64]/45 transition-all cursor-pointer flex flex-col justify-between gap-3 shadow-[0_6px_24px_-14px_rgba(15,23,42,0.08)] dark:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.42)]"
+          className="jiran-card-emerald backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/5 rounded-2xl p-4 sm:p-5 text-left hover:border-emerald-400/70 dark:hover:border-[#00ED64]/45 transition-all cursor-pointer flex flex-col justify-between gap-3 shadow-[0_6px_24px_-14px_rgba(15,23,42,0.08)] dark:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.42)]"
         >
           <div className="flex items-center justify-between gap-2 text-xs sm:text-[13px] font-medium text-emerald-800 dark:text-emerald-300">
             <span className="truncate">{tOv('amanahHeightTitle')}</span>
@@ -894,7 +894,7 @@ export function OverviewView({
         <button
           type="button"
           onClick={() => onNavigate('transaction-history')}
-          className="amanah-card-teal backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/5 rounded-2xl p-4 sm:p-5 text-left hover:border-teal-400/70 dark:hover:border-teal-500/45 transition-all cursor-pointer flex flex-col justify-between gap-3 shadow-[0_6px_24px_-14px_rgba(15,23,42,0.08)] dark:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.42)]"
+          className="jiran-card-teal backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/5 rounded-2xl p-4 sm:p-5 text-left hover:border-teal-400/70 dark:hover:border-teal-500/45 transition-all cursor-pointer flex flex-col justify-between gap-3 shadow-[0_6px_24px_-14px_rgba(15,23,42,0.08)] dark:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.42)]"
         >
           <div className="flex items-center justify-between gap-2 text-xs sm:text-[13px] font-medium text-teal-800 dark:text-teal-300">
             <span className="truncate">{t('kpi.currentBalance')}</span>
@@ -915,7 +915,7 @@ export function OverviewView({
               ? onOpenCoopRegisterTab('qard-hasan')
               : onNavigate('coop-register')
           }
-          className="amanah-card-amber backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/5 rounded-2xl p-4 sm:p-5 text-left hover:border-amber-400/70 dark:hover:border-amber-500/45 transition-all cursor-pointer flex flex-col justify-between gap-3 shadow-[0_6px_24px_-14px_rgba(15,23,42,0.08)] dark:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.42)]"
+          className="jiran-card-amber backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/5 rounded-2xl p-4 sm:p-5 text-left hover:border-amber-400/70 dark:hover:border-amber-500/45 transition-all cursor-pointer flex flex-col justify-between gap-3 shadow-[0_6px_24px_-14px_rgba(15,23,42,0.08)] dark:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.42)]"
         >
           <div className="flex items-center justify-between gap-2 text-xs sm:text-[13px] font-medium text-amber-800 dark:text-amber-300">
             <span className="truncate">{tOv('qardHasanTotalCurrent')}</span>

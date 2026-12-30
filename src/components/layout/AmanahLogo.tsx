@@ -77,7 +77,7 @@ export function AmanahLoadingLogo({
       >
         <span
           aria-hidden="true"
-          className="absolute inset-[-65%] amanah-logo-orbit-sweep pointer-events-none"
+          className="absolute inset-[-65%] jiran-logo-orbit-sweep pointer-events-none"
         />
         <AmanahLogo
           size={size}

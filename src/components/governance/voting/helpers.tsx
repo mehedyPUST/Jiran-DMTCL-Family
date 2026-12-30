@@ -70,7 +70,7 @@ export function VoteDeadlineCountdown({ deadlineIso }: CountdownProps) {
 }
 
 export const SURFACE_CARD =
-  'amanah-card-slate backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.04] rounded-2xl transition-all duration-200';
+  'jiran-card-slate backdrop-blur-xl border ring-1 ring-inset ring-white/75 dark:ring-white/[0.04] rounded-2xl transition-all duration-200';
 export const INPUT_BASE =
   'w-full min-h-[44px] sm:min-h-[38px] px-3 py-2 text-[13px] rounded-xl border border-slate-200 dark:border-[#163948] bg-white dark:bg-[#01131B] text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/25 focus:border-emerald-600/60 transition-colors';
 

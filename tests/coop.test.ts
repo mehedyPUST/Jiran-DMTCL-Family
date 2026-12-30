@@ -1895,11 +1895,11 @@ describe('Cross-Site Iframe Auth Cookie & Session Token Fallback', () => {
     });
   });
 
-  it('extracts session token from HttpOnly cookie, X-Amanah-Session header, or SSE query fallback', () => {
+  it('extracts session token from HttpOnly cookie, X-Jiran-Session header, or SSE query fallback', () => {
     expect(
       extractSessionToken({
-        cookies: { amanah_session: 'cookie-jwt' },
-        headers: { 'x-amanah-session': 'header-jwt' },
+        cookies: { jiran_session: 'cookie-jwt' },
+        headers: { 'x-jiran-session': 'header-jwt' },
         path: '/dashboard',
         query: {},
       } as never)
@@ -1908,7 +1908,7 @@ describe('Cross-Site Iframe Auth Cookie & Session Token Fallback', () => {
     expect(
       extractSessionToken({
         cookies: {},
-        headers: { 'x-amanah-session': 'header-jwt' },
+        headers: { 'x-jiran-session': 'header-jwt' },
         path: '/dashboard',
         query: {},
       } as never)
@@ -1933,13 +1933,13 @@ describe('Cross-Site Iframe Auth Cookie & Session Token Fallback', () => {
     ).toBeNull();
   });
 
-  it('collects ordered session token candidates preferring X-Amanah-Session over stale or duplicate cookies', () => {
+  it('collects ordered session token candidates preferring X-Jiran-Session over stale or duplicate cookies', () => {
     expect(
       extractSessionTokenCandidates({
-        cookies: { amanah_session: 'stale-cookie-jwt' },
+        cookies: { jiran_session: 'stale-cookie-jwt' },
         headers: {
-          'x-amanah-session': 'fresh-header-jwt',
-          cookie: 'amanah_session=stale-cookie-jwt; other=1; amanah_session=newer-partitioned-cookie-jwt',
+          'x-jiran-session': 'fresh-header-jwt',
+          cookie: 'jiran_session=stale-cookie-jwt; other=1; jiran_session=newer-partitioned-cookie-jwt',
         },
         path: '/dashboard',
         query: {},
@@ -2226,7 +2226,7 @@ describe('Client session token persistence & 401 guard', () => {
       expect(getClientSessionToken()).toBe('live-session-jwt');
       expect(dispatchedEvents).toEqual([]);
 
-      // 5. Genuine expired session (both data route and /api/auth/me return 401) clears token & emits amanah:unauthorized
+      // 5. Genuine expired session (both data route and /api/auth/me return 401) clears token & emits jiran:unauthorized
       globalThis.fetch = (async () => {
         return new Response(JSON.stringify({ error: 'Session expired' }), {
           status: 401,
@@ -2236,7 +2236,7 @@ describe('Client session token persistence & 401 guard', () => {
 
       await expect(api.getContributions()).rejects.toThrow('Session expired');
       expect(getClientSessionToken()).toBeNull();
-      expect(dispatchedEvents).toEqual(['amanah:unauthorized']);
+      expect(dispatchedEvents).toEqual(['jiran:unauthorized']);
     } finally {
       clearClientSessionToken();
       if (origWindow === undefined) {
@@ -2483,10 +2483,10 @@ describe('Member credentials editing helpers & Admin-only approval visibility', 
     const logoutReq = {
       path: '/auth/logout',
       headers: {
-        'x-amanah-session': token1,
-        cookie: `amanah_session=${encodeURIComponent(legacyToken)}; amanah_session=${encodeURIComponent(token1)}`,
+        'x-jiran-session': token1,
+        cookie: `jiran_session=${encodeURIComponent(legacyToken)}; jiran_session=${encodeURIComponent(token1)}`,
       },
-      cookies: { amanah_session: legacyToken },
+      cookies: { jiran_session: legacyToken },
       query: {},
     };
 
@@ -2529,10 +2529,10 @@ describe('Member credentials editing helpers & Admin-only approval visibility', 
     const replayReq = {
       path: '/auth/me',
       headers: {
-        'x-amanah-session': token1,
-        cookie: `amanah_session=${encodeURIComponent(legacyToken)}`,
+        'x-jiran-session': token1,
+        cookie: `jiran_session=${encodeURIComponent(legacyToken)}`,
       },
-      cookies: { amanah_session: legacyToken },
+      cookies: { jiran_session: legacyToken },
       query: {},
     };
 

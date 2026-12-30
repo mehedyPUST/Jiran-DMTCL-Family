@@ -72,7 +72,7 @@ export function CharterExportsTab({
   return (
     <div className="space-y-4 sm:space-y-5">
       {/* Constitution PDF Card */}
-      <section className={`${settingsGlassCardBase} amanah-card-emerald p-4 sm:p-6 space-y-4`}>
+      <section className={`${settingsGlassCardBase} jiran-card-emerald p-4 sm:p-6 space-y-4`}>
         <div className="flex items-start gap-3">
           <span className="w-9 h-9 rounded-xl bg-emerald-100/90 dark:bg-[#023430] border border-emerald-200/80 dark:border-[#0B5340] flex items-center justify-center shrink-0 mt-0.5">
             <FileText className="w-4 h-4 text-emerald-700 dark:text-[#00ED64]" aria-hidden="true" />
@@ -229,7 +229,7 @@ export function CharterExportsTab({
       </section>
 
       {/* Monthly Statements & Billing Reminders Card */}
-      <section className={`${settingsGlassCardBase} amanah-card-sky p-4 sm:p-6 space-y-4`}>
+      <section className={`${settingsGlassCardBase} jiran-card-sky p-4 sm:p-6 space-y-4`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start gap-3 min-w-0">
             <span className="w-9 h-9 rounded-xl bg-sky-100/90 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800/70 flex items-center justify-center shrink-0 mt-0.5">
@@ -295,7 +295,7 @@ export function CharterExportsTab({
       </section>
 
       {/* Regulatory CSV Exports & Full JSON Vault Backup Card */}
-      <section className={`${settingsGlassCardBase} amanah-card-amber p-4 sm:p-6 space-y-4`}>
+      <section className={`${settingsGlassCardBase} jiran-card-amber p-4 sm:p-6 space-y-4`}>
         <div className="flex items-start gap-3">
           <span className="w-9 h-9 rounded-xl bg-amber-100/90 dark:bg-amber-950/60 border border-amber-200/80 dark:border-amber-800/70 flex items-center justify-center shrink-0 mt-0.5">
             <FileSpreadsheet className="w-4 h-4 text-amber-700 dark:text-amber-400" aria-hidden="true" />

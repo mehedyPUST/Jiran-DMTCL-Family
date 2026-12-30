@@ -419,9 +419,9 @@ export function BalanceSheetView({
         queryKey: queryKeys.dashboard.balanceSheet(selectedMonth),
       });
     };
-    window.addEventListener('amanah:refresh', handleRefresh);
+    window.addEventListener('jiran:refresh', handleRefresh);
     return () => {
-      window.removeEventListener('amanah:refresh', handleRefresh);
+      window.removeEventListener('jiran:refresh', handleRefresh);
     };
   }, [queryClient, selectedMonth]);
 
@@ -1606,7 +1606,7 @@ export function BalanceSheetView({
       aria-label={t('title')}
       className="balance-sheet-printable grid grid-cols-2 xl:grid-cols-4 gap-2 sm:gap-3"
     >
-      <div className="amanah-card-sky backdrop-blur-xl border ring-1 ring-inset ring-white/70 dark:ring-white/5 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-1.5 sm:gap-2 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.08)] dark:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.42)] transition-all min-w-0">
+      <div className="jiran-card-sky backdrop-blur-xl border ring-1 ring-inset ring-white/70 dark:ring-white/5 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-1.5 sm:gap-2 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.08)] dark:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.42)] transition-all min-w-0">
         <div className="flex items-center justify-between gap-1.5">
           <span className="text-xs sm:text-[13px] font-semibold text-sky-800 dark:text-sky-200 truncate">
             {t('kpiPrevOpening')}
@@ -1626,7 +1626,7 @@ export function BalanceSheetView({
         </div>
       </div>
 
-      <div className="amanah-card-emerald backdrop-blur-xl border ring-1 ring-inset ring-white/70 dark:ring-white/5 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-1.5 sm:gap-2 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.08)] dark:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.42)] transition-all min-w-0">
+      <div className="jiran-card-emerald backdrop-blur-xl border ring-1 ring-inset ring-white/70 dark:ring-white/5 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-1.5 sm:gap-2 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.08)] dark:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.42)] transition-all min-w-0">
         <div className="flex items-center justify-between gap-1.5">
           <span className="text-xs sm:text-[13px] font-semibold text-emerald-800 dark:text-emerald-200 truncate">
             {t('kpiCollectionLabel', { month: shortMonthLabel })}
@@ -1659,7 +1659,7 @@ export function BalanceSheetView({
         </div>
       </div>
 
-      <div className="amanah-card-amber backdrop-blur-xl border ring-1 ring-inset ring-white/70 dark:ring-white/5 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-1.5 sm:gap-2 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.08)] dark:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.42)] transition-all min-w-0">
+      <div className="jiran-card-amber backdrop-blur-xl border ring-1 ring-inset ring-white/70 dark:ring-white/5 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-1.5 sm:gap-2 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.08)] dark:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.42)] transition-all min-w-0">
         <div className="flex items-center justify-between gap-1.5">
           <span className="text-xs sm:text-[13px] font-semibold text-amber-800 dark:text-amber-200 truncate">
             {t('kpiQardInstLabel', { month: shortMonthLabel })}
@@ -1681,7 +1681,7 @@ export function BalanceSheetView({
         </div>
       </div>
 
-      <div className="amanah-card-teal backdrop-blur-xl border ring-1 ring-inset ring-white/70 dark:ring-white/5 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-1.5 sm:gap-2 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.08)] dark:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.42)] transition-all min-w-0">
+      <div className="jiran-card-teal backdrop-blur-xl border ring-1 ring-inset ring-white/70 dark:ring-white/5 rounded-2xl p-3.5 sm:p-4 flex flex-col justify-between gap-1.5 sm:gap-2 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.08)] dark:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.42)] transition-all min-w-0">
         <div className="flex items-center justify-between gap-1.5">
           <span className="text-xs sm:text-[13px] font-semibold text-teal-800 dark:text-teal-200 truncate">
             {t('kpiClosingLabel')}

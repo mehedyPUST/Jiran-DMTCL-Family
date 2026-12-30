@@ -84,7 +84,7 @@ export function SavingsRegisterPanel({
     <div className="space-y-4">
       {/* 4 Separate Semantic KPI Cards */}
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-        <div className={`${registerGlassCardBase} amanah-card-emerald p-3.5 sm:p-4 space-y-2`}>
+        <div className={`${registerGlassCardBase} jiran-card-emerald p-3.5 sm:p-4 space-y-2`}>
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11.5px] font-semibold text-emerald-900/80 dark:text-emerald-200/85 truncate">
               {tReg('summary.approvedTotalAmount')}
@@ -102,7 +102,7 @@ export function SavingsRegisterPanel({
           </div>
         </div>
 
-        <div className={`${registerGlassCardBase} amanah-card-sky p-3.5 sm:p-4 space-y-2`}>
+        <div className={`${registerGlassCardBase} jiran-card-sky p-3.5 sm:p-4 space-y-2`}>
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11.5px] font-semibold text-sky-900/80 dark:text-sky-200/85 truncate">
               {tReg('summary.totalSavingsEntries')}
@@ -116,7 +116,7 @@ export function SavingsRegisterPanel({
           </div>
         </div>
 
-        <div className={`${registerGlassCardBase} amanah-card-teal p-3.5 sm:p-4 space-y-2`}>
+        <div className={`${registerGlassCardBase} jiran-card-teal p-3.5 sm:p-4 space-y-2`}>
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11.5px] font-semibold text-teal-900/80 dark:text-teal-200/85 truncate">
               {tReg('summary.approvedSavings')}
@@ -130,7 +130,7 @@ export function SavingsRegisterPanel({
           </div>
         </div>
 
-        <div className={`${registerGlassCardBase} amanah-card-amber p-3.5 sm:p-4 space-y-2`}>
+        <div className={`${registerGlassCardBase} jiran-card-amber p-3.5 sm:p-4 space-y-2`}>
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11.5px] font-semibold text-amber-900/80 dark:text-amber-200/85 truncate">
               {tReg('summary.pendingSavings')}
@@ -146,7 +146,7 @@ export function SavingsRegisterPanel({
       </div>
 
       {/* Main Tinted Glass Register Card */}
-      <section className={`${registerGlassCardBase} amanah-card-emerald overflow-hidden`}>
+      <section className={`${registerGlassCardBase} jiran-card-emerald overflow-hidden`}>
         {/* Filter Toolbar */}
         <div className="p-3.5 sm:p-4 border-b border-emerald-200/55 dark:border-[#163948] bg-white/45 dark:bg-slate-950/25 space-y-2.5">
           <div className="flex items-center gap-2">

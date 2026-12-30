@@ -71,10 +71,10 @@ interface MobileDashboardBannerProps {
 }
 
 const CARD_SURFACE_CLASS: Record<BannerHue, string> = {
-  emerald: 'amanah-card-emerald',
-  teal: 'amanah-card-teal',
-  amber: 'amanah-card-amber',
-  sky: 'amanah-card-sky',
+  emerald: 'jiran-card-emerald',
+  teal: 'jiran-card-teal',
+  amber: 'jiran-card-amber',
+  sky: 'jiran-card-sky',
 };
 
 const ACTIVE_BAR_CLASS: Record<BannerHue, string> = {
