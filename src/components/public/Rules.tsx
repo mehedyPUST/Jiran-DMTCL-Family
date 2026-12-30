@@ -33,7 +33,7 @@ interface CharterSection {
   points: string[];
 }
 
-const DEFAULT_CONSTITUTION_PDF_URL = '/documents/amanah-cooperative-constitution.pdf';
+const DEFAULT_CONSTITUTION_PDF_URL = '/documents/jiran-cooperative-constitution.pdf';
 const DEFAULT_CONSTITUTION_PDF_NAME =
   'Jiran-Joint-Capital-Constitution-2027-2031.pdf';
 

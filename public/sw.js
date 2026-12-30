@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jiran-pwa-v1';
+const CACHE_NAME = 'jiran-pwa-v2';
 const APP_SHELL_URLS = [
   '/manifest.webmanifest',
   '/brand-logo.png',

@@ -741,13 +741,13 @@ export function MobileDashboardBanner({
               <div className="flex items-center gap-1.5 shrink-0">
                 {slide.visual.kind === 'brand' &&
                   (!bannerImgFailed ? (
-                    <div className="w-[116px] sm:w-[152px] h-[72px] sm:h-[84px] overflow-hidden flex items-center justify-center pointer-events-none select-none">
+                    <div className="w-[74px] sm:w-[86px] h-[74px] sm:h-[86px] overflow-hidden flex items-center justify-center pointer-events-none select-none shrink-0">
                       <img
-                        src="/images/amanah-dashboard-banner.png"
+                        src="/images/jiran-dashboard-banner.png"
                         alt=""
                         aria-hidden="true"
                         onError={() => setBannerImgFailed(true)}
-                        className="w-full h-full object-contain scale-[1.52] mix-blend-multiply dark:invert dark:hue-rotate-180 dark:mix-blend-screen dark:opacity-90"
+                        className="w-full h-full object-contain drop-shadow-sm"
                       />
                     </div>
                   ) : (
