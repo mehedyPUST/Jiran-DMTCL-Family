@@ -3,6 +3,7 @@ import type {
   AccountsDisbursementRecord,
   CommitteeMemberSeat,
   CommitteeTerm,
+  FundConfig,
   FundSourceAllocationBreakdown,
   FundSourceKey,
   FundSourcePoolsSummary,
@@ -16,6 +17,7 @@ import type {
   SignedLoanApplicationDocument,
   UserRegistrationDetails,
 } from '../types/cooperative.ts';
+import { resolveCommitteeSeatLimits } from '../types/cooperative.ts';
 import { computeSha256Hash, decryptSensitiveObject } from './crypto.ts';
 import type { StoredUser, DatabaseState } from './database.ts';
 import {
@@ -747,7 +749,13 @@ export function buildApplicantSignatureRecord(params: {
   };
 }
 
-export const SHURA_REQUIRED_SIGNATURES = 5;
+export const SHURA_REQUIRED_SIGNATURES = 3;
+
+export function resolveShuraRequiredSignatures(
+  fundConfig?: Pick<FundConfig, 'committeeSeatLimits'> | null
+): number {
+  return resolveCommitteeSeatLimits(fundConfig).shura;
+}
 
 export function countShuraApprovalsInRound(
   loan: Pick<LoanRequest, 'shuraReviews' | 'shuraReviewRound'>
@@ -786,7 +794,7 @@ export function isShuraRoundFinalApproved(
     'repaid',
   ];
   if (!postShuraStatuses.includes(loan.status)) return false;
-  const required = Math.max(SHURA_REQUIRED_SIGNATURES, loan.shuraRequiredSignatures || SHURA_REQUIRED_SIGNATURES);
+  const required = Math.max(1, loan.shuraRequiredSignatures || SHURA_REQUIRED_SIGNATURES);
   const { approveCount, hasDecline } = countShuraApprovalsInRound(loan);
   return !hasDecline && approveCount >= required;
 }
@@ -938,7 +946,7 @@ export function buildSignedLoanApplicationJson(params: {
     typeof state.fundConfig.loanSavingsCapPct === 'number' && state.fundConfig.loanSavingsCapPct > 0
       ? state.fundConfig.loanSavingsCapPct
       : 75;
-  const hardCap = Math.min(state.fundConfig.maxLoanAmount || 50000, 50000);
+  const hardCap = state.fundConfig.maxLoanAmount > 0 ? state.fundConfig.maxLoanAmount : 100000;
   const memberSavings = loan.eligibilitySnapshot?.memberTotalSavings ?? 0;
   const effectiveMax =
     loan.eligibilitySnapshot?.effectiveMaxLoanAmount ??
@@ -949,7 +957,7 @@ export function buildSignedLoanApplicationJson(params: {
     computeInstallmentDueDate(
       loan.disbursedAt || loan.requestedAt,
       1,
-      state.fundConfig.monthlyDueDay ?? 10
+      state.fundConfig.monthlyDueDay ?? 5
     );
 
   const applicationId = loan.applicationId || loan.id;
@@ -1038,8 +1046,8 @@ export function buildSignedLoanApplicationJson(params: {
     ...(shuraAssignedMembers.length > 0 ? { shuraAssignedMembers } : {}),
     shuraReviews: [...(loan.shuraReviews || [])],
     shuraRequiredSignatures: Math.max(
-      SHURA_REQUIRED_SIGNATURES,
-      loan.shuraRequiredSignatures || SHURA_REQUIRED_SIGNATURES
+      1,
+      loan.shuraRequiredSignatures || resolveShuraRequiredSignatures(state.fundConfig)
     ),
     ...(loan.shuraDeclineSummary ? { shuraDeclineSummary: loan.shuraDeclineSummary } : {}),
     ...(loan.shuraCompletedAt ? { shuraCompletedAt: loan.shuraCompletedAt } : {}),

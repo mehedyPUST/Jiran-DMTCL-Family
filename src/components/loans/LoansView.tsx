@@ -928,7 +928,7 @@ export function LoansView({
     typeof config?.loanSavingsCapPct === 'number' && config.loanSavingsCapPct > 0
       ? config.loanSavingsCapPct
       : 75;
-  const hardLoanCap = Math.min(config?.maxLoanAmount || 50000, 50000);
+  const hardLoanCap = config?.maxLoanAmount && config.maxLoanAmount > 0 ? config.maxLoanAmount : 100000;
   const memberTotalSavings = eligibility?.memberTotalSavings ?? 0;
   const effectiveMaxLoanAmount = eligibility?.effectiveMaxLoanAmount ?? 0;
   const borrowingLimitPct =
@@ -973,7 +973,7 @@ export function LoansView({
   if (myActiveOrPendingLoan) {
     if (myActiveOrPendingLoan.status === 'pending_shura_review') {
       const round = myActiveOrPendingLoan.shuraReviewRound || 1;
-      const reqSigs = Math.max(5, myActiveOrPendingLoan.shuraRequiredSignatures || 5);
+      const reqSigs = Math.max(1, myActiveOrPendingLoan.shuraRequiredSignatures || 3);
       const sigs =
         myActiveOrPendingLoan.shuraVotesCount ??
         (myActiveOrPendingLoan.shuraReviews || []).filter(

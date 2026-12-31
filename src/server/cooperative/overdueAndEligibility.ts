@@ -141,8 +141,8 @@ export function evaluateLoanEligibility(
     typeof state.fundConfig.loanSavingsCapPct === 'number' && state.fundConfig.loanSavingsCapPct > 0
       ? state.fundConfig.loanSavingsCapPct
       : 75;
-  const configuredMax = state.fundConfig.maxLoanAmount > 0 ? state.fundConfig.maxLoanAmount : 50000;
-  const hardCap = Math.min(configuredMax, 50000);
+  const configuredMax = state.fundConfig.maxLoanAmount > 0 ? state.fundConfig.maxLoanAmount : 100000;
+  const hardCap = configuredMax;
   const savingsBasedCap = Math.floor((memberTotalSavings * savingsCapPct) / 100);
   const effectiveMaxLoanAmount = Math.max(0, Math.min(hardCap, savingsBasedCap));
 
@@ -243,8 +243,8 @@ export function computeRequiredApprovals(state: DatabaseState): {
   return { activeVoters, requiredApprovals };
 }
 
-export function getMonthDueDate(year: number, monthIndexZero: number, dueDay = 10): string {
-  const clampedDay = Math.min(28, Math.max(1, Math.floor(Number.isFinite(dueDay) ? dueDay : 10)));
+export function getMonthDueDate(year: number, monthIndexZero: number, dueDay = 5): string {
+  const clampedDay = Math.min(28, Math.max(1, Math.floor(Number.isFinite(dueDay) ? dueDay : 5)));
   const date = new Date(Date.UTC(year, monthIndexZero, clampedDay));
   return date.toISOString().slice(0, 10);
 }

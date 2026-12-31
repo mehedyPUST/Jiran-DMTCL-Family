@@ -105,7 +105,7 @@ export function LoanApplicationPaperPreview({
   const fundName = docData.fundName || fundNameProp || 'Jiran Joint Capital & Housing Fund';
   const ccy = docData.request.currency || 'BDT';
   const round = docData.shuraReviewRound || loan?.shuraReviewRound || 1;
-  const requiredSigs = Math.max(5, docData.shuraRequiredSignatures || 5);
+  const requiredSigs = Math.max(1, docData.shuraRequiredSignatures || 3);
   const approveCount = useMemo(
     () =>
       new Set(
@@ -168,7 +168,7 @@ export function LoanApplicationPaperPreview({
       : docData.installments || [];
 
   const firstDueDayMatch = /^\d{4}-\d{2}-(\d{2})/.exec(installmentsList[0]?.dueDate || '');
-  const dueDay = firstDueDayMatch ? Math.min(31, Math.max(1, Number(firstDueDayMatch[1]))) : 10;
+  const dueDay = firstDueDayMatch ? Math.min(31, Math.max(1, Number(firstDueDayMatch[1]))) : 5;
 
   const qrPayload = useMemo(
     () =>
@@ -209,7 +209,7 @@ export function LoanApplicationPaperPreview({
                 OFFICIAL QARD HASAN LOAN APPLICATION &amp; SHURA CLEARANCE FORM
               </div>
               <div className="text-[11px] text-slate-600">
-                Shariah-Compliant · 0% Interest · 5-of-5 Shura Signatures Required · 1 Decline Declines Application
+                Shariah-Compliant · 0% Interest · {requiredSigs}-of-{requiredSigs} Shura Signatures Required · 1 Decline Declines Application
               </div>
             </div>
           </div>
@@ -278,7 +278,7 @@ export function LoanApplicationPaperPreview({
           <div className="rounded border border-amber-300 bg-amber-50 px-3.5 py-2 flex items-center gap-2 text-xs font-bold text-amber-900">
             <Clock className="w-4 h-4 shrink-0 text-amber-700" aria-hidden="true" />
             <span>
-              PENDING SHURA VERIFICATION ({approveCount}/{requiredSigs} SIGNED) — REQUIRES ALL 5 OF 5 SIGNATURES; 1 DECLINE DECLINES APPLICATION
+              PENDING SHURA VERIFICATION ({approveCount}/{requiredSigs} SIGNED) — REQUIRES ALL {requiredSigs} OF {requiredSigs} SIGNATURES; 1 DECLINE DECLINES APPLICATION
             </span>
           </div>
         )}
@@ -427,7 +427,7 @@ export function LoanApplicationPaperPreview({
                 ? isDeclined
                   ? `SHURA COMMITTEE VERIFICATION (ROUND ${round} · CONFIDENTIAL BALLOT)`
                   : `SHURA COMMITTEE VERIFICATION (ROUND ${round} · ${approveCount}/${requiredSigs} SIGNED)`
-                : `SHURA COMMITTEE 5-OF-5 SIGNATURES MATRIX (ROUND ${round} · ${approveCount}/${requiredSigs} SIGNED)`
+                : `SHURA COMMITTEE ${requiredSigs}-OF-${requiredSigs} SIGNATURES MATRIX (ROUND ${round} · ${approveCount}/${requiredSigs} SIGNED)`
             }
           />
           {isConfidentialBallot ? (
@@ -624,8 +624,8 @@ export function LoanApplicationPaperPreview({
                 label="Accounts Committee Status"
                 value={
                   isShuraCleared
-                    ? 'Cleared 5-of-5 Shura verification — Awaiting Accounts Committee fund allocation & Bank/MFS disbursement.'
-                    : `Locked until all 5 of 5 Shura Committee signatures are completed (${approveCount}/${requiredSigs} signed).`
+                    ? `Cleared ${requiredSigs}-of-${requiredSigs} Shura verification — Awaiting Accounts Committee fund allocation & Bank/MFS disbursement.`
+                    : `Locked until all ${requiredSigs} of ${requiredSigs} Shura Committee signatures are completed (${approveCount}/${requiredSigs} signed).`
                 }
                 tone={isShuraCleared ? 'emerald' : 'slate'}
               />

@@ -56,7 +56,7 @@ export function buildOfficialShuraSeatRows(
   loan?: LoanRequest | null
 ): ShuraSeatMatrixRow[] {
   const round = docData.shuraReviewRound || loan?.shuraReviewRound || 1;
-  const requiredSeats = Math.max(5, docData.shuraRequiredSignatures || 5);
+  const requiredSeats = Math.max(1, docData.shuraRequiredSignatures || 3);
   const effectiveStatus = loan?.status || docData.status;
   const allReviews =
     docData.shuraReviews && docData.shuraReviews.length > 0
@@ -508,7 +508,7 @@ export async function buildLoanSignedDossierPdf(params: {
   pdf.rect(0, 0, pageWidth, 2.5, 'F');
 
   const round = docData.shuraReviewRound || loan?.shuraReviewRound || 1;
-  const requiredSigs = Math.max(5, docData.shuraRequiredSignatures || 5);
+  const requiredSigs = Math.max(1, docData.shuraRequiredSignatures || 3);
   const approveCount = new Set(
     (docData.shuraReviews || [])
       .filter((r) => r.decision === 'approve' && (r.round || 1) === round)
@@ -561,7 +561,7 @@ export async function buildLoanSignedDossierPdf(params: {
   pdf.setFontSize(6.8);
   pdf.setTextColor(71, 85, 105);
   pdf.text(
-    'Shariah-Compliant · 0% Interest · 5-of-5 Shura Signatures Required · 1 Decline Declines Application',
+    `Shariah-Compliant · 0% Interest · ${requiredSigs}-of-${requiredSigs} Shura Signatures Required · 1 Decline Declines Application`,
     titleX,
     headerTopY + 12.8,
     { maxWidth: leftMaxW }
@@ -665,7 +665,7 @@ export async function buildLoanSignedDossierPdf(params: {
     pdf.setFontSize(7.6);
     pdf.setTextColor(146, 64, 14);
     pdf.text(
-      `PENDING SHURA VERIFICATION (${approveCount}/${requiredSigs} SIGNED) — REQUIRES ALL 5 OF 5 SIGNATURES; 1 DECLINE DECLINES APPLICATION`,
+      `PENDING SHURA VERIFICATION (${approveCount}/${requiredSigs} SIGNED) — REQUIRES ALL ${requiredSigs} OF ${requiredSigs} SIGNATURES; 1 DECLINE DECLINES APPLICATION`,
       margin + 3,
       y + 5.5
     );
@@ -1103,8 +1103,8 @@ export async function buildLoanSignedDossierPdf(params: {
       {
         label: 'Accounts Committee Status',
         value: isShuraCleared
-          ? 'Cleared 5-of-5 Shura verification — Awaiting Accounts Committee fund allocation & Bank/MFS disbursement.'
-          : `Locked until all 5 of 5 Shura Committee signatures are completed (${approveCount}/${requiredSigs} signed).`,
+          ? `Cleared ${requiredSigs}-of-${requiredSigs} Shura verification — Awaiting Accounts Committee fund allocation & Bank/MFS disbursement.`
+          : `Locked until all ${requiredSigs} of ${requiredSigs} Shura Committee signatures are completed (${approveCount}/${requiredSigs} signed).`,
         valueColor: isShuraCleared ? [6, 95, 70] : [100, 116, 139],
       },
     ]);

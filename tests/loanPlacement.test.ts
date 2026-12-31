@@ -135,6 +135,7 @@ function createTestVault(): DatabaseState {
       voteThresholdNumerator: 2,
       voteThresholdDenominator: 3,
       maturityDate: '2029-12-31',
+      committeeSeatLimits: { shura: 5, accounts: 4, bank_holders: 3 },
       halalInvestmentThesis: 'Post-maturity Halal investments.',
       updatedAt: '2026-01-01T00:00:00.000Z',
       updatedBy: 'Amina Rahman',
@@ -562,11 +563,11 @@ describe('Qard Hasan Shura & Accounts Committee Workflow Integration', () => {
     ).toBe(true);
   });
 
-  it('enforces the min(75% own savings, 50,000) borrowing cap and 10-month ceiling', async () => {
+  it('enforces the min(75% own savings, configured maxLoanAmount) borrowing cap and 10-month ceiling', async () => {
     mockState.fundConfig.maxLoanAmount = 75000;
     mockState.fundConfig.maxInstallmentMonths = 10;
     mockState.fundConfig.loanSavingsCapPct = 75;
-    mockState.contributions[0].amount = 60000; // 75% = 45,000 (< 50,000)
+    mockState.contributions[0].amount = 60000; // 75% = 45,000 (< 75,000)
 
     const overSavingsCapRes = await fetch(`${baseUrl}/api/loans`, {
       method: 'POST',
@@ -600,17 +601,17 @@ describe('Qard Hasan Shura & Accounts Committee Workflow Integration', () => {
     });
     expect(withinCapRes.status).toBe(201);
 
-    // Even if member has 100,000 savings (75% = 75,000), hard ceiling remains 50,000
+    // Even if member has 120,000 savings (75% = 90,000), configured maxLoanAmount (75,000) is enforced
     mockState.loans = [];
-    mockState.contributions[0].amount = 100000;
+    mockState.contributions[0].amount = 120000;
 
     const overHardCapRes = await fetch(`${baseUrl}/api/loans`, {
       method: 'POST',
       headers: authHeaders('u-member-1'),
       body: JSON.stringify({
-        amount: 55000,
+        amount: 80000,
         installmentMonths: 10,
-        purpose: 'Exceeds 50,000 ceiling',
+        purpose: 'Exceeds configured 75,000 ceiling',
         channel: 'mfs',
         provider: 'bKash',
         disbursementAccount: '01711223344',

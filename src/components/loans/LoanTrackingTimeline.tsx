@@ -57,7 +57,7 @@ export function LoanTrackingTimeline({
   const displayId = loan.applicationId || loan.id;
 
   const activeRound = loan.shuraReviewRound || 1;
-  const shuraRequired = Math.max(5, loan.shuraRequiredSignatures || 5);
+  const shuraRequired = Math.max(1, loan.shuraRequiredSignatures || 3);
   const shuraSigned =
     loan.shuraVotesCount ??
     (loan.shuraReviews || []).filter(

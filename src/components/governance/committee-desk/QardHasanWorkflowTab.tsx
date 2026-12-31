@@ -121,7 +121,7 @@ export function QardHasanWorkflowTab({
                 (r) => r.decision === 'approve' && (r.round || 1) === round
               );
               const votesCastCount = loan.shuraVotesCount ?? approvals.length;
-              const requiredCount = Math.max(5, loan.shuraRequiredSignatures || 5);
+              const requiredCount = Math.max(1, loan.shuraRequiredSignatures || 3);
               const alreadySigned =
                 Boolean(loan.hasCurrentUserShuraReviewed) ||
                 (loan.shuraReviews || []).some(

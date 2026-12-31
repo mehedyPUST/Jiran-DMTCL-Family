@@ -87,7 +87,7 @@ export function RequestQardHasanLoanForm({
   const tLoans = useTranslations('Loans');
   const toast = useToast();
   const ccy = config?.currency || 'BDT';
-  const configMaxLoanAmount = Math.min(config?.maxLoanAmount || 50000, 50000);
+  const configMaxLoanAmount = config?.maxLoanAmount && config.maxLoanAmount > 0 ? config.maxLoanAmount : 100000;
   const configMaxInstallmentMonths = config?.maxInstallmentMonths || 10;
 
   const [localEligibility, setLocalEligibility] = useState<EligibilityCheck | null>(null);
@@ -348,7 +348,7 @@ export function RequestQardHasanLoanForm({
         : base;
       return {
         installmentNumber: idx + 1,
-        dueDate: computeInstallmentDueDate(anchor, idx + 1, config?.monthlyDueDay ?? 10),
+        dueDate: computeInstallmentDueDate(anchor, idx + 1, config?.monthlyDueDay ?? 5),
         amount: instAmount,
       };
     });
@@ -361,7 +361,7 @@ export function RequestQardHasanLoanForm({
     schedulePreview.length > 0 ? schedulePreview[schedulePreview.length - 1].dueDate : undefined;
 
   const presetAmounts = useMemo(() => {
-    const candidates = [10000, 25000, 50000, maxLoanAmount];
+    const candidates = [10000, 25000, 50000, 75000, 100000, maxLoanAmount];
     return Array.from(
       new Set(candidates.filter((v) => v >= 500 && v <= maxLoanAmount))
     ).slice(0, 4);

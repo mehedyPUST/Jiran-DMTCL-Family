@@ -1473,7 +1473,7 @@ export function CommitteeDeskView({
     const signedCount = (loan.shuraReviews || []).filter(
       (r) => r.decision === 'approve' && (r.round || 1) === round
     ).length;
-    const requiredCount = Math.max(5, loan.shuraRequiredSignatures || 5);
+    const requiredCount = Math.max(1, loan.shuraRequiredSignatures || 3);
     if (decision === 'approve') {
       setModal({
         mode: 'confirm',

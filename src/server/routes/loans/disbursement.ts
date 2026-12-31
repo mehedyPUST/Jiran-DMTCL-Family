@@ -1,6 +1,6 @@
 import type { Router } from 'express';
+import { resolveShuraRequiredSignatures } from '../../loanWorkflowService.ts';
 import {
-  SHURA_REQUIRED_SIGNATURES,
   appendAuditLog,
   assertStepUpTotp,
   broadcastRealtimeEvent,
@@ -119,7 +119,11 @@ apiRouter.post(
         }
         if (Array.isArray(loan.shuraReviews) && loan.shuraReviews.length > 0) {
           const { approveCount, hasDecline } = countShuraApprovalsInRound(loan);
-          if (hasDecline || approveCount < SHURA_REQUIRED_SIGNATURES) {
+          const requiredSignatures = Math.max(
+            1,
+            loan.shuraRequiredSignatures || resolveShuraRequiredSignatures(draft.fundConfig)
+          );
+          if (hasDecline || approveCount < requiredSignatures) {
             throw new Error('NOT_READY_FOR_ACCOUNTS_DECISION');
           }
         }
@@ -417,7 +421,11 @@ async function handleLoanDisbursementRequest(req: AuthenticatedRequest, res: Res
       }
       if (Array.isArray(loan.shuraReviews) && loan.shuraReviews.length > 0) {
         const { approveCount, hasDecline } = countShuraApprovalsInRound(loan);
-        if (hasDecline || approveCount < SHURA_REQUIRED_SIGNATURES) {
+        const requiredSignatures = Math.max(
+          1,
+          loan.shuraRequiredSignatures || resolveShuraRequiredSignatures(draft.fundConfig)
+        );
+        if (hasDecline || approveCount < requiredSignatures) {
           throw new Error('NOT_READY_FOR_DISBURSEMENT');
         }
       }
@@ -507,7 +515,7 @@ async function handleLoanDisbursementRequest(req: AuthenticatedRequest, res: Res
       };
       loan.accountsDisbursement = accountsDisbursement;
 
-      const dueDay = draft.fundConfig.monthlyDueDay ?? 10;
+      const dueDay = draft.fundConfig.monthlyDueDay ?? 5;
       loan.installments = loan.installments.map((inst, idx) => ({
         ...inst,
         dueDate: computeInstallmentDueDate(signedAt, idx + 1, dueDay),

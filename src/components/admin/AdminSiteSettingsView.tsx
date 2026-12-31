@@ -186,15 +186,15 @@ export function AdminSiteSettingsView({
   );
   const [reviewDraftNote, setReviewDraftNote] = useState('');
   const [reviewNotifyMembers, setReviewNotifyMembers] = useState(true);
-  const [maxLoanAmount, setMaxLoanAmount] = useState(String(config?.maxLoanAmount ?? 50000));
+  const [maxLoanAmount, setMaxLoanAmount] = useState(String(config?.maxLoanAmount ?? 100000));
   const [maxInstallmentMonths, setMaxInstallmentMonths] = useState(
     String(config?.maxInstallmentMonths ?? 10)
   );
   const [loanSavingsCapPct, setLoanSavingsCapPct] = useState(
     String(config?.loanSavingsCapPct ?? 75)
   );
-  const [maxMembersCap, setMaxMembersCap] = useState(String(config?.maxMembersCap ?? 20));
-  const [monthlyDueDay, setMonthlyDueDay] = useState(String(config?.monthlyDueDay ?? 10));
+  const [maxMembersCap, setMaxMembersCap] = useState(String(config?.maxMembersCap ?? 18));
+  const [monthlyDueDay, setMonthlyDueDay] = useState(String(config?.monthlyDueDay ?? 5));
   const [registrationFeeAmount, setRegistrationFeeAmount] = useState(
     String(config?.registrationFeeAmount ?? 200)
   );
@@ -269,8 +269,8 @@ export function AdminSiteSettingsView({
     setMaxLoanAmount(String(cfg.maxLoanAmount));
     setMaxInstallmentMonths(String(cfg.maxInstallmentMonths));
     setLoanSavingsCapPct(String(cfg.loanSavingsCapPct ?? 75));
-    setMaxMembersCap(String(cfg.maxMembersCap ?? 20));
-    setMonthlyDueDay(String(cfg.monthlyDueDay ?? 10));
+    setMaxMembersCap(String(cfg.maxMembersCap ?? 18));
+    setMonthlyDueDay(String(cfg.monthlyDueDay ?? 5));
     setRegistrationFeeAmount(String(cfg.registrationFeeAmount ?? 200));
     setVoteThresholdNumerator(String(cfg.voteThresholdNumerator ?? 3));
     setVoteThresholdDenominator(String(cfg.voteThresholdDenominator ?? 4));
@@ -445,8 +445,8 @@ export function AdminSiteSettingsView({
       Number(maxLoanAmount) !== config.maxLoanAmount ||
       Number(maxInstallmentMonths) !== config.maxInstallmentMonths ||
       Number(loanSavingsCapPct) !== (config.loanSavingsCapPct ?? 75) ||
-      Number(maxMembersCap) !== (config.maxMembersCap ?? 20) ||
-      Number(monthlyDueDay) !== (config.monthlyDueDay ?? 10) ||
+      Number(maxMembersCap) !== (config.maxMembersCap ?? 18) ||
+      Number(monthlyDueDay) !== (config.monthlyDueDay ?? 5) ||
       Number(registrationFeeAmount) !== (config.registrationFeeAmount ?? 200) ||
       Number(voteThresholdNumerator) !== (config.voteThresholdNumerator ?? 3) ||
       Number(voteThresholdDenominator) !== (config.voteThresholdDenominator ?? 4) ||
@@ -930,7 +930,7 @@ export function AdminSiteSettingsView({
         { label: t('detailTargetMonth'), value: reportMonth },
         {
           label: t('detailDueDayRule'),
-          value: t('dueDayRuleValue', { day: config?.monthlyDueDay ?? 10 }),
+          value: t('dueDayRuleValue', { day: config?.monthlyDueDay ?? 5 }),
         },
       ],
       confirmLabel: t('confirmRemindersBtn'),

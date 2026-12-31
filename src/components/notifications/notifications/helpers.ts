@@ -75,7 +75,7 @@ export const TYPE_LABELS: Record<NotificationType, string> = {
   loan_vote_requested: 'Qard Hasan Vote Open',
   loan_shura_review_requested: 'Shura Verification Needed',
   loan_shura_declined: 'Shura Committee Returned Application',
-  loan_shura_all_signed: 'All 5 Shura Signatures Verified',
+  loan_shura_all_signed: 'All Shura Signatures Verified',
   loan_accounts_handover: 'Forwarded to Accounts Committee',
   loan_accounts_decision_needed: 'Accounts Committee Decision Needed',
   loan_deferred_next_month: 'Qard Hasan Deferred to Next Month',

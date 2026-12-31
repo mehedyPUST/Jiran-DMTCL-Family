@@ -37,7 +37,7 @@ export function RequestQardHasanModal({
   const t = useTranslations('Loans.modal');
   const tf = useTranslations('Loans.form');
   const ccy = config?.currency || 'BDT';
-  const maxLoanAmount = Math.min(config?.maxLoanAmount || 50000, 50000);
+  const maxLoanAmount = config?.maxLoanAmount && config.maxLoanAmount > 0 ? config.maxLoanAmount : 100000;
   const maxInstallmentMonths = config?.maxInstallmentMonths || 10;
 
   const [mounted, setMounted] = useState(false);

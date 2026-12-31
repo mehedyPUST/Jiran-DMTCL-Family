@@ -1341,7 +1341,7 @@ apiRouter.post(
           fundingBreakdown,
         };
 
-        const dueDay = draft.fundConfig.monthlyDueDay ?? 10;
+        const dueDay = draft.fundConfig.monthlyDueDay ?? 5;
         if (!Array.isArray(loan.installments) || loan.installments.length === 0) {
           const perMonth = round2(loan.amount / loan.installmentMonths);
           loan.installments = Array.from({ length: loan.installmentMonths }, (_, idx) => {

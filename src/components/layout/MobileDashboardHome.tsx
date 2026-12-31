@@ -353,7 +353,7 @@ export function MobileDashboardHome({
         (loan.shuraReviews || []).filter(
           (r) => r.decision === 'approve' && (r.round || 1) === activeRound
         ).length;
-      const requiredCount = Math.max(5, loan.shuraRequiredSignatures || 5);
+      const requiredCount = Math.max(1, loan.shuraRequiredSignatures || 3);
       progressPct = Math.max(20, Math.min(75, 20 + Math.round((signedCount / requiredCount) * 55)));
       stageCaption = tDash('overviewView.stageShuraReview', {
         signed: signedCount,

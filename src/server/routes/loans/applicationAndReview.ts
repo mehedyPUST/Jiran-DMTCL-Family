@@ -1,6 +1,6 @@
 import type { Router } from 'express';
+import { resolveShuraRequiredSignatures } from '../../loanWorkflowService.ts';
 import {
-  SHURA_REQUIRED_SIGNATURES,
   appendAuditLog,
   broadcastRealtimeEvent,
   buildApplicantSignatureRecord,
@@ -213,7 +213,7 @@ apiRouter.post('/loans', requireAuth, async (req: AuthenticatedRequest, res) => 
         draft.fundConfig.loanSavingsCapPct > 0
           ? draft.fundConfig.loanSavingsCapPct
           : 75;
-      const hardCap = Math.min(draft.fundConfig.maxLoanAmount || 50000, 50000);
+      const hardCap = draft.fundConfig.maxLoanAmount > 0 ? draft.fundConfig.maxLoanAmount : 100000;
       const effectiveMaxLoan = eligibility.effectiveMaxLoanAmount ?? hardCap;
       if (amount > hardCap || amount > effectiveMaxLoan) {
         throw new Error(
@@ -238,7 +238,7 @@ apiRouter.post('/loans', requireAuth, async (req: AuthenticatedRequest, res) => 
       const requestedAt = nowDate.toISOString();
       currency = draft.fundConfig.currency;
 
-      const dueDay = draft.fundConfig.monthlyDueDay ?? 10;
+      const dueDay = draft.fundConfig.monthlyDueDay ?? 5;
       const baseInstallment = Math.floor((amount / installmentMonths) * 100) / 100;
       const installments: InstallmentItem[] = Array.from({ length: installmentMonths }, (_, idx) => {
         const isLast = idx === installmentMonths - 1;
@@ -269,7 +269,7 @@ apiRouter.post('/loans', requireAuth, async (req: AuthenticatedRequest, res) => 
 
       const committeeAccess = getMemberCommitteeAccess(draft, viewer.id);
       const shuraAssignedMembers = committeeAccess.shuraMembers.map((seat) => ({ ...seat }));
-      const shuraRequiredSignatures = SHURA_REQUIRED_SIGNATURES;
+      const shuraRequiredSignatures = resolveShuraRequiredSignatures(draft.fundConfig);
 
       const priorityScore = computeLoanPriorityScore(urgencyLevel, requestedAt);
 
@@ -488,7 +488,7 @@ apiRouter.post('/loans', requireAuth, async (req: AuthenticatedRequest, res) => 
       if (err.message.startsWith('AMOUNT_EXCEEDS_SAVINGS_CAP:')) {
         const [, cap, pct, hardCap] = err.message.split(':');
         res.status(400).json({
-          error: `Requested amount cannot exceed ${cap} (the lower of ${pct}% of your own savings or ${hardCap || 50000}).`,
+          error: `Requested amount cannot exceed ${cap} (the lower of ${pct}% of your own savings or ${hardCap || 100000}).`,
         });
         return;
       }
@@ -503,7 +503,7 @@ apiRouter.post('/loans', requireAuth, async (req: AuthenticatedRequest, res) => 
   }
 });
 
-/** Shura Committee review (5-of-5 signatures advance to Accounts Committee; any decline returns to applicant with mandatory reason). */
+/** Shura Committee review (all required Shura signatures advance to Accounts Committee; any decline returns to applicant with mandatory reason). */
 apiRouter.post('/loans/:id/shura-review', requireAuth, async (req: AuthenticatedRequest, res) => {
   try {
     const { id } = req.params;
@@ -628,14 +628,14 @@ apiRouter.post('/loans/:id/shura-review', requireAuth, async (req: Authenticated
         });
       } else {
         const requiredSignatures = Math.max(
-          SHURA_REQUIRED_SIGNATURES,
-          loan.shuraRequiredSignatures || SHURA_REQUIRED_SIGNATURES
+          1,
+          loan.shuraRequiredSignatures || resolveShuraRequiredSignatures(draft.fundConfig)
         );
         loan.shuraRequiredSignatures = requiredSignatures;
         const { approveCount, hasDecline } = countShuraApprovalsInRound(loan);
 
         if (
-          access.shuraMembers.length >= SHURA_REQUIRED_SIGNATURES &&
+          access.shuraMembers.length >= requiredSignatures &&
           approveCount >= requiredSignatures &&
           !hasDecline
         ) {
@@ -1041,7 +1041,7 @@ apiRouter.post('/loans/:id/resubmit', requireAuth, async (req: AuthenticatedRequ
         draft.fundConfig.loanSavingsCapPct > 0
           ? draft.fundConfig.loanSavingsCapPct
           : 75;
-      const hardCap = Math.min(draft.fundConfig.maxLoanAmount || 50000, 50000);
+      const hardCap = draft.fundConfig.maxLoanAmount > 0 ? draft.fundConfig.maxLoanAmount : 100000;
       const effectiveMaxLoan = eligibility.effectiveMaxLoanAmount ?? hardCap;
       if (amount > hardCap || amount > effectiveMaxLoan) {
         throw new Error(
@@ -1055,7 +1055,7 @@ apiRouter.post('/loans/:id/resubmit', requireAuth, async (req: AuthenticatedRequ
       }
 
       const nowIso = new Date().toISOString();
-      const dueDay = draft.fundConfig.monthlyDueDay ?? 10;
+      const dueDay = draft.fundConfig.monthlyDueDay ?? 5;
       const baseInstallment = Math.floor((amount / installmentMonths) * 100) / 100;
       const installments: InstallmentItem[] = Array.from({ length: installmentMonths }, (_, idx) => {
         const isLast = idx === installmentMonths - 1;
@@ -1092,7 +1092,7 @@ apiRouter.post('/loans/:id/resubmit', requireAuth, async (req: AuthenticatedRequ
       const nextRound = (loan.shuraReviewRound || 1) + 1;
       const committeeAccess = getMemberCommitteeAccess(draft, viewer.id);
       const shuraAssignedMembers = committeeAccess.shuraMembers.map((seat) => ({ ...seat }));
-      const shuraRequiredSignatures = SHURA_REQUIRED_SIGNATURES;
+      const shuraRequiredSignatures = resolveShuraRequiredSignatures(draft.fundConfig);
 
       const updatedEmergencyContext = resubmissionNote
         ? `${emergencyContext || purpose} [Applicant Revision Note: ${resubmissionNote}]`
@@ -1267,7 +1267,7 @@ apiRouter.post('/loans/:id/resubmit', requireAuth, async (req: AuthenticatedRequ
       if (err.message.startsWith('AMOUNT_EXCEEDS_SAVINGS_CAP:')) {
         const [, cap, pct, hardCap] = err.message.split(':');
         res.status(400).json({
-          error: `Requested amount cannot exceed ${cap} (the lower of ${pct}% of your own savings or ${hardCap || 50000}).`,
+          error: `Requested amount cannot exceed ${cap} (the lower of ${pct}% of your own savings or ${hardCap || 100000}).`,
         });
         return;
       }
@@ -1354,7 +1354,8 @@ apiRouter.post('/loans/:id/appeal', requireAuth, async (req: AuthenticatedReques
 
       loan.status = 'pending_shura_review';
       loan.shuraReviewRound = nextRound;
-      loan.shuraRequiredSignatures = SHURA_REQUIRED_SIGNATURES;
+      const requiredForAppeal = resolveShuraRequiredSignatures(draft.fundConfig);
+      loan.shuraRequiredSignatures = requiredForAppeal;
       loan.shuraAssignedMembers = shuraAssignedMembers;
       loan.shuraReviews = [];
       loan.shuraDeclineSummary = undefined;
@@ -1406,7 +1407,7 @@ apiRouter.post('/loans/:id/appeal', requireAuth, async (req: AuthenticatedReques
           transactionType: 'Qard Hasan Shura Appeal',
           referenceId: appId,
           amount: loan.amount,
-          statusLabel: `Pending Shura Reconsideration (0/${SHURA_REQUIRED_SIGNATURES})`,
+          statusLabel: `Pending Shura Reconsideration (0/${requiredForAppeal})`,
           summaryText: `${viewer.name} (${viewer.memberCode}) appealed and resent application ${appId} for Shura Committee reconsideration. Appeal message: "${appealNote}".`,
           details: [
             { label: 'Application ID', value: appId },

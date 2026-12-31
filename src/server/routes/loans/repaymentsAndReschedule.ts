@@ -2522,7 +2522,7 @@ apiRouter.patch(
             loan.installmentMonths = loan.installments.length;
             loan.monthlyInstallment = 0;
           } else {
-            const dueDay = draft.fundConfig.monthlyDueDay ?? 10;
+            const dueDay = draft.fundConfig.monthlyDueDay ?? 5;
             const newCount = loan.rescheduleRequest.requestedMonths;
             const base = Math.floor((remainingToSchedule / newCount) * 100) / 100;
             const anchor = new Date();
