@@ -378,9 +378,9 @@ function GeometricPatternBackground() {
 
 export function AmanahDynamicBanner({
   fundName,
-  monthlyContributionAmount = 3000,
+  monthlyContributionAmount = 10000,
   currency = 'BDT',
-  maxMembersCap = 20,
+  maxMembersCap = 18,
   voteThresholdNumerator = 3,
   voteThresholdDenominator = 4,
   projectStartDate = '2027-01-01',

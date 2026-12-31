@@ -29,7 +29,7 @@ export function LiveTrustCounters({
   activeMembersCount,
   maxMembersCap,
   repaidLoansCount,
-  charterArticlesCount = 22,
+  charterArticlesCount = 6,
   maturityYear,
   termYears,
 }: LiveTrustCountersProps) {

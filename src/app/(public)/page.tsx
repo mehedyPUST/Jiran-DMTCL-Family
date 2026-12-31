@@ -33,7 +33,7 @@ export default async function HomePage() {
   const startYear = parseYearFromIso(fundConfig?.projectStartDate, 2027);
   const maturityYear = parseYearFromIso(fundConfig?.maturityDate, 2031);
   const termYears = Math.max(1, maturityYear - startYear);
-  const maxMembersCap = fundConfig?.maxMembersCap ?? 20;
+  const maxMembersCap = fundConfig?.maxMembersCap ?? 18;
 
   return (
     <HydrationBoundary state={dehydratedState}>
@@ -66,7 +66,7 @@ export default async function HomePage() {
           activeMembersCount={activeMembersCount}
           maxMembersCap={maxMembersCap}
           repaidLoansCount={repaidLoansCount}
-          charterArticlesCount={22}
+          charterArticlesCount={6}
           maturityYear={maturityYear}
           termYears={termYears}
         />

@@ -42,7 +42,7 @@ function computeTermYears(startIso?: string, endIso?: string): number {
     const diff = Number(endMatch[1]) - Number(startMatch[1]);
     if (diff >= 1 && diff <= 50) return diff;
   }
-  return 10;
+  return 5;
 }
 
 export interface PublicHeroFundTerms {
@@ -78,11 +78,11 @@ export function Hero({
     typeof publicTerms?.monthlyContributionAmount === 'number' &&
     publicTerms.monthlyContributionAmount > 0
       ? publicTerms.monthlyContributionAmount
-      : 3000;
+      : 10000;
   const liveMaxMembers =
     typeof publicTerms?.maxMembersCap === 'number' && publicTerms.maxMembersCap > 0
       ? publicTerms.maxMembersCap
-      : 20;
+      : 18;
   const termYears = computeTermYears(publicTerms?.projectStartDate, publicTerms?.maturityDate);
   const projectedPoolAmount = liveMonthlyAmount * liveMaxMembers * termYears * 12;
 
@@ -97,7 +97,7 @@ export function Hero({
   const liveDueDay =
     typeof publicTerms?.monthlyDueDay === 'number' && publicTerms.monthlyDueDay > 0
       ? publicTerms.monthlyDueDay
-      : 10;
+      : 5;
 
   const keyTerms: Array<{
     key: string;
